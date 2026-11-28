@@ -279,6 +279,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- A flaw in an image package without a fixed image upstream no longer asks, on its own page, for a
+  newer image and a pull; it says what the app's card says. On a phone, long image references and
+  the history no longer widen the page, and commands are no longer squeezed beside the copy
+  button. The settings set each switch's explanation as a hint under it.
 - With the shipped Compose file on rootless Docker no image package was read: one container whose
   files the engine refused (the read-only socket proxy) stopped the reading of every image. Only a
   refusal for all containers stops it now.
@@ -413,6 +417,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Security
 
+- The parsers of the vulnerability datasets bound what they keep while reading, secdb files are
+  read a package at a time, and a record too large for the cache is skipped instead of failing
+  its dataset.
 - Text an image controls no longer changes a copyable command: paths in commands are printable
   ASCII only (PowerShell also ends a quoted string at typographic quotes), and the Dockerfile
   suggested for a rebuild checks the image's user and reference.
