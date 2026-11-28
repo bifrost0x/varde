@@ -56,26 +56,19 @@ func parseDebian(r io.Reader, modified time.Time, emit func(Record) error) error
 		if !ok {
 			return errors.New("debian: package name expected")
 		}
-		issues, err := decodeIssues(dec)
+		valid := validPackageName(pkg)
+		err = decodeIssues(dec, func(id string, is debianIssue) error {
+			if !valid {
+				return nil
+			}
+			rec, ok := debianRecord(pkg, id, is, modified)
+			if !ok {
+				return nil
+			}
+			return emit(rec)
+		})
 		if err != nil {
 			return fmt.Errorf("debian: package %q: %w", truncate(pkg, 64), err)
-		}
-		if !validPackageName(pkg) {
-			continue
-		}
-		ids := make([]string, 0, len(issues))
-		for id := range issues {
-			ids = append(ids, id)
-		}
-		sort.Strings(ids)
-		for _, id := range ids {
-			rec, ok := debianRecord(pkg, id, issues[id], modified)
-			if !ok {
-				continue
-			}
-			if err := emit(rec); err != nil {
-				return err
-			}
 		}
 	}
 	if err := expectDelim(dec, '}'); err != nil {
@@ -84,33 +77,31 @@ func parseDebian(r io.Reader, modified time.Time, emit func(Record) error) error
 	return nil
 }
 
-// decodeIssues reads one package's issues an issue at a time. Decoding the
-// package as one value would make the decoder buffer all of it, and the
-// kernel's entry alone holds tens of megabytes.
-func decodeIssues(dec *json.Decoder) (map[string]debianIssue, error) {
+// decodeIssues hands one package's issues to each, an issue at a time and
+// in the tracker's order. Decoding the package as one value would hold all
+// of it: the kernel's entry alone is tens of megabytes.
+func decodeIssues(dec *json.Decoder, each func(id string, is debianIssue) error) error {
 	if err := expectDelim(dec, '{'); err != nil {
-		return nil, err
+		return err
 	}
-	issues := map[string]debianIssue{}
 	for dec.More() {
 		tok, err := dec.Token()
 		if err != nil {
-			return nil, err
+			return err
 		}
 		id, ok := tok.(string)
 		if !ok {
-			return nil, errors.New("issue name expected")
+			return errors.New("issue name expected")
 		}
 		var is debianIssue
 		if err := dec.Decode(&is); err != nil {
-			return nil, fmt.Errorf("issue %q: %w", truncate(id, 64), err)
+			return fmt.Errorf("issue %q: %w", truncate(id, 64), err)
 		}
-		issues[id] = is
+		if err := each(id, is); err != nil {
+			return err
+		}
 	}
-	if err := expectDelim(dec, '}'); err != nil {
-		return nil, err
-	}
-	return issues, nil
+	return expectDelim(dec, '}')
 }
 
 func debianRecord(pkg, id string, is debianIssue, modified time.Time) (Record, bool) {

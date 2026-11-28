@@ -11,6 +11,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/klauspost/compress/zstd"
+
 	"github.com/bifrost0x/varde/internal/advisory"
 )
 
@@ -38,12 +40,37 @@ func (s *Store) ReplaceAdvisories(ctx context.Context, appID, source string, rec
 	})
 }
 
+// The OSV documents are stored compressed (migration 0037). Both are safe
+// for concurrent use; a document unpacks to at most maxOSVDocument bytes.
+var (
+	osvEncoder = mustZstdEncoder()
+	osvDecoder = mustZstdDecoder()
+)
+
+const maxOSVDocument = 16 << 20
+
+func mustZstdEncoder() *zstd.Encoder {
+	e, err := zstd.NewWriter(nil, zstd.WithEncoderLevel(zstd.SpeedDefault), zstd.WithEncoderConcurrency(1))
+	if err != nil {
+		panic(err)
+	}
+	return e
+}
+
+func mustZstdDecoder() *zstd.Decoder {
+	d, err := zstd.NewReader(nil, zstd.WithDecoderConcurrency(0), zstd.WithDecoderMaxMemory(maxOSVDocument), zstd.WithDecoderMaxWindow(8<<20))
+	if err != nil {
+		panic(err)
+	}
+	return d
+}
+
 // insertAdvisories inserts records under their AppID.
 func insertAdvisories(ctx context.Context, tx *sql.Tx, source string, recs []AdvisoryRecord, now time.Time) error {
 	stmt, err := tx.PrepareContext(ctx, `
-		INSERT INTO advisories (app_id, source, id, osv_json, modified, withdrawn, aliases_json, severity_cvss, severity_label, fetched_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-		ON CONFLICT (app_id, source, id) DO UPDATE SET osv_json = excluded.osv_json, modified = excluded.modified`)
+		INSERT INTO advisories (app_id, source, id, osv_json, osv_zstd, modified, withdrawn, aliases_json, severity_cvss, severity_label, fetched_at)
+		VALUES (?, ?, ?, '', ?, ?, ?, ?, ?, ?, ?)
+		ON CONFLICT (app_id, source, id) DO UPDATE SET osv_json = '', osv_zstd = excluded.osv_zstd, modified = excluded.modified`)
 	if err != nil {
 		return fmt.Errorf("prepare advisory insert: %w", err)
 	}
@@ -64,7 +91,7 @@ func insertAdvisories(ctx context.Context, tx *sql.Tx, source string, recs []Adv
 		if r.CVSS > 0 {
 			cvss = r.CVSS
 		}
-		if _, err := stmt.ExecContext(ctx, r.AppID, source, r.Vuln.ID, string(doc), millis(r.Vuln.Modified), withdrawn,
+		if _, err := stmt.ExecContext(ctx, r.AppID, source, r.Vuln.ID, osvEncoder.EncodeAll(doc, nil), millis(r.Vuln.Modified), withdrawn,
 			string(aliases), cvss, r.SeverityLabel, millis(now)); err != nil {
 			return fmt.Errorf("insert advisory %s: %w", r.Vuln.ID, err)
 		}
@@ -99,7 +126,7 @@ func (s *Store) AdvisoryCounts(ctx context.Context) (map[string]map[string]int, 
 // Advisories returns all advisories stored for appID, from every source.
 func (s *Store) Advisories(ctx context.Context, appID string) ([]AdvisoryRecord, error) {
 	rows, err := s.db.QueryContext(ctx, `
-		SELECT app_id, source, osv_json, severity_cvss, severity_label, fetched_at FROM advisories WHERE app_id = ? ORDER BY source, id`, appID)
+		SELECT app_id, source, osv_json, osv_zstd, severity_cvss, severity_label, fetched_at FROM advisories WHERE app_id = ? ORDER BY source, id`, appID)
 	if err != nil {
 		return nil, fmt.Errorf("query advisories: %w", err)
 	}
@@ -119,7 +146,7 @@ func (s *Store) AdvisoriesFor(ctx context.Context, appIDs []string) (map[string]
 		return nil, fmt.Errorf("encode app IDs: %w", err)
 	}
 	rows, err := s.db.QueryContext(ctx, `
-		SELECT app_id, source, osv_json, severity_cvss, severity_label, fetched_at FROM advisories
+		SELECT app_id, source, osv_json, osv_zstd, severity_cvss, severity_label, fetched_at FROM advisories
 		WHERE app_id IN (SELECT value FROM json_each(?)) ORDER BY app_id, source, id`, string(ids))
 	if err != nil {
 		return nil, fmt.Errorf("query advisories: %w", err)
@@ -141,12 +168,20 @@ func scanAdvisories(rows *sql.Rows) ([]AdvisoryRecord, error) {
 	for rows.Next() {
 		var r AdvisoryRecord
 		var doc string
+		var packed []byte
 		var cvss sql.NullFloat64
 		var fetched int64
-		if err := rows.Scan(&r.AppID, &r.Source, &doc, &cvss, &r.SeverityLabel, &fetched); err != nil {
+		if err := rows.Scan(&r.AppID, &r.Source, &doc, &packed, &cvss, &r.SeverityLabel, &fetched); err != nil {
 			return nil, fmt.Errorf("scan advisory: %w", err)
 		}
-		if err := json.Unmarshal([]byte(doc), &r.Vuln); err != nil {
+		raw := []byte(doc)
+		if packed != nil {
+			var err error
+			if raw, err = osvDecoder.DecodeAll(packed, nil); err != nil {
+				return nil, fmt.Errorf("unpack advisory: %w", err)
+			}
+		}
+		if err := json.Unmarshal(raw, &r.Vuln); err != nil {
 			return nil, fmt.Errorf("decode advisory: %w", err)
 		}
 		r.CVSS = cvss.Float64
