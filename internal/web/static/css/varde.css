@@ -213,6 +213,8 @@ a.stat:hover { border-color: var(--border-strong); background: var(--surface-2);
 /* Image references, digests and fixed versions are long words without a
    break: without this a cell cannot shrink and the table leaves its panel. */
 .table td, .table th { overflow-wrap: anywhere; }
+/* Image references, digests and package names in running text break instead of widening the page on a phone. */
+p .mono, li .mono, dd .mono { overflow-wrap: anywhere; }
 .table tr:last-child td { border-bottom: 0; }
 .table tbody tr:hover { background: var(--surface-2); }
 .table a:not(.btn) { color: var(--text); text-decoration: none; font-weight: 500; }
@@ -297,7 +299,11 @@ a.stat:hover { border-color: var(--border-strong); background: var(--surface-2);
 .form--inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; max-width: none; }
 .field { display: grid; gap: 6px; }
 .field label, .label { font-size: var(--fs-sm); font-weight: 500; }
-.field .hint { font-size: var(--fs-xs); color: var(--text-muted); }
+.field .hint, .hint { font-size: var(--fs-xs); color: var(--text-muted); }
+/* A switch's explanation sits under its label, not under the box. */
+.check + .hint { display: block; margin-top: -8px; padding-left: 28px; }
+/* Several forms in one panel read as separate settings. */
+.panel > .form + .form { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
 input[type="text"], input[type="password"], input[type="number"], input[type="url"], select, textarea {
   font: inherit; font-size: var(--fs-sm); color: var(--text);
   background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
@@ -374,6 +380,8 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
 .source-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .steps { margin: 0; padding-left: 20px; display: grid; gap: 12px; }
 .install { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; flex: 1; min-width: 0; }
+/* On a phone the command takes the full width and the copy button goes below it. */
+@media (max-width: 560px) { .secret { flex-direction: column; align-items: stretch; } .secret > .btn { align-self: flex-end; } }
 .update { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 4px; }
 .update h3 { font-size: 1rem; margin: 8px 0 4px; }
 
@@ -422,7 +430,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
 .table--compact td, .table--compact th { padding-top: 6px; padding-bottom: 6px; }
 .table .num { text-align: right; font-variant-numeric: tabular-nums; }
 .history { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.history__entry { border-left: 2px solid var(--border); padding: 4px 0 4px 12px; }
+.history__entry { border-left: 2px solid var(--border); padding: 4px 0 4px 12px; min-width: 0; overflow-wrap: anywhere; }
 .history__entry--fixed { border-left-color: var(--ok); }
 .history__entry--opened { border-left-color: var(--amber); }
 .history__entry--action { border-left-style: dashed; }

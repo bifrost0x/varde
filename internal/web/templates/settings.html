@@ -84,7 +84,7 @@
   <form class="form" method="post" action="/settings">
     {{template "csrf" $csrf}}<input type="hidden" name="CONTAINER_PACKAGES" value="false">
     <label class="check"><input type="checkbox" name="CONTAINER_PACKAGES" value="true" {{if $d.ContainerPackages}}checked{{end}}> Read the package lists of images from their containers</label>
-    <span class="hint">Once per image and week, Varde reads fixed files from one of its containers: <code>/etc/os-release</code> (or <code>/usr/lib/os-release</code>), <code>/var/lib/dpkg/status</code> and <code>/lib/apk/db/installed</code>. It also reads the <code>package.json</code> in the image's working directory and its parent. An app installed from its project's own package, or shipping its own manifest, gives its version this way. Agents read the images of their own containers the same way. With the osv.dev source on, the packages of each image are also checked against their distribution's security data. Nothing else is read.</span>
+    <span class="hint">Once per image and week, Varde reads fixed files from one of its containers: <code>/etc/os-release</code> (or <code>/usr/lib/os-release</code>), <code>/var/lib/dpkg/status</code> and <code>/lib/apk/db/installed</code>. It also reads the <code>package.json</code> in the image's working directory and its parent. An app installed from its project's own package, or shipping its own manifest, gives its version this way. Agents read the images of their own containers the same way. Their packages are checked against the <a href="#vulndb">package vulnerability data</a>. Nothing else is read.</span>
     <button class="btn btn--primary" type="submit">Save</button>
   </form>
   <form class="form" method="post" action="/settings" id="eol">
