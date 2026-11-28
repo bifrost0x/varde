@@ -223,6 +223,9 @@ func (v *VulnDB) update(ctx context.Context, d vulndb.Dataset, now time.Time, re
 	st.LastAttempt, st.LastSuccess, st.LastError, st.NextRun = now, now, "", now.Add(vulnDBEvery)
 	if v.Log != nil {
 		v.Log.Info("vulnerability dataset updated", "dataset", d.Key, "records", stats.Records, "packages", stats.Packages)
+		if stats.Skipped > 0 {
+			v.Log.Warn("vulnerability dataset records too large to keep", "dataset", d.Key, "skipped", stats.Skipped)
+		}
 	}
 	return true, v.Store.PutSourceState(ctx, st)
 }

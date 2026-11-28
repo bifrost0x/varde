@@ -85,8 +85,14 @@ type ubuntuFix struct {
 	fixed string
 }
 
-// maxOVALDefinitions bounds what one file may hold.
+// Bounds of what one file may hold: definitions, and the tests, states
+// and CVE references kept until the file ends. Canonical's largest files
+// hold a fraction of each.
 const maxOVALDefinitions = 200000
+
+var maxOVALEntries = 2000000 // a variable for the tests
+
+var errOVALTooLarge = errors.New("ubuntu oval: more entries than allowed")
 
 // parseUbuntuOVAL reads a package OVAL file of one release and emits one
 // record per CVE, with an entry per source package that fixed it.
@@ -124,6 +130,9 @@ func parseUbuntuOVAL(r io.Reader, ecosystem string, modified time.Time, emit fun
 			for _, c := range d.CVEs {
 				c.ID = strings.TrimSpace(c.ID)
 				if strings.HasPrefix(c.ID, "CVE-") && validID(c.ID) && c.TestRef != "" {
+					if len(fixes) == maxOVALEntries {
+						return errOVALTooLarge
+					}
 					fixes = append(fixes, ubuntuFix{pkg: pkg, cve: c})
 				}
 			}
@@ -133,6 +142,9 @@ func parseUbuntuOVAL(r io.Reader, ecosystem string, modified time.Time, emit fun
 				return fmt.Errorf("ubuntu oval: test: %w", err)
 			}
 			if t.State.Ref != "" {
+				if len(tests) == maxOVALEntries {
+					return errOVALTooLarge
+				}
 				tests[t.ID] = t.State.Ref
 			}
 		case "dpkginfo_state":
@@ -141,6 +153,9 @@ func parseUbuntuOVAL(r io.Reader, ecosystem string, modified time.Time, emit fun
 				return fmt.Errorf("ubuntu oval: state: %w", err)
 			}
 			if s.EVR.Operation == "less than" && strings.TrimSpace(s.EVR.Value) != "" {
+				if len(states) == maxOVALEntries {
+					return errOVALTooLarge
+				}
 				states[s.ID] = strings.TrimSpace(s.EVR.Value)
 			}
 		}

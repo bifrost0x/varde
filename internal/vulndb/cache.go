@@ -38,6 +38,8 @@ const maxUnpacked = 1 << 30
 type Stats struct {
 	Records  int
 	Packages int
+	// Skipped counts records too large to keep.
+	Skipped int
 }
 
 // Normalize reads the downloaded file of d at raw and writes its records
@@ -51,7 +53,6 @@ func Normalize(d Dataset, raw, out string, modified time.Time) (Stats, error) {
 	defer func() { _ = os.Remove(tmp.Name()) }()
 	zw := gzip.NewWriter(tmp)
 	bw := bufio.NewWriterSize(zw, 1<<20)
-	enc := json.NewEncoder(bw)
 	var st Stats
 	pkgs := map[string]bool{}
 	emit := func(r Record) error {
@@ -78,8 +79,19 @@ func Normalize(d Dataset, raw, out string, modified time.Time) (Stats, error) {
 		if err != nil {
 			return err
 		}
+		ln, ok, err := cacheLine(keys, raw)
+		if err != nil {
+			return err
+		}
+		if !ok {
+			// Select could not read the line back; one oversized record
+			// must not cost the dataset.
+			st.Skipped++
+			return nil
+		}
 		st.Records++
-		return enc.Encode(line{Keys: keys, Record: raw})
+		_, err = bw.Write(append(ln, '\n'))
+		return err
 	}
 	if err := parseFile(d, raw, modified, emit); err != nil {
 		_ = tmp.Close()
@@ -108,6 +120,16 @@ func Normalize(d Dataset, raw, out string, modified time.Time) (Stats, error) {
 		return Stats{}, fmt.Errorf("vulndb %s: %w", d.Key, err)
 	}
 	return st, nil
+}
+
+// cacheLine is the line of a record in a cache file; false when it would
+// be longer than Select reads.
+func cacheLine(keys []string, record json.RawMessage) ([]byte, bool, error) {
+	ln, err := json.Marshal(line{Keys: keys, Record: record})
+	if err != nil {
+		return nil, false, err
+	}
+	return ln, len(ln) < maxLine, nil
 }
 
 func parseFile(d Dataset, raw string, modified time.Time, emit func(Record) error) error {
