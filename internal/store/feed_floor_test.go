@@ -111,3 +111,47 @@ func TestAdvisoryCVEsExcept(t *testing.T) {
 		t.Fatalf("CVEs outside the feed = %v, %v", other, err)
 	}
 }
+
+// Advisories handed over in batches belong to the same transaction: a
+// batch that fails leaves the previous feed as it was.
+func TestApplyFeedBatchesAreAtomic(t *testing.T) {
+	ctx := context.Background()
+	s, err := Open(ctx, filepath.Join(t.TempDir(), "v.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = s.Close() }()
+	now := time.Date(2026, 11, 11, 12, 0, 0, 0, time.UTC)
+	rec := func(id string) AdvisoryRecord {
+		return AdvisoryRecord{AppID: "immich", Source: FeedSource, Vuln: advisory.Vulnerability{ID: id, Modified: now}}
+	}
+	state := func(seq int64) FeedState {
+		return FeedState{Channel: "package", Sequence: seq, ManifestSHA256: "h", CreatedAt: now, ExpiresAt: now.Add(time.Hour), VerifiedAt: now}
+	}
+	batches := func(fail bool, ids ...string) func(func([]AdvisoryRecord) error) error {
+		return func(add func([]AdvisoryRecord) error) error {
+			for _, id := range ids {
+				if err := add([]AdvisoryRecord{rec(id)}); err != nil {
+					return err
+				}
+			}
+			if fail {
+				return errors.New("shard unreadable")
+			}
+			return nil
+		}
+	}
+	if err := s.ApplyFeed(ctx, FeedData{State: state(1), AdvisoryBatches: batches(false, "A-1", "A-2")}, now); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.ApplyFeed(ctx, FeedData{State: state(2), AdvisoryBatches: batches(true, "B-1")}, now); err == nil {
+		t.Fatal("a failing batch was applied")
+	}
+	recs, err := s.Advisories(ctx, "immich")
+	if err != nil || len(recs) != 2 || recs[0].Vuln.ID != "A-1" {
+		t.Fatalf("after the failed install: %v %+v", err, recs)
+	}
+	if st, err := s.FeedState(ctx); err != nil || st.Sequence != 1 {
+		t.Fatalf("feed state %v %+v", err, st)
+	}
+}
