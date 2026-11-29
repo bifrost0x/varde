@@ -34,20 +34,21 @@ process, without page cache), sampled repeatedly.
 
 ## Package vulnerability data
 
-The complete datasets (ADR 0047) are refreshed once a day and normalised one record at a time;
-no dataset is held in memory as a whole. Measured on a Linux host with rootless Docker (21
+The complete datasets (ADR 0047) are refreshed once a day and normalised one record at a time,
+and the data package is installed shard by shard inside one transaction; no dataset and no
+package is held in memory as a whole. Measured on a Linux host with rootless Docker (19
 containers, Debian, Ubuntu, Alpine, Wolfi, Go, Maven and PyPI datasets, data package with
-about 14,700 advisories), resident memory of the process:
+about 14,750 advisories), resident memory of the process:
 
 | Phase | Measured |
 |---|---|
-| First start, data package install and inventory read running together | peak about 225 MiB |
-| Dataset normalisation | below that peak; the largest single record set (Debian's kernel entry) is read an issue at a time |
-| Idle after the first refresh | about 77 MiB (heap in use about 19 MiB; the rest is the binary and SQLite) |
+| First start: data package install, dataset normalisation and image reads together | peak about 130 MiB |
+| Idle after the first refresh | 74–82 MiB (Go heap in use about 20–27 MiB; the rest is the runtime, SQLite and the binary) |
+| Database after the first day | 45 MB, 29 MB of it advisories, stored zstd-compressed (migration 0037) |
 
-The peak comes from parsing the data package's advisories in one piece while image packages are
-read. It exceeds the budget above, which was measured with a much smaller feed; streaming the
-feed install is the open item to bring it back under 150 MB.
+Idle memory is above the 40 MB budget, which was measured without the datasets and with a feed
+of 626 advisories. The database stays within its budget; its size follows the data package,
+not the age of the installation.
 
 ## Benchmarks
 
