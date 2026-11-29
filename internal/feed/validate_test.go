@@ -7,6 +7,7 @@ import (
 	"crypto/ed25519"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -135,8 +136,14 @@ func TestContentValidation(t *testing.T) {
 		}
 	}
 	var c Content
-	if err := c.parse(Blob{Name: "advisories/shard-00"}, []byte("\n{\"app_id\":\"immich\",\"severity\":\"HIGH\",\"osv\":{\"id\":\"GHSA-x\"}}\n\n")); err != nil || len(c.Advisories) != 1 || c.Advisories[0].SeverityLabel != "high" {
-		t.Fatalf("valid shard: %v %+v", err, c.Advisories)
+	shard := Blob{Name: "advisories/shard-00"}
+	data := []byte("\n{\"app_id\":\"immich\",\"severity\":\"HIGH\",\"osv\":{\"id\":\"GHSA-x\"}}\n\n")
+	if err := c.parse(shard, data); err != nil || c.AdvisoryCount != 1 || len(c.advisoryBlobs) != 1 {
+		t.Fatalf("valid shard: %v %d", err, c.AdvisoryCount)
+	}
+	var got []store.AdvisoryRecord
+	if err := parseAdvisories(shard, data, func(r []store.AdvisoryRecord) error { got = append(got, r...); return nil }, func() {}); err != nil || len(got) != 1 || got[0].SeverityLabel != "high" {
+		t.Fatalf("records: %v %+v", err, got)
 	}
 }
 
@@ -258,5 +265,22 @@ func TestRootLicenseRole(t *testing.T) {
 	msg := []byte("manifest")
 	if n := root.countValid(RoleFeed, msg, sign(msg, []ed25519.PrivateKey{lk}), now); n != 0 {
 		t.Errorf("license key counted as feed key: %d", n)
+	}
+}
+
+// A shard is handed over in batches of advisoryBatch records, all of them.
+func TestParseAdvisoriesBatches(t *testing.T) {
+	var b strings.Builder
+	for i := range 2*advisoryBatch + 3 {
+		fmt.Fprintf(&b, "{\"app_id\":\"immich\",\"osv\":{\"id\":\"GHSA-%d\"}}\n", i)
+	}
+	var sizes []int
+	n := 0
+	err := parseAdvisories(Blob{Name: "advisories/shard-00"}, []byte(b.String()), func(r []store.AdvisoryRecord) error {
+		sizes = append(sizes, len(r))
+		return nil
+	}, func() { n++ })
+	if err != nil || n != 2*advisoryBatch+3 || len(sizes) != 3 || sizes[0] != advisoryBatch || sizes[2] != 3 {
+		t.Fatalf("err %v, counted %d, batches %v", err, n, sizes)
 	}
 }

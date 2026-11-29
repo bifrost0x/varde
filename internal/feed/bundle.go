@@ -63,10 +63,13 @@ type Content struct {
 	Catalog []catalog.Entry
 	// Generated are the generated catalog entries, which rank below the
 	// reviewed ones (catalog.BuildLayered).
-	Generated  []catalog.Entry
-	Advisories []store.AdvisoryRecord
-	KEV        []store.KEVEntry
-	EPSS       []store.EPSSEntry
+	Generated []catalog.Entry
+	// AdvisoryCount is the number of advisories of the manifest. The
+	// records themselves stay in the verified blob cache until install.
+	AdvisoryCount int
+	advisoryBlobs []Blob
+	KEV           []store.KEVEntry
+	EPSS          []store.EPSSEntry
 	// Index is the first-party index of the package (image to source
 	// repository), nil when the package has none.
 	Index *applists.Table
@@ -181,31 +184,58 @@ func (c *Content) parse(b Blob, data []byte) error {
 			c.EPSS = append(c.EPSS, store.EPSSEntry{CVE: l.CVE, Score: l.Score, Percentile: l.Percentile, Date: l.Date})
 		}
 	case strings.HasPrefix(b.Name, "advisories/"):
-		sc := bufio.NewScanner(bytes.NewReader(data))
-		sc.Buffer(make([]byte, 64<<10), maxAdvisoryLine)
-		n := 0
-		for sc.Scan() {
-			n++
-			line := bytes.TrimSpace(sc.Bytes())
-			if len(line) == 0 {
-				continue
-			}
-			var a AdvisoryLine
-			if err := decodeStrict(line, &a); err != nil {
-				return fmt.Errorf("%s line %d: %w", b.Name, n, err)
-			}
-			if !appIDRe.MatchString(a.AppID) || a.OSV.ID == "" || len(a.OSV.ID) > 128 || a.CVSS < 0 || a.CVSS > 10 || len(a.Severity) > 16 {
-				return fmt.Errorf("%s line %d: invalid record", b.Name, n)
-			}
-			c.Advisories = append(c.Advisories, store.AdvisoryRecord{
-				AppID: a.AppID, Source: store.FeedSource, Vuln: a.OSV, CVSS: a.CVSS, SeverityLabel: strings.ToLower(a.Severity),
-			})
+		// Checked and counted here; the records are read again blob by blob
+		// when they are installed, so they are never all in memory at once.
+		if err := parseAdvisories(b, data, func([]store.AdvisoryRecord) error { return nil }, func() { c.AdvisoryCount++ }); err != nil {
+			return err
 		}
-		if err := sc.Err(); err != nil {
-			return fmt.Errorf("%s: %w", b.Name, err)
-		}
+		c.advisoryBlobs = append(c.advisoryBlobs, b)
 	default:
 		return errors.New("unknown blob " + b.Name)
+	}
+	return nil
+}
+
+// advisoryBatch is how many records of a shard are handed over at once.
+const advisoryBatch = 500
+
+// parseAdvisories checks the lines of an advisory shard and hands the
+// records to add in batches, which add must not keep: the slice is reused.
+// counted is called for every record.
+func parseAdvisories(b Blob, data []byte, add func([]store.AdvisoryRecord) error, counted func()) error {
+	sc := bufio.NewScanner(bytes.NewReader(data))
+	sc.Buffer(make([]byte, 64<<10), maxAdvisoryLine)
+	n := 0
+	batch := make([]store.AdvisoryRecord, 0, advisoryBatch)
+	for sc.Scan() {
+		n++
+		line := bytes.TrimSpace(sc.Bytes())
+		if len(line) == 0 {
+			continue
+		}
+		var a AdvisoryLine
+		if err := decodeStrict(line, &a); err != nil {
+			return fmt.Errorf("%s line %d: %w", b.Name, n, err)
+		}
+		if !appIDRe.MatchString(a.AppID) || a.OSV.ID == "" || len(a.OSV.ID) > 128 || a.CVSS < 0 || a.CVSS > 10 || len(a.Severity) > 16 {
+			return fmt.Errorf("%s line %d: invalid record", b.Name, n)
+		}
+		counted()
+		batch = append(batch, store.AdvisoryRecord{
+			AppID: a.AppID, Source: store.FeedSource, Vuln: a.OSV, CVSS: a.CVSS, SeverityLabel: strings.ToLower(a.Severity),
+		})
+		if len(batch) == advisoryBatch {
+			if err := add(batch); err != nil {
+				return err
+			}
+			batch = batch[:0]
+		}
+	}
+	if err := sc.Err(); err != nil {
+		return fmt.Errorf("%s: %w", b.Name, err)
+	}
+	if len(batch) > 0 {
+		return add(batch)
 	}
 	return nil
 }

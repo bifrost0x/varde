@@ -471,7 +471,7 @@ func (c *Client) updateFrom(ctx context.Context, channel string, f Fetcher) (Res
 	c.setTags(ctx, content.Tags)
 	c.etag[f.String()] = newETag
 	c.gc(m)
-	c.Log.Info("feed applied", "channel", channel, "sequence", m.Sequence, "catalog", m.CatalogVersion, "advisories", len(content.Advisories), "mirror", f.String())
+	c.Log.Info("feed applied", "channel", channel, "sequence", m.Sequence, "catalog", m.CatalogVersion, "advisories", content.AdvisoryCount, "mirror", f.String())
 	return Result{Sequence: m.Sequence, Applied: true}, nil
 }
 
@@ -527,26 +527,7 @@ func (c *Client) readContent(ctx context.Context, m *Manifest, f Fetcher) (*Cont
 		if !knownBlob(b.Name) {
 			continue
 		}
-		path := filepath.Join(c.Dir, blobDir, b.SHA256)
-		data, err := os.ReadFile(path) //nolint:gosec // name is a validated hex hash
-		if err == nil && checkHash(b, data) != nil {
-			data, err = nil, os.ErrNotExist // corrupt cache entry: fetch again
-		}
-		if err != nil {
-			if f == nil {
-				return nil, fmt.Errorf("blob %s missing from the cache", b.Name)
-			}
-			if data, _, _, err = f.Get(ctx, "v1/blobs/sha256/"+b.SHA256, "", b.Size); err != nil {
-				return nil, fmt.Errorf("blob %s: %w", b.Name, err)
-			}
-			if err := checkHash(b, data); err != nil {
-				return nil, err
-			}
-			if err := fsutil.WriteFileAtomic(path, data, 0o600); err != nil {
-				return nil, err
-			}
-		}
-		raw, err := unpack(b, data)
+		raw, err := c.readBlob(ctx, b, f)
 		if err != nil {
 			return nil, err
 		}
@@ -557,14 +538,58 @@ func (c *Client) readContent(ctx context.Context, m *Manifest, f Fetcher) (*Cont
 	return content, nil
 }
 
+// readBlob returns the unpacked content of a blob of a verified manifest:
+// from the cache when its hash matches, otherwise fetched with f (nil: the
+// cache only) and cached.
+func (c *Client) readBlob(ctx context.Context, b Blob, f Fetcher) ([]byte, error) {
+	path := filepath.Join(c.Dir, blobDir, b.SHA256)
+	data, err := os.ReadFile(path) //nolint:gosec // name is a validated hex hash
+	if err == nil && checkHash(b, data) != nil {
+		data, err = nil, os.ErrNotExist // corrupt cache entry: fetch again
+	}
+	if err != nil {
+		if f == nil {
+			return nil, fmt.Errorf("blob %s missing from the cache", b.Name)
+		}
+		if data, _, _, err = f.Get(ctx, "v1/blobs/sha256/"+b.SHA256, "", b.Size); err != nil {
+			return nil, fmt.Errorf("blob %s: %w", b.Name, err)
+		}
+		if err := checkHash(b, data); err != nil {
+			return nil, err
+		}
+		if err := fsutil.WriteFileAtomic(path, data, 0o600); err != nil {
+			return nil, err
+		}
+	}
+	return unpack(b, data)
+}
+
+// advisories hands the advisories of content to add shard by shard, read
+// again from the blob cache readContent filled and checked against the
+// manifest's hashes.
+func (c *Client) advisories(ctx context.Context, content *Content) func(add func([]store.AdvisoryRecord) error) error {
+	return func(add func([]store.AdvisoryRecord) error) error {
+		for _, b := range content.advisoryBlobs {
+			raw, err := c.readBlob(ctx, b, nil)
+			if err != nil {
+				return err
+			}
+			if err := parseAdvisories(b, raw, add, func() {}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+}
+
 // install applies the verified content: database first (one transaction),
 // then the manifest files (previous kept for fallback). A crash between the
 // two leaves the database ahead; activeMatches then forces a reinstall of
 // the same sequence on the next update.
 func (c *Client) install(ctx context.Context, channel string, m *Manifest, data, sig []byte, hash string, content *Content, now time.Time) error {
 	err := c.Store.ApplyFeed(ctx, store.FeedData{
-		State:      store.FeedState{Channel: channel, Sequence: m.Sequence, ManifestSHA256: hash, CreatedAt: m.CreatedAt, ExpiresAt: m.ExpiresAt, VerifiedAt: now},
-		Advisories: content.Advisories, KEV: content.KEV, EPSS: content.EPSS,
+		State:           store.FeedState{Channel: channel, Sequence: m.Sequence, ManifestSHA256: hash, CreatedAt: m.CreatedAt, ExpiresAt: m.ExpiresAt, VerifiedAt: now},
+		AdvisoryBatches: c.advisories(ctx, content), KEV: content.KEV, EPSS: content.EPSS,
 	}, now)
 	if err != nil {
 		return err

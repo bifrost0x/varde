@@ -30,8 +30,11 @@ type FeedState struct {
 type FeedData struct {
 	State      FeedState
 	Advisories []AdvisoryRecord // AppID set on every record
-	KEV        []KEVEntry
-	EPSS       []EPSSEntry
+	// AdvisoryBatches, when set, hands further advisories over in batches
+	// inside the transaction, so a large feed is never held whole.
+	AdvisoryBatches func(add func([]AdvisoryRecord) error) error
+	KEV             []KEVEntry
+	EPSS            []EPSSEntry
 }
 
 // FeedFloor is the newest manifest ever applied from one channel.
@@ -71,6 +74,13 @@ func (s *Store) ApplyFeed(ctx context.Context, d FeedData, now time.Time) error 
 		}
 		if err := insertAdvisories(ctx, tx, FeedSource, d.Advisories, now); err != nil {
 			return err
+		}
+		if d.AdvisoryBatches != nil {
+			if err := d.AdvisoryBatches(func(recs []AdvisoryRecord) error {
+				return insertAdvisories(ctx, tx, FeedSource, recs, now)
+			}); err != nil {
+				return err
+			}
 		}
 		if _, err := tx.ExecContext(ctx, `DELETE FROM kev`); err != nil {
 			return fmt.Errorf("clear kev: %w", err)

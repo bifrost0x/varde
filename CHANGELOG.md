@@ -230,8 +230,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- Lower memory use: Debian's security tracker is read an issue at a time, which removes a spike of
-  almost 300 MiB on the first refresh, and freed memory is returned after each refresh.
+- Lower memory use: the data package is installed shard by shard and Debian's security tracker
+  is read an issue at a time; the first start peaks at about 130 MiB instead of almost 300 MiB,
+  and freed memory is returned after each refresh. Advisories are stored compressed, which
+  shrinks the database by about 40 %.
 - The interface starts from apps instead of findings (ADR 0043). The front page lists what
   runs, each app under what it needs: a card with the one version to install, why, and the
   image line to copy, or a quiet row that says what "nothing" rests on. Each app has a page
