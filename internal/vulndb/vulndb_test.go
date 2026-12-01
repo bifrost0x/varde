@@ -6,6 +6,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -622,5 +623,58 @@ func TestUnimportantKeptForCatalogApps(t *testing.T) {
 	}
 	if !found {
 		t.Error("unimportant entry missing for a catalog app")
+	}
+}
+
+func TestParseSecDBStreamsAndBounds(t *testing.T) {
+	// The packages may come before the other keys.
+	in := `{"packages":[{"pkg":{"name":"zlib","secfixes":{"1.3.1-r0":["CVE-2023-45853"]}}}],"reponame":"main","archs":["x86_64"]}`
+	recs := collect(t, func(emit func(Record) error) error {
+		return parseSecDB(strings.NewReader(in), "Alpine:v3.22", "ALPINE-", stamp, emit)
+	})
+	if _, ok := recs["ALPINE-CVE-2023-45853"]; len(recs) != 1 || !ok {
+		t.Fatalf("records %+v", recs)
+	}
+	for _, bad := range []string{`[]`, `{"packages":{}}`, `{"packages":[{"pkg":1}]}`, `{"packages":[`} {
+		if err := parseSecDB(strings.NewReader(bad), "Alpine:v3.22", "ALPINE-", stamp, func(Record) error { return nil }); err == nil {
+			t.Errorf("parseSecDB(%q) accepted", bad)
+		}
+	}
+	var b strings.Builder
+	b.WriteString(`{"packages":[`)
+	for i := range maxSecDBPackages + 1 {
+		if i > 0 {
+			b.WriteString(",")
+		}
+		b.WriteString(`{"pkg":{"name":"p"}}`)
+	}
+	b.WriteString("]}")
+	if err := parseSecDB(strings.NewReader(b.String()), "Alpine:v3.22", "ALPINE-", stamp, func(Record) error { return nil }); err == nil {
+		t.Error("more packages than allowed were accepted")
+	}
+}
+
+func TestParseUbuntuOVALBounded(t *testing.T) {
+	old := maxOVALEntries
+	maxOVALEntries = 2
+	defer func() { maxOVALEntries = old }()
+	in := `<oval_definitions><tests>` +
+		`<dpkginfo_test id="t1"><state state_ref="s1"/></dpkginfo_test>` +
+		`<dpkginfo_test id="t2"><state state_ref="s2"/></dpkginfo_test>` +
+		`<dpkginfo_test id="t3"><state state_ref="s3"/></dpkginfo_test>` +
+		`</tests></oval_definitions>`
+	err := parseUbuntuOVAL(strings.NewReader(in), "Ubuntu:24.04:LTS", stamp, func(Record) error { return nil })
+	if !errors.Is(err, errOVALTooLarge) {
+		t.Fatalf("err = %v, want the entry limit", err)
+	}
+}
+
+func TestCacheLineTooLong(t *testing.T) {
+	if _, ok, err := cacheLine([]string{"k"}, json.RawMessage(`{"id":"x"}`)); err != nil || !ok {
+		t.Fatalf("small record refused: %v", err)
+	}
+	big := json.RawMessage(`"` + strings.Repeat("a", maxLine) + `"`)
+	if _, ok, err := cacheLine([]string{"k"}, big); err != nil || ok {
+		t.Fatalf("a line longer than Select reads was kept: %v", err)
 	}
 }
