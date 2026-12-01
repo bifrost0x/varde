@@ -562,7 +562,11 @@ type imageFinding struct {
 	Floating, Pinned bool
 	// Local is set when the image has no registry digest: it was built on
 	// the host, and a rebuild fixes it.
-	Local   bool
+	Local bool
+	// NoFix is set when Varde compared the upstream image and no newer one
+	// fixes the container's flaws: pulling changes nothing, so the page
+	// says so instead of asking for a newer image.
+	NoFix   bool
 	Compose *remedy.Compose
 	// Release says what the newest release of the app fixes.
 	Release *releaseView
@@ -579,6 +583,7 @@ func (a *app) imageFinding(ctx context.Context, m match.Finding, wl inventory.Wo
 		var st upstream.Status
 		if raw, ok := all[wl.ID]; ok && json.Unmarshal(raw, &st) == nil {
 			v.Local = st.Reason == upstream.ReasonLocal
+			v.NoFix = !v.Local && (st.Kind == upstream.NoUpstreamFix || st.Kind == upstream.UpdateNoEffect)
 		}
 	}
 	if ids, err := a.d.Store.Identifications(ctx); err == nil {
