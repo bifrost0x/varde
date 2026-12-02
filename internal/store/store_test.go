@@ -8,9 +8,11 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 	"time"
 
+	"github.com/bifrost0x/varde/internal/advisory"
 	"github.com/bifrost0x/varde/internal/inventory"
 )
 
@@ -58,14 +60,108 @@ func TestOpenCreatesPrivateFileAndIsIdempotent(t *testing.T) {
 	_ = s2.Close()
 }
 
-func TestOpenRefusesNewerSchema(t *testing.T) {
+// A database a newer Varde migrated additively still opens: the previous
+// release starts after an upgrade, works on the data, and the newer
+// release takes the database back afterwards.
+func TestOpenRunsOnAdditiveNewerSchema(t *testing.T) {
 	s, path := openTest(t)
-	if _, err := s.db.ExecContext(t.Context(), "INSERT INTO schema_migrations (version, name, applied_at) VALUES (9999, 'future', 0)"); err != nil {
-		t.Fatal(err)
+	ctx := t.Context()
+	for _, q := range []string{
+		"ALTER TABLE advisories ADD COLUMN future_note TEXT NOT NULL DEFAULT ''",
+		"CREATE TABLE future_things (id INTEGER PRIMARY KEY) STRICT",
+		"INSERT INTO schema_migrations (version, name, applied_at) VALUES (9999, '9999_future.sql', 0)",
+	} {
+		if _, err := s.db.ExecContext(ctx, q); err != nil {
+			t.Fatal(err)
+		}
 	}
 	_ = s.Close()
-	if _, err := Open(t.Context(), path); err == nil {
-		t.Fatal("expected refusal of newer schema")
+
+	old, err := Open(ctx, path)
+	if err != nil {
+		t.Fatalf("the older binary refused an additive newer schema: %v", err)
+	}
+	if old.NewerSchema() != 9999 {
+		t.Errorf("NewerSchema() = %d", old.NewerSchema())
+	}
+	now := time.Now()
+	rec := AdvisoryRecord{AppID: "immich", Vuln: advisory.Vulnerability{ID: "GHSA-a", Modified: now}}
+	if err := old.ReplaceAdvisories(ctx, "immich", "github", []AdvisoryRecord{rec}, now); err != nil {
+		t.Fatalf("write on the newer schema: %v", err)
+	}
+	if recs, err := old.Advisories(ctx, "immich"); err != nil || len(recs) != 1 {
+		t.Fatalf("read on the newer schema: %v %d", err, len(recs))
+	}
+	var n int
+	if err := old.db.QueryRowContext(ctx, "SELECT COUNT(*) FROM schema_migrations WHERE version = 9999").Scan(&n); err != nil || n != 1 {
+		t.Fatalf("the newer migration record was touched: %v %d", err, n)
+	}
+	_ = old.Close()
+
+	again, err := Open(ctx, path)
+	if err != nil {
+		t.Fatalf("reopen: %v", err)
+	}
+	_ = again.Close()
+}
+
+// A newer migration that an older binary cannot run on raises the floor,
+// and the older binary refuses the database instead of misreading it.
+func TestOpenRefusesNewerSchemaAboveFloor(t *testing.T) {
+	s, path := openTest(t)
+	ctx := t.Context()
+	for _, q := range []string{
+		"INSERT INTO schema_migrations (version, name, applied_at) VALUES (9999, '9999_future.sql', 0)",
+		"UPDATE schema_floor SET version = 9999 WHERE id = 1",
+	} {
+		if _, err := s.db.ExecContext(ctx, q); err != nil {
+			t.Fatal(err)
+		}
+	}
+	_ = s.Close()
+	if _, err := Open(ctx, path); err == nil || !strings.Contains(err.Error(), "restore the backup") {
+		t.Fatalf("expected a refusal that names the way back, got %v", err)
+	}
+}
+
+// Without the floor table (a database from before migration 0038) a newer
+// schema is refused, as before.
+func TestOpenRefusesNewerSchemaWithoutFloor(t *testing.T) {
+	s, path := openTest(t)
+	ctx := t.Context()
+	for _, q := range []string{
+		"DROP TABLE schema_floor",
+		"INSERT INTO schema_migrations (version, name, applied_at) VALUES (9999, '9999_future.sql', 0)",
+	} {
+		if _, err := s.db.ExecContext(ctx, q); err != nil {
+			t.Fatal(err)
+		}
+	}
+	_ = s.Close()
+	if _, err := Open(ctx, path); err == nil {
+		t.Fatal("expected refusal of a newer schema without a floor")
+	}
+}
+
+// The marker raises the floor when its migration is applied; the floor
+// starts at 37, the compressed advisories.
+func TestBreaksRollbackMarker(t *testing.T) {
+	if !hasLine("-- a\n  -- varde: breaks-rollback  \nALTER TABLE x ADD y;", breaksRollback) || hasLine("-- varde: breaks-rollback-not", breaksRollback) {
+		t.Fatal("marker detection")
+	}
+	s, _ := openTest(t)
+	var floor int
+	if err := s.db.QueryRowContext(t.Context(), "SELECT version FROM schema_floor WHERE id = 1").Scan(&floor); err != nil || floor != 37 {
+		t.Fatalf("floor = %d, %v", floor, err)
+	}
+	migs, err := loadMigrations()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, m := range migs {
+		if m.breaks && m.version > floor {
+			t.Errorf("migration %s breaks the way back but the floor is %d", m.name, floor)
+		}
 	}
 }
 

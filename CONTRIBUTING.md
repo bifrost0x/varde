@@ -31,6 +31,11 @@ make run-dev        # local server on 127.0.0.1:8080
 - `context.Context` first, errors wrapped with context, structured logging via `log/slog`.
 - Packages live under `internal/`; interfaces are defined by the consuming package.
 - Tests are part of the change. Parsers and matchers get fuzz tests.
+- Database migrations keep the way back: the previous release has to start on a database the new
+  one migrated. Add tables and columns (with defaults); do not drop, rename or reuse them, and do
+  not change what an existing column holds. A migration that cannot keep this carries the line
+  `-- varde: breaks-rollback`, which raises the schema floor (migration 0038); say why in the pull
+  request.
 
 ## Commits and pull requests
 

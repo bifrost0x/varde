@@ -74,6 +74,9 @@ func serve(ctx context.Context, cfg config.Config, logger *slog.Logger, deps ser
 	if err != nil {
 		return err
 	}
+	if v := st.NewerSchema(); v > 0 {
+		logger.Warn("the database was migrated by a newer Varde; running on it without changing its schema", "schema", v)
+	}
 	defer func() {
 		if err := st.Close(); err != nil {
 			logger.Error("closing database", "err", err)

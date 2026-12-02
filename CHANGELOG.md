@@ -10,6 +10,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- The way back after an upgrade: a release starts on a database a newer release migrated, as long
+  as the newer one changed nothing it cannot run on, so going back to the previous version needs
+  no restore. A migration that breaks this raises the database's schema floor and is named in the
+  changelog.
 - The exact way to apply each update, in the terms of what deployed it (ADR 0048): a Compose
   command that runs from any directory with the project's name and files, the clicks in
   Portainer for its stacks and on Unraid's Docker page for its containers, the image pull for a
