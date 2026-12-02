@@ -7,6 +7,7 @@ import (
 	"html"
 	"log/slog"
 	"net/url"
+	"regexp"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -134,6 +135,22 @@ func TestCardCyberChefBundledKEV(t *testing.T) {
 	mustNotContain(t, "card", card, "Update now", "Pull a newer image", "reachable in your network", "Mitigate now")
 	mustContain(t, "page", page, "none: the running image is the newest of its tag", "Snooze until a fixed image appears")
 	mustNotContain(t, "page", page, "Pull a newer image")
+}
+
+// The flaw's own page says the same as the card: no newer image fixes it,
+// so it does not ask for one or offer a pull.
+func TestFindingPageNoUpstreamFix(t *testing.T) {
+	h := newHarness(t)
+	h.signIn(t)
+	page := chefLab(t, h, "mpepping/cyberchef:latest", "busybox", &store.UpstreamCheck{HeadDigest: runDigest})
+	link := regexp.MustCompile(`href="(/findings/[0-9a-f]+)"`).FindStringSubmatch(page)
+	if link == nil {
+		t.Fatal("no finding linked from the app page")
+	}
+	_, body := h.do(t, "GET", link[1], nil, nil)
+	text := stripTags(html.UnescapeString(body))
+	mustContain(t, "finding page", text, "no image upstream fixes this yet", "pulling it changes nothing")
+	mustNotContain(t, "finding page", text, "pull the image again and recreate the container", "update the container to a newer image")
 }
 
 // The same with the KEV in openssl, which nginx loads: urgent without a

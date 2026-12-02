@@ -94,7 +94,10 @@ an atomic pointer (`catalog.Live`) so a feed can replace it while requests read 
 ## Persistence
 
 `<VARDE_DATA_DIR>` holds `varde.db` (WAL), `ca/` (agent CA, key 0600) and `feed/` (trusted root,
-active and previous manifest, blob cache). Migrations are embedded and forward-only. Retention:
+active and previous manifest, blob cache). Migrations are embedded, forward-only and additive. The table `schema_floor`
+names the oldest schema a binary must know to use the database: an older release whose newest
+migration reaches it starts on a database a newer release migrated and leaves the schema as it is;
+below it, it refuses to start. Retention:
 notification log 30 days, resolved findings and removed workloads 90 days.
 
 ## Security boundaries

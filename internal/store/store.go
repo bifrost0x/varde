@@ -29,6 +29,9 @@ var ErrNotFound = errors.New("not found")
 // Store is the SQLite-backed state store.
 type Store struct {
 	db *sql.DB
+	// newerSchema is set when a newer Varde migrated the database (see
+	// migrate); this binary then runs on it without migrating.
+	newerSchema int
 }
 
 // Open opens (creating if needed) the database at path, applies pending
@@ -88,7 +91,13 @@ type migration struct {
 	version int
 	name    string
 	sql     string
+	// breaks is set for a migration an older binary cannot run on: it
+	// raises the schema floor (migration 0038) to its own version.
+	breaks bool
 }
+
+// breaksRollback marks a migration an older binary cannot run on.
+const breaksRollback = "-- varde: breaks-rollback"
 
 func loadMigrations() ([]migration, error) {
 	entries, err := fs.ReadDir(migrationFS, "migrations")
@@ -115,14 +124,16 @@ func loadMigrations() ([]migration, error) {
 		if err != nil {
 			return nil, fmt.Errorf("read migration %s: %w", name, err)
 		}
-		out = append(out, migration{version: v, name: name, sql: string(b)})
+		out = append(out, migration{version: v, name: name, sql: string(b), breaks: hasLine(string(b), breaksRollback)})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].version < out[j].version })
 	return out, nil
 }
 
 // migrate applies pending forward-only migrations, each in its own
-// transaction. A database written by a newer version is refused.
+// transaction. A database a newer version has migrated is used as it is
+// when its schema floor allows this binary, so the previous release starts
+// again after an upgrade; otherwise it is refused.
 func (s *Store) migrate(ctx context.Context) error {
 	if _, err := s.db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS schema_migrations (
 		version    INTEGER PRIMARY KEY,
@@ -140,7 +151,15 @@ func (s *Store) migrate(ctx context.Context) error {
 		return err
 	}
 	if latest := migs[len(migs)-1].version; current > latest {
-		return fmt.Errorf("database schema version %d is newer than this binary supports (%d); refusing to start", current, latest)
+		floor, err := s.schemaFloor(ctx, current)
+		if err != nil {
+			return err
+		}
+		if floor > latest {
+			return fmt.Errorf("database schema version %d needs a Varde that knows schema version %d (this one knows %d); refusing to start: update Varde, or restore the backup taken before the upgrade", current, floor, latest)
+		}
+		s.newerSchema = current
+		return nil
 	}
 	for _, m := range migs {
 		if m.version <= current {
@@ -154,12 +173,52 @@ func (s *Store) migrate(ctx context.Context) error {
 				m.version, m.name, time.Now().UnixMilli()); err != nil {
 				return fmt.Errorf("record migration %s: %w", m.name, err)
 			}
+			if m.breaks {
+				if _, err := tx.ExecContext(ctx, "UPDATE schema_floor SET version = ? WHERE id = 1", m.version); err != nil {
+					return fmt.Errorf("raise schema floor for %s: %w", m.name, err)
+				}
+			}
 			return nil
 		}); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+// schemaFloor is the oldest schema version a binary must know to run on
+// the database (migration 0038). A database without the table is treated
+// as needing its own version.
+func (s *Store) schemaFloor(ctx context.Context, current int) (int, error) {
+	var tables int
+	if err := s.db.QueryRowContext(ctx, "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'schema_floor'").Scan(&tables); err != nil {
+		return 0, fmt.Errorf("read schema floor: %w", err)
+	}
+	if tables == 0 {
+		return current, nil
+	}
+	var floor int
+	err := s.db.QueryRowContext(ctx, "SELECT version FROM schema_floor WHERE id = 1").Scan(&floor)
+	switch {
+	case errors.Is(err, sql.ErrNoRows):
+		return current, nil
+	case err != nil:
+		return 0, fmt.Errorf("read schema floor: %w", err)
+	}
+	return floor, nil
+}
+
+// NewerSchema is the schema version of a database a newer Varde migrated,
+// 0 when this binary knows the database's schema.
+func (s *Store) NewerSchema() int { return s.newerSchema }
+
+func hasLine(text, line string) bool {
+	for _, l := range strings.Split(text, "\n") {
+		if strings.TrimSpace(l) == line {
+			return true
+		}
+	}
+	return false
 }
 
 func (s *Store) inTx(ctx context.Context, fn func(*sql.Tx) error) error {

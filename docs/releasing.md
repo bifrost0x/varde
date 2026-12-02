@@ -5,6 +5,10 @@ image (below); no release and no binaries. Images are published on GHCR only.
 
 1. Move the `[Unreleased]` entries in `CHANGELOG.md` under a new `## [x.y.z] - YYYY-MM-DD` heading
    and commit.
+   If the release adds migrations, check the way back once: start the previous release on a copy
+   of a data directory, start the new release on it, then the previous one again; it has to start
+   and show its pages. A migration marked `-- varde: breaks-rollback` makes the previous release
+   refuse instead; name that in the changelog.
 2. Tag the commit and push the tag:
 
    ```sh

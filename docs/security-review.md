@@ -96,10 +96,12 @@ code, no external hosts contacted.
 | Info | `VARDE_WEBSSH_URL` from the environment allowed a query and a fragment, unlike the setting | Both use the same check (`TestWebSSHURL`) |
 | Info | The CSV guard missed a leading line break, leading spaces and full-width formula characters | Covered (`TestCSVRowNeutralisesFormulas`) |
 
-Accepted for now: the Ubuntu OVAL and secdb parsers bound the input size but not the number of
-tests, states or packages they keep while parsing, and a single cached record over 16 MiB fails
-its dataset. Only the publishers of the data, or whoever breaks TLS to them, control that input;
-the downloads are size-capped and the parse runs once a day.
+A follow-up of the same review closed the remaining parser gaps: the Ubuntu OVAL parser bounds
+the tests, states and CVE references it keeps (`TestParseUbuntuOVALBounded`), secdb files are read
+a package at a time with the package limit checked while reading (`TestParseSecDBStreamsAndBounds`),
+and a record too large for the cache is skipped and logged instead of failing its dataset
+(`TestCacheLineTooLong`). Only the publishers of the data, or whoever breaks TLS to them, control
+that input.
 
 Checked without findings: cache file names (fixed keys, no traversal), temporary files and their
 cleanup, the zip limits of osv.dev's exports, upstream text in the interface (escaped, no

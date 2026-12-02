@@ -585,5 +585,8 @@ losing the keys makes stored integration secrets unreadable.
   and start Varde with that volume. Restore refuses a data directory that already holds a database.
 - **Upgrade:** take a backup, change `VARDE_VERSION` (or, on `latest`, `docker compose pull`),
   `docker compose up -d`. Migrations run at
-  start and only add to the schema. A newer database is refused by an older Varde, so a downgrade
-  is a restore of the backup taken before the upgrade.
+  start and only add to the schema, so the previous release starts again on the upgraded data:
+  to go back, change `VARDE_VERSION` back and `docker compose up -d`; the log notes that a newer
+  Varde migrated the database. A release whose changes an older one could not run on says so in
+  the changelog; that older Varde then refuses to start, and going back means restoring the backup
+  taken before the upgrade.
