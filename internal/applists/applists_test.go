@@ -305,6 +305,8 @@ func TestBuildDropsHelpersAndGuardsTiebreak(t *testing.T) {
 
 // The archive is bounded as a whole, not only per file.
 func TestParseUmbrelTotalSize(t *testing.T) {
+	defer func(old int64) { maxArchive = old }(maxArchive)
+	maxArchive = 3 * maxMember
 	files := map[string]string{}
 	filler := strings.Repeat("#", maxMember-64)
 	for i := range maxArchive/maxMember + 2 {

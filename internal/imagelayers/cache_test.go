@@ -10,7 +10,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"os"
 	"sort"
 	"strings"
 	"testing"
@@ -66,14 +65,7 @@ func snapshot(v *View) string {
 // A view rebuilt from layer records is the view read from the blobs, and
 // the rebuild opens no blob.
 func TestCacheReplaysLayers(t *testing.T) {
-	exe, err := os.Executable()
-	if err != nil {
-		t.Skip(err)
-	}
-	bin, err := os.ReadFile(exe) //nolint:gosec // the running test binary
-	if err != nil {
-		t.Skip(err)
-	}
+	bin := goProgram()
 	status2 := statusFile + "Package: libc6\nStatus: install ok installed\nVersion: 2.36-9+deb12u4\n\n"
 	cases := map[string]struct {
 		cfg    docker.ImageConfig

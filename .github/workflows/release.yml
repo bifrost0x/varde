@@ -16,7 +16,6 @@ permissions: {}
 env:
   GHCR_IMAGE: ghcr.io/bifrost0x/varde
   GOVULNCHECK_VERSION: v1.9.0
-  GOLANGCI_LINT_VERSION: v2.15.0
 
 concurrency:
   group: release-${{ github.ref }}
@@ -27,7 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    # The same checks as CI, so a tag cannot release what CI would refuse.
+      actions: read   # read the CI result of the tagged commit
+    # A tag releases only a commit CI passed: the race tests, lint and fuzz
+    # smoke of the ci workflow ran on this exact commit and are not repeated.
+    # The checks whose answer can change after CI ran (vulnerability data,
+    # secret scan of the full history) and the release's own checks run here.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,6 +38,24 @@ jobs:
           persist-credentials: false
       - name: tag is on main
         run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "the tagged commit is not on main"; exit 1; }
+      - name: CI passed on the tagged commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Waits up to 30 minutes for a ci run of this commit pushed to main
+        # that is still going; any other outcome than success stops the release.
+        run: |
+          for i in $(seq 1 60); do
+            run=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${GITHUB_SHA}&event=push&branch=main&per_page=1" \
+              --jq '.workflow_runs[0] // empty | [.status, .conclusion // ""] | join(" ")')
+            case "$run" in
+              "completed success") echo "ci passed on ${GITHUB_SHA}"; exit 0 ;;
+              completed*) echo "ci on ${GITHUB_SHA}: ${run}"; exit 1 ;;
+              "") echo "no ci run of ${GITHUB_SHA} on main"; exit 1 ;;
+            esac
+            echo "ci on ${GITHUB_SHA}: ${run}; waiting"
+            sleep 30
+          done
+          echo "ci on ${GITHUB_SHA} did not finish within 30 minutes"; exit 1
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
@@ -42,10 +63,6 @@ jobs:
       - name: gofmt
         run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
       - run: go vet ./...
-      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
-        with:
-          version: ${{ env.GOLANGCI_LINT_VERSION }}
-      - run: go test -race -count=1 ./...
       - run: go run golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VERSION} ./...
       - name: gitleaks (full history)
         run: >
