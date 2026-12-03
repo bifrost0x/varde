@@ -19,9 +19,11 @@ const (
 	maxApps = 20000
 	// maxMember is the largest file read from an archive.
 	maxMember = 4 << 20
-	// maxArchive is the most an archive may unpack to in total.
-	maxArchive = 256 << 20
 )
+
+// maxArchive is the most an archive may unpack to in total; a variable so
+// that a test can reach it without building a quarter of a gigabyte.
+var maxArchive int64 = 256 << 20
 
 // rawString reads a JSON value that should be a string; anything else
 // (null, a number, a list) is empty. Lists are written by many hands.

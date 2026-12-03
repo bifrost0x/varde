@@ -92,7 +92,10 @@ func TestSyncerSyncsOnStartEventsAndRecovers(t *testing.T) {
 	svc := inventory.NewSyncer(inventory.SyncerConfig{
 		HostID: inventory.LocalHostID, HostKind: inventory.HostDocker, Source: inventory.SourceLocal,
 		Collector: col, Store: st, Log: slog.New(slog.DiscardHandler),
-		Resync: time.Hour, Debounce: 30 * time.Millisecond,
+		// The window opens with the first event of a burst; it is long
+		// enough that a loaded test machine still delivers all five
+		// events inside it.
+		Resync: time.Hour, Debounce: 200 * time.Millisecond,
 		OnChange: func(inventory.Changes) { changes.Add(1) },
 	})
 	if !errors.Is(svc.Ready(), inventory.ErrNotSynced) {

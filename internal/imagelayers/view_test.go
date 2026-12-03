@@ -8,12 +8,12 @@ import (
 	"compress/gzip"
 	"context"
 	"crypto/sha256"
+	"encoding/binary"
 	"encoding/hex"
 	"errors"
 	"fmt"
 	"hash"
 	"io"
-	"os"
 	"strings"
 	"testing"
 
@@ -423,14 +423,7 @@ func TestReadPackagesOnView(t *testing.T) {
 }
 
 func TestGoProgramsOnView(t *testing.T) {
-	exe, err := os.Executable()
-	if err != nil {
-		t.Skip(err)
-	}
-	bin, err := os.ReadFile(exe) //nolint:gosec // the running test binary
-	if err != nil {
-		t.Skip(err)
-	}
+	bin := goProgram()
 	img := newImage(t, tarType,
 		[]entry{file("usr/local/bin/gosu", string(bin)), file("usr/local/bin/docker-entrypoint.sh", strings.Repeat("#", 2048)), file("usr/bin/app", string(bin))},
 		[]entry{symlink("bin", "usr/bin")},
@@ -541,4 +534,22 @@ func TestBuildStopsOnCancel(t *testing.T) {
 	if _, err := Build(ctx, img.layers, img.open, docker.ImageConfig{}, Limits{}); !errors.Is(err, context.Canceled) {
 		t.Fatalf("cancelled build: err %v", err)
 	}
+}
+
+// goProgram is a small stand-in for a Go executable: some code bytes and
+// the inline build information block Go writes into every binary (format
+// of Go 1.18 and later). The real test binary would do as well, but under
+// the race detector it is tens of megabytes that every layer compresses.
+func goProgram() []byte {
+	mod := "path\texample.com/app/cmd/app\nmod\texample.com/app\tv1.4.2\th1:x=\ndep\tgolang.org/x/net\tv0.25.0\th1:y=\n"
+	b := bytes.Repeat([]byte{0x90}, 4096)
+	b = append(b, "\xff Go buildinf:"...)
+	b = append(b, 8, 0x2)
+	b = append(b, make([]byte, 16)...)
+	b = binary.AppendUvarint(b, uint64(len("go1.22.5")))
+	b = append(b, "go1.22.5"...)
+	framed := strings.Repeat("x", 16) + mod + strings.Repeat("y", 16)
+	b = binary.AppendUvarint(b, uint64(len(framed)))
+	b = append(b, framed...)
+	return append(b, make([]byte, 512)...)
 }
