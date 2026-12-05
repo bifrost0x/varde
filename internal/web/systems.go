@@ -251,7 +251,7 @@ func programRows(s *snapshot, hosts map[string]bool) []programRow {
 	}
 	for _, f := range s.findings {
 		wl := s.byID[f.WorkloadID]
-		if wl.Package == nil || wl.Package.Path == "" || byPath[wl.Package.Path] == nil || !actionable(f.State) ||
+		if !hosts[wl.HostID] || wl.RemovedAt != nil || wl.Package == nil || wl.Package.Path == "" || byPath[wl.Package.Path] == nil || !actionable(f.State) ||
 			f.MatchState != string(match.Affected) || f.FixedIn == "" {
 			continue
 		}

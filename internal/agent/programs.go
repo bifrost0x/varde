@@ -6,6 +6,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"errors"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -18,6 +19,7 @@ import (
 
 	"github.com/bifrost0x/varde/internal/inventory"
 	"github.com/bifrost0x/varde/internal/inventory/docker"
+	"github.com/bifrost0x/varde/internal/pkgdb"
 )
 
 // Bounds of the program read of one inventory run (ADR 0049).
@@ -73,20 +75,30 @@ func (s *programScanner) section(ctx context.Context) []byte {
 	}
 	var b bytes.Buffer
 	b.WriteString("@@programs\n")
-	paths := s.candidates()
-	owned := s.owned(paths)
-	seen := map[string]bool{}
-	var total int64
-	lines, programs := 0, 0
-	for _, p := range paths {
-		if ctx.Err() != nil || programs == maxPrograms || lines >= maxProgramPkgs {
-			break
-		}
+	// Each candidate with the file it resolves to: the package database
+	// may own either, as when a link of one's own points to a packaged
+	// program outside the system prefixes.
+	type candidate struct{ path, real, host string }
+	var cands []candidate
+	lookup := []string{}
+	for _, p := range s.candidates() {
 		real, err := filepath.EvalSymlinks(s.host(p))
 		if err != nil {
 			continue
 		}
-		hp := s.hostPath(real)
+		c := candidate{path: p, real: real, host: s.hostPath(real)}
+		cands = append(cands, c)
+		lookup = append(lookup, c.path, c.host)
+	}
+	owned := s.owned(lookup)
+	seen := map[string]bool{}
+	var total int64
+	lines, programs := 0, 0
+	for _, c := range cands {
+		if ctx.Err() != nil || programs == maxPrograms || lines >= maxProgramPkgs {
+			break
+		}
+		p, real, hp := c.path, c.real, c.host
 		if owned[p] || owned[hp] || managed(hp) || seen[hp] || !printablePath(hp) {
 			continue
 		}
@@ -134,8 +146,14 @@ func readProgram(path string, size int64) []inventory.Package {
 	}
 	defer func() { _ = f.Close() }()
 	prog, err := docker.ScanProgram(bufio.NewReaderSize(f, 1<<20), size)
-	if err != nil {
+	if err != nil && !errors.Is(err, pkgdb.ErrNotGo) {
 		return nil
+	}
+	if len(prog.Info.Packages) == 0 && len(prog.Crates) == 0 {
+		// ScanProgram streams a large file for Go build information only;
+		// the crate list of a Rust program sits in an ELF section, read
+		// from the open file whatever its size.
+		prog.Crates = pkgdb.ParseCargoAuditable(f)
 	}
 	var out []inventory.Package
 	for _, p := range append(prog.Info.Packages, prog.Crates...) {

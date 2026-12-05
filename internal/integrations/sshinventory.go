@@ -423,9 +423,17 @@ func ProgramWorkloads(inv HostInventory) []inventory.Workload {
 	out := make([]inventory.Workload, 0, len(inv.Programs))
 	seen := map[string]bool{}
 	for _, p := range inv.Programs {
+		// The first version of a package keeps an ID without the version,
+		// so an update of the program is the same workload with a new
+		// version; a second version of the same crate in one program (Rust
+		// links several) is a workload of its own.
 		id := "prog:" + p.Manager + ":" + p.Path + ":" + p.Name
-		if seen[id] {
+		if seen[id+"@"+p.Version] {
 			continue
+		}
+		seen[id+"@"+p.Version] = true
+		if seen[id] {
+			id += "@" + p.Version
 		}
 		seen[id] = true
 		pkg := inventory.Package{Manager: p.Manager, Name: p.Name, Version: p.Version, Path: p.Path, Distro: inv.Distro, System: true}

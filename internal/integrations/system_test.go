@@ -98,3 +98,21 @@ func TestProgramWorkloads(t *testing.T) {
 		t.Errorf("system packages for the datasets: %+v", pkgs)
 	}
 }
+
+// A Rust program can link two versions of one crate; each is a workload of
+// its own, and the first keeps the ID an update of the program keeps.
+func TestProgramWorkloadsKeepEveryVersion(t *testing.T) {
+	inv := HostInventory{Programs: []inventory.Package{
+		{Manager: "cargo", Name: "rustls", Version: "0.21.0", Path: "/opt/tool/tool"},
+		{Manager: "cargo", Name: "rustls", Version: "0.23.1", Path: "/opt/tool/tool"},
+		{Manager: "cargo", Name: "rustls", Version: "0.23.1", Path: "/opt/tool/tool"},
+	}}
+	got := map[string]string{}
+	for _, w := range ProgramWorkloads(inv) {
+		got[w.RuntimeID] = w.Package.Version
+	}
+	want := map[string]string{"prog:cargo:/opt/tool/tool:rustls": "0.21.0", "prog:cargo:/opt/tool/tool:rustls@0.23.1": "0.23.1"}
+	if len(got) != len(want) || got["prog:cargo:/opt/tool/tool:rustls"] != "0.21.0" || got["prog:cargo:/opt/tool/tool:rustls@0.23.1"] != "0.23.1" {
+		t.Fatalf("workloads %v, want %v", got, want)
+	}
+}

@@ -4,6 +4,7 @@ package agent
 
 import (
 	"bytes"
+	"compress/zlib"
 	"encoding/binary"
 	"os"
 	"path/filepath"
@@ -122,5 +123,77 @@ func TestWithPrograms(t *testing.T) {
 	}
 	if got := string(withPrograms([]byte("cut off\n"), []byte("@@programs\n"))); got != "cut off\n" {
 		t.Fatalf("output without end marker changed: %q", got)
+	}
+}
+
+// rustBinary is a minimal ELF with the zlib-compressed crate list
+// cargo-auditable writes into the section .dep-v0.
+func rustBinary(t *testing.T, deps string) []byte {
+	t.Helper()
+	var z bytes.Buffer
+	zw := zlib.NewWriter(&z)
+	if _, err := zw.Write([]byte(deps)); err != nil {
+		t.Fatal(err)
+	}
+	if err := zw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	data, name := z.Bytes(), ".dep-v0"
+	shstr := "\x00" + name + "\x00.shstrtab\x00"
+	const ehdr = 64
+	strOff := uint64(ehdr) + uint64(len(data))
+	shOff := strOff + uint64(len(shstr))
+	var b bytes.Buffer
+	le := binary.LittleEndian
+	b.Write([]byte{0x7f, 'E', 'L', 'F', 2, 1, 1, 0})
+	b.Write(make([]byte, 8))
+	for _, v := range []any{uint16(2), uint16(62), uint32(1), uint64(0), uint64(0), shOff, uint32(0), uint16(ehdr), uint16(56), uint16(0), uint16(64), uint16(3), uint16(2)} {
+		_ = binary.Write(&b, le, v)
+	}
+	b.Write(data)
+	b.WriteString(shstr)
+	section := func(nameOff, typ uint32, off, size uint64) {
+		for _, v := range []any{nameOff, typ, uint64(0), uint64(0), off, size, uint32(0), uint32(0), uint64(1), uint64(0)} {
+			_ = binary.Write(&b, le, v)
+		}
+	}
+	section(0, 0, 0, 0)
+	section(1, 1, ehdr, uint64(len(data)))
+	section(uint32(len(name))+2, 3, strOff, uint64(len(shstr)))
+	return b.Bytes()
+}
+
+// The crate list of a Rust program is read whatever the program's size:
+// also above the size Go build information is streamed from.
+func TestRustProgramAboveStreamingSize(t *testing.T) {
+	root := t.TempDir()
+	deps := `{"packages":[{"name":"tool","version":"1.0.0","source":"local","root":true},{"name":"rustls","version":"0.21.0","source":"crates.io"},{"name":"rustls","version":"0.23.1","source":"crates.io"}]}`
+	writeFile(t, root, "/opt/tool/tool", rustBinary(t, deps), 0o755)
+	if err := os.Truncate(filepath.Join(root, "opt/tool/tool"), 70<<20); err != nil {
+		t.Fatal(err)
+	}
+	out := string((&programScanner{root: root}).section(t.Context()))
+	for _, want := range []string{"/opt/tool/tool\tcargo\trustls\t0.21.0\n", "/opt/tool/tool\tcargo\trustls\t0.23.1\n"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing %q in\n%s", want, out)
+		}
+	}
+}
+
+// A link of one's own that points to a program the package database owns,
+// outside the system prefixes, is the package's program, not one installed
+// by hand.
+func TestProgramLinkToOwnedFile(t *testing.T) {
+	root := t.TempDir()
+	writeFile(t, root, "/usr/share/vendor/tool", goBinary("example.com/vendor", "v1.0.0"), 0o755)
+	writeFile(t, root, "/var/lib/dpkg/info/vendor.list", []byte("/usr/share/vendor\n/usr/share/vendor/tool\n"), 0o644)
+	if err := os.MkdirAll(filepath.Join(root, "usr/local/bin"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("../../share/vendor/tool", filepath.Join(root, "usr/local/bin/tool")); err != nil {
+		t.Fatal(err)
+	}
+	if out := string((&programScanner{root: root}).section(t.Context())); strings.Contains(out, "example.com/vendor") {
+		t.Errorf("a packaged program reached through a link was listed:\n%s", out)
 	}
 }

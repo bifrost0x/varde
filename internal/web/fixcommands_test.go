@@ -346,8 +346,19 @@ func TestSystemPagePrograms(t *testing.T) {
 	}}); err != nil {
 		t.Fatal(err)
 	}
+	// Another machine with a program at the same path: its findings stay
+	// on its own page.
+	if err := h.store.UpsertHost(ctx, inventory.Host{ID: "other", Name: "other", Kind: inventory.HostLinux, Source: inventory.SourceAgent, LastContact: now}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.store.ApplySnapshot(ctx, "other", inventory.KindPackage, []inventory.Workload{
+		prog("/usr/local/bin/caddy", "golang.org/x/net", "v0.20.0"),
+	}, now); err != nil {
+		t.Fatal(err)
+	}
 	stdlib := inventory.WorkloadID("edge", inventory.KindPackage, "prog:go:/usr/local/bin/caddy:stdlib")
 	if _, err := h.store.SyncFindings(ctx, []store.FindingInput{
+		{WorkloadID: inventory.WorkloadID("other", inventory.KindPackage, "prog:go:/usr/local/bin/caddy:golang.org/x/net"), AppID: "os:Go/golang.org/x/net", AdvisoryID: "GO-2026-9", MatchState: "affected", FixedIn: "0.33.0"},
 		{WorkloadID: stdlib, AppID: "os:Go/stdlib", AdvisoryID: "GO-2026-1", MatchState: "affected", FixedIn: "1.22.7"},
 		{WorkloadID: stdlib, AppID: "os:Go/stdlib", AdvisoryID: "GO-2026-2", MatchState: "affected", FixedIn: "1.22.6"},
 	}, now); err != nil {
@@ -361,7 +372,7 @@ func TestSystemPagePrograms(t *testing.T) {
 	_, body = h.do(t, "GET", m[1], nil, nil)
 	text := stripTags(html.UnescapeString(body))
 	mustContain(t, "system page", text, "Programs outside the package manager", "/usr/local/bin/caddy", "stdlib 1.22.5 → 1.22.7", "2 flaws", "/opt/restic/restic", "nothing known")
-	mustNotContain(t, "system page", text, "Install the security updates", "apt-get")
+	mustNotContain(t, "system page", text, "Install the security updates", "apt-get", "golang.org/x/net")
 	mustContain(t, "system page", text, "Update the programs installed outside the package manager")
 
 	// The update list has a card of its own for the programs, pointing to
