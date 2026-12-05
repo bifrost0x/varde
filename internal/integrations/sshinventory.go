@@ -15,6 +15,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/bifrost0x/varde/internal/catalog"
 	"github.com/bifrost0x/varde/internal/distro"
@@ -78,7 +80,14 @@ type HostInventory struct {
 	RebootPackages []string
 	// Listen are the sockets the host listens on (ADR 0034).
 	Listen []inventory.Listener
+	// Programs are the Go modules and Rust crates of programs installed
+	// outside the package manager, with the program's path; only an agent
+	// reads them (ADR 0049).
+	Programs []inventory.Package
 }
+
+// maxProgramPackages bounds the program packages of one host.
+const maxProgramPackages = 5000
 
 var (
 	kernelPattern = regexp.MustCompile(`^[A-Za-z0-9._+~-]{1,64}$`)
@@ -185,6 +194,10 @@ func ParseInventory(out []byte) (HostInventory, error) {
 			if l, ok := parseListener(line, section == "listen-udp"); ok && len(inv.Listen) < maxListeners && !slices.Contains(inv.Listen, l) {
 				inv.Listen = append(inv.Listen, l)
 			}
+		case "programs":
+			if p, ok := parseProgramLine(line); ok && len(inv.Programs) < maxProgramPackages {
+				inv.Programs = append(inv.Programs, p)
+			}
 		case "systemd":
 			// "unit load active sub description"
 			f := strings.Fields(line)
@@ -221,6 +234,36 @@ func addPackage(inv *HostInventory, manager, name, ver string) {
 		return
 	}
 	inv.Packages = append(inv.Packages, inventory.Package{Manager: manager, Name: name, Version: ver})
+}
+
+// parseProgramLine reads "path<TAB>manager<TAB>name<TAB>version" of the
+// programs section. The host is not trusted: the path must be absolute and
+// printable, the manager one Varde reads, name and version single tokens.
+func parseProgramLine(line string) (inventory.Package, bool) {
+	f := strings.Split(line, "\t")
+	if len(f) != 4 || (f[1] != "go" && f[1] != "cargo") {
+		return inventory.Package{}, false
+	}
+	path, name, ver := f[0], f[2], f[3]
+	if !strings.HasPrefix(path, "/") || len(path) > 512 || !printable(path, false) ||
+		name == "" || len(name) > 256 || !printable(name, true) || ver == "" || len(ver) > 128 || !printable(ver, true) {
+		return inventory.Package{}, false
+	}
+	return inventory.Package{Manager: f[1], Name: name, Version: ver, Path: path}, true
+}
+
+// printable reports whether s is valid UTF-8 without control characters
+// and, with token set, without spaces.
+func printable(s string, token bool) bool {
+	if !utf8.ValidString(s) {
+		return false
+	}
+	for _, r := range s {
+		if unicode.IsControl(r) || token && unicode.IsSpace(r) {
+			return false
+		}
+	}
+	return true
 }
 
 // InventoryWorkloads keeps the packages and services the catalog knows. The
@@ -335,10 +378,12 @@ const maxSystemPackages = 5000
 // package of a release with distribution security data, named and
 // versioned as that data does (distro.Checked). Packages a catalog app
 // covers already, and builds from outside the distribution, are left out.
+// The Go modules and Rust crates of programs outside the package manager
+// follow (ADR 0049), on any distribution.
 func SystemWorkloads(cat *catalog.Catalog, inv HostInventory) []inventory.Workload {
 	_, manager, ok := distro.Ecosystem(inv.Distro)
 	if !ok {
-		return nil
+		return ProgramWorkloads(inv)
 	}
 	covered := map[string]bool{}
 	if cat != nil {
@@ -363,6 +408,37 @@ func SystemWorkloads(cat *catalog.Catalog, inv HostInventory) []inventory.Worklo
 		pkg := inventory.Package{Manager: manager, Name: c.Name, Version: c.Version, Distro: inv.Distro, Source: c.Name, System: true}
 		out = append(out, inventory.Workload{
 			Kind: inventory.KindPackage, RuntimeID: "os:" + manager + ":" + c.Name, Name: c.Name, State: "installed", Package: &pkg,
+		})
+	}
+	return append(out, ProgramWorkloads(inv)...)
+}
+
+// ProgramWorkloads are the packages of the host's programs outside the
+// package manager: one system workload per program and module or crate,
+// checked against the Go and crates.io data (ADR 0049).
+func ProgramWorkloads(inv HostInventory) []inventory.Workload {
+	if len(inv.Programs) == 0 {
+		return nil
+	}
+	out := make([]inventory.Workload, 0, len(inv.Programs))
+	seen := map[string]bool{}
+	for _, p := range inv.Programs {
+		// The first version of a package keeps an ID without the version,
+		// so an update of the program is the same workload with a new
+		// version; a second version of the same crate in one program (Rust
+		// links several) is a workload of its own.
+		id := "prog:" + p.Manager + ":" + p.Path + ":" + p.Name
+		if seen[id+"@"+p.Version] {
+			continue
+		}
+		seen[id+"@"+p.Version] = true
+		if seen[id] {
+			id += "@" + p.Version
+		}
+		seen[id] = true
+		pkg := inventory.Package{Manager: p.Manager, Name: p.Name, Version: p.Version, Path: p.Path, Distro: inv.Distro, System: true}
+		out = append(out, inventory.Workload{
+			Kind: inventory.KindPackage, RuntimeID: id, Name: p.Name, State: "installed", Package: &pkg,
 		})
 	}
 	return out

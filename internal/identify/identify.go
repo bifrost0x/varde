@@ -912,6 +912,9 @@ func quote(s string) string {
 // identifySystemPackage identifies a system package as itself: it needs no
 // catalog entry, its distribution's security data names it (ADR 0032).
 func identifySystemPackage(p inventory.Package) Result {
+	if p.Path != "" {
+		return identifyProgramPackage(p)
+	}
 	eco, manager, ok := distro.Ecosystem(p.Distro)
 	if !ok || manager != p.Manager || p.Version == "" || distro.Foreign(eco, p.Version) {
 		return Result{Confidence: None, Note: "system package without distribution security data"}
@@ -923,6 +926,27 @@ func identifySystemPackage(p inventory.Package) Result {
 		Evidence:      []Evidence{{Method: source, Raw: p.Version, Used: true}},
 		DistroPackage: &distro.Package{Ecosystem: eco, Name: p.Name, Version: p.Version},
 		Note:          "system package: compared with the " + eco + " security data",
+	}
+}
+
+// identifyProgramPackage identifies a Go module or Rust crate of a program
+// installed outside the package manager (ADR 0049), the way the same
+// package of a container image is.
+func identifyProgramPackage(p inventory.Package) Result {
+	pkg, ok := languagePackage(p)
+	if !ok || (p.Manager != "go" && p.Manager != "cargo") {
+		return Result{Confidence: None, Note: "program package Varde does not check"}
+	}
+	if _, ok := distro.Compare(pkg.Ecosystem, pkg.Version, pkg.Version); !ok {
+		return Result{Confidence: None, Note: "program package version not comparable: " + quote(p.Version)}
+	}
+	source := "build information of " + p.Path
+	return Result{
+		AppID: distro.SystemAppID(pkg.Ecosystem, pkg.Name), Confidence: Exact, Rule: "program " + p.Path,
+		VersionRaw: p.Version, VersionSource: source, Trust: Confirmed,
+		Evidence:      []Evidence{{Method: source, Raw: p.Version, Used: true}},
+		DistroPackage: &pkg,
+		Note:          "program outside the package manager: compared with the " + pkg.Ecosystem + " security data",
 	}
 }
 

@@ -53,7 +53,8 @@ var appStateRank = map[string]int{appNow: 0, appMitigate: 1, appSoon: 2, appLate
 // appCard is one app on the front page and the head of its own page.
 type appCard struct {
 	// Key is the workload ID, or "h:" and the host ID for the packages
-	// of a system; Href is the card's own page.
+	// of a system, "p:" and the host ID for its programs outside the
+	// package manager; Href is the card's own page.
 	Key, Href string
 	// Name is the app (or the system), Sub where it runs.
 	Name, Sub string
@@ -226,6 +227,15 @@ func (a *app) updateCards(s *snapshot, groups []todoGroup, fs []store.Finding) [
 			}
 			fix := a.plan(&c, s, wl, byWorkload[id], g)
 			c.State = string(upstream.Decide(upstream.UrgencyOf(g.Priority), fix))
+		} else if host, ok := strings.CutPrefix(g.Key, "p:"); ok {
+			// Programs outside the package manager: the system's page names
+			// each with the module versions it needs (ADR 0049).
+			c.Href, c.Sub = "/findings?view=package", "programs outside the package manager"
+			if m := s.hostOf[host]; m != nil {
+				c.Href = "/systems/" + m.ID + "#programs"
+			}
+			c.Action = g.Action
+			c.Fixes = plural(g.Count, "flaw") + " in programs installed by hand"
 		} else {
 			// The packages of a system: its page lists them.
 			host := strings.TrimPrefix(g.Key, "h:")

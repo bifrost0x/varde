@@ -179,3 +179,53 @@ func TestImagePackageFindings(t *testing.T) {
 		}
 	}
 }
+
+// A Go program installed outside the package manager (ADR 0049): its
+// modules are matched against the Go records, on a host whose distribution
+// has no security data, and the finding names the module's fixed version.
+func TestProgramPackageFindings(t *testing.T) {
+	ctx := t.Context()
+	cat, err := catalog.Load(fstest.MapFS{"immich.yaml": {Data: []byte(entry)}}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "v.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = st.Close() }()
+	now := time.Now()
+	if err := st.UpsertHost(ctx, inventory.Host{ID: "edge", Name: "edge", Kind: inventory.HostLinux, Source: inventory.SourceAgent, LastContact: now}); err != nil {
+		t.Fatal(err)
+	}
+	prog := func(name, version string) inventory.Workload {
+		return inventory.Workload{Kind: inventory.KindPackage, RuntimeID: "prog:go:/usr/local/bin/caddy:" + name, Name: name,
+			Package: &inventory.Package{Manager: "go", Name: name, Version: version, Path: "/usr/local/bin/caddy", Distro: "arch-rolling", System: true}}
+	}
+	if _, err := st.ApplySnapshot(ctx, "edge", inventory.KindPackage, []inventory.Workload{
+		prog("github.com/caddyserver/caddy/v2", "v2.8.4"), prog("golang.org/x/net", "v0.25.0"),
+	}, now); err != nil {
+		t.Fatal(err)
+	}
+	if err := st.ReplaceAdvisories(ctx, distro.SystemAppID("Go", "golang.org/x/net"), match.SourceVulnDB, []store.AdvisoryRecord{{
+		Source: match.SourceVulnDB, Vuln: advisory.Vulnerability{ID: "GO-2026-0001", Modified: now, Aliases: []string{"CVE-2026-0001"},
+			Affected: []advisory.Affected{{Package: advisory.Package{Ecosystem: "Go", Name: "golang.org/x/net"},
+				Ranges: []advisory.Range{{Type: "SEMVER", Events: []advisory.Event{{Introduced: "0"}, {Fixed: "0.33.0"}}}}}}},
+	}}, now); err != nil {
+		t.Fatal(err)
+	}
+	p := New(cat, st, slog.New(slog.DiscardHandler), Options{})
+	if _, err := p.Run(ctx); err != nil {
+		t.Fatal(err)
+	}
+	fs, err := st.Findings(ctx, store.FindingFilter{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(fs) != 1 || fs[0].AppID != distro.SystemAppID("Go", "golang.org/x/net") || fs[0].FixedIn != "0.33.0" || fs[0].MatchState != string(match.Affected) {
+		t.Fatalf("findings %+v", fs)
+	}
+	if fs[0].WorkloadID != inventory.WorkloadID("edge", inventory.KindPackage, "prog:go:/usr/local/bin/caddy:golang.org/x/net") {
+		t.Fatalf("finding on workload %s", fs[0].WorkloadID)
+	}
+}

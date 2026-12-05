@@ -319,3 +319,67 @@ func TestFixComposeWithRefusedPath(t *testing.T) {
 	mustContain(t, "finding page", stripTags(html.UnescapeString(page)), "Varde shows no command")
 	mustNotContain(t, "finding page", page, "compose-cmd", "cd '/srv/chef'")
 }
+
+// Programs outside the package manager (ADR 0049) have a section of their
+// own on the system's page, with the module and its fixed version, and
+// never reach the package manager's command.
+func TestSystemPagePrograms(t *testing.T) {
+	h := newHarness(t)
+	h.signIn(t)
+	ctx, now := t.Context(), time.Now()
+	if err := h.store.UpsertHost(ctx, inventory.Host{ID: "edge", Name: "edge", Kind: inventory.HostLinux, Source: inventory.SourceAgent, LastContact: now}); err != nil {
+		t.Fatal(err)
+	}
+	prog := func(path, name, version string) inventory.Workload {
+		return inventory.Workload{Kind: inventory.KindPackage, RuntimeID: "prog:go:" + path + ":" + name, Name: name,
+			Package: &inventory.Package{Manager: "go", Name: name, Version: version, Path: path, Distro: "debian-12", System: true}}
+	}
+	if _, err := h.store.ApplySnapshot(ctx, "edge", inventory.KindPackage, []inventory.Workload{
+		prog("/usr/local/bin/caddy", "github.com/caddyserver/caddy/v2", "v2.8.4"),
+		prog("/usr/local/bin/caddy", "stdlib", "1.22.5"),
+		prog("/opt/restic/restic", "github.com/restic/restic", "v0.16.0"),
+	}, now); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.store.SetHostPackages(ctx, store.HostPackages{HostID: "edge", Distro: "debian-12", Read: now, Packages: []inventory.Package{
+		{Manager: "dpkg", Name: "openssl", Version: "3.0.11-1~deb12u1", Source: "openssl"},
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	// Another machine with a program at the same path: its findings stay
+	// on its own page.
+	if err := h.store.UpsertHost(ctx, inventory.Host{ID: "other", Name: "other", Kind: inventory.HostLinux, Source: inventory.SourceAgent, LastContact: now}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.store.ApplySnapshot(ctx, "other", inventory.KindPackage, []inventory.Workload{
+		prog("/usr/local/bin/caddy", "golang.org/x/net", "v0.20.0"),
+	}, now); err != nil {
+		t.Fatal(err)
+	}
+	stdlib := inventory.WorkloadID("edge", inventory.KindPackage, "prog:go:/usr/local/bin/caddy:stdlib")
+	if _, err := h.store.SyncFindings(ctx, []store.FindingInput{
+		{WorkloadID: inventory.WorkloadID("other", inventory.KindPackage, "prog:go:/usr/local/bin/caddy:golang.org/x/net"), AppID: "os:Go/golang.org/x/net", AdvisoryID: "GO-2026-9", MatchState: "affected", FixedIn: "0.33.0"},
+		{WorkloadID: stdlib, AppID: "os:Go/stdlib", AdvisoryID: "GO-2026-1", MatchState: "affected", FixedIn: "1.22.7"},
+		{WorkloadID: stdlib, AppID: "os:Go/stdlib", AdvisoryID: "GO-2026-2", MatchState: "affected", FixedIn: "1.22.6"},
+	}, now); err != nil {
+		t.Fatal(err)
+	}
+	_, body := h.do(t, "GET", "/systems", nil, nil)
+	m := regexp.MustCompile(`href="(/systems/[^"#]+)">edge</a>`).FindStringSubmatch(body)
+	if m == nil {
+		t.Fatal("system edge not linked")
+	}
+	_, body = h.do(t, "GET", m[1], nil, nil)
+	text := stripTags(html.UnescapeString(body))
+	mustContain(t, "system page", text, "Programs outside the package manager", "/usr/local/bin/caddy", "stdlib 1.22.5 → 1.22.7", "2 flaws", "/opt/restic/restic", "nothing known")
+	mustNotContain(t, "system page", text, "Install the security updates", "apt-get", "golang.org/x/net")
+	mustContain(t, "system page", text, "Update the programs installed outside the package manager")
+
+	// The update list has a card of its own for the programs, pointing to
+	// their section, and no package command on it.
+	_, body = h.do(t, "GET", "/findings", nil, nil)
+	text = stripTags(html.UnescapeString(body))
+	mustContain(t, "updates", text, "Update the programs installed outside the package manager", "2 flaws in programs installed by hand")
+	mustContain(t, "updates", body, `#programs"`)
+	mustNotContain(t, "updates", text, "Install the package updates")
+}

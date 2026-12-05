@@ -22,7 +22,7 @@ import (
 type todoGroup struct {
 	// Key is the workload or host the group belongs to.
 	Key string
-	// Kind is image, packages or app.
+	// Kind is image, packages, programs or app.
 	Kind string
 	// Name is the container, host or app.
 	Name string
@@ -57,6 +57,10 @@ func (a *app) todoGroups(s *snapshot, fs []store.Finding) []todoGroup {
 		w := s.byID[f.WorkloadID]
 		key, kind := "w:"+f.WorkloadID, "app"
 		switch {
+		case identify.IsSystem(w) && w.Package.Path != "":
+			// Programs outside the package manager are updated one by one,
+			// not with the host's package updates (ADR 0049).
+			key, kind = "p:"+w.HostID, "programs"
 		case identify.IsSystem(w):
 			key, kind = "h:"+w.HostID, "packages"
 		case w.Container != nil:
@@ -68,7 +72,7 @@ func (a *app) todoGroups(s *snapshot, fs []store.Finding) []todoGroup {
 			index[key] = i
 			g := todoGroup{Key: key, Kind: kind}
 			switch kind {
-			case "packages":
+			case "packages", "programs":
 				g.Name = hostNames[w.HostID]
 			case "image":
 				g.Name = w.Name
@@ -178,6 +182,8 @@ func todoAction(g todoGroup, fs []store.Finding, st *upstream.Status) (action, c
 			}
 		}
 		return "Install the package updates", upgradeCommand(eco)
+	case "programs":
+		return "Update the programs installed outside the package manager", ""
 	}
 	for _, fg := range g.Groups {
 		if fg.Target != nil && fg.Target.Version != "" {
