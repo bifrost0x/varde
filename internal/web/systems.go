@@ -54,6 +54,23 @@ type systemView struct {
 	Blind []blindSpot
 	// Device is the scanned device behind the machine, when there is one.
 	Device *deviceView
+	// Programs are the programs outside the package manager an agent read
+	// (ADR 0049); NoPrograms says that no agent reads them on this machine.
+	Programs   []programRow
+	NoPrograms bool
+}
+
+// programRow is one program outside the package manager: its path, how
+// many modules or crates it was built with, and those with a fixed version.
+type programRow struct {
+	Path     string
+	Packages int
+	Updates  []programUpdate
+}
+
+type programUpdate struct {
+	Name, Installed, FixedIn string
+	Flaws                    int
 }
 
 type blindSpot struct{ Text, Link, Action string }
@@ -122,6 +139,8 @@ func (a *app) system(w http.ResponseWriter, r *http.Request, cur *auth.Current) 
 		}
 	}
 	sort.SliceStable(v.Findings, func(i, j int) bool { return v.Findings[i].Priority < v.Findings[j].Priority })
+	v.Programs = programRows(s, hosts)
+	v.NoPrograms = len(v.Programs) == 0 && !m.Has(coverage.EvidenceAgent)
 	for _, wl := range s.system {
 		if n := s.ids[wl.ID].Unfixed; hosts[wl.HostID] && n > 0 && v.Checked {
 			v.Unfixed[wl.Name] += n
@@ -189,6 +208,8 @@ func (a *app) system(w http.ResponseWriter, r *http.Request, cur *auth.Current) 
 		host := s.byID[c.Key].HostID
 		if h, ok := strings.CutPrefix(c.Key, "h:"); ok {
 			host = h
+		} else if h, ok := strings.CutPrefix(c.Key, "p:"); ok {
+			host = h
 		}
 		if on := s.hostOf[host]; on == nil || on.ID != m.ID {
 			continue
@@ -209,6 +230,56 @@ func (a *app) system(w http.ResponseWriter, r *http.Request, cur *auth.Current) 
 		ToDo  []appCard
 		Fix   *hostFix
 	}{v, total, updates, fix}})
+}
+
+// programRows lists the programs outside the package manager on the given
+// hosts, with the modules an update of the program fixes, highest first.
+func programRows(s *snapshot, hosts map[string]bool) []programRow {
+	byPath := map[string]*programRow{}
+	byPkg := map[string]map[string]*programUpdate{}
+	for _, wl := range s.system {
+		if !hosts[wl.HostID] || wl.Package == nil || wl.Package.Path == "" || wl.RemovedAt != nil {
+			continue
+		}
+		r := byPath[wl.Package.Path]
+		if r == nil {
+			r = &programRow{Path: wl.Package.Path}
+			byPath[wl.Package.Path] = r
+			byPkg[wl.Package.Path] = map[string]*programUpdate{}
+		}
+		r.Packages++
+	}
+	for _, f := range s.findings {
+		wl := s.byID[f.WorkloadID]
+		if wl.Package == nil || wl.Package.Path == "" || byPath[wl.Package.Path] == nil || !actionable(f.State) ||
+			f.MatchState != string(match.Affected) || f.FixedIn == "" {
+			continue
+		}
+		u := byPkg[wl.Package.Path][wl.Package.Name]
+		if u == nil {
+			u = &programUpdate{Name: wl.Package.Name, Installed: wl.Package.Version}
+			byPkg[wl.Package.Path][wl.Package.Name] = u
+		}
+		u.Flaws++
+		if u.FixedIn == "" || match.AtLeast("semver", f.FixedIn, u.FixedIn) {
+			u.FixedIn = f.FixedIn
+		}
+	}
+	out := make([]programRow, 0, len(byPath))
+	for path, r := range byPath {
+		for _, u := range byPkg[path] {
+			r.Updates = append(r.Updates, *u)
+		}
+		sort.Slice(r.Updates, func(i, j int) bool { return r.Updates[i].Name < r.Updates[j].Name })
+		out = append(out, *r)
+	}
+	sort.Slice(out, func(i, j int) bool {
+		if (len(out[i].Updates) > 0) != (len(out[j].Updates) > 0) {
+			return len(out[i].Updates) > 0
+		}
+		return out[i].Path < out[j].Path
+	})
+	return out
 }
 
 // blindSpots says what Varde does not read on a machine and how to change
@@ -277,6 +348,11 @@ func (a *app) hostFix(ctx context.Context, s *snapshot, m coverage.Machine) (*ho
 	for _, fd := range s.findings {
 		w := s.byID[fd.WorkloadID]
 		if !actionable(fd.State) || fd.MatchState != string(match.Affected) || fd.FixedIn == "" || !identify.IsSystem(w) || !hosts[w.HostID] {
+			continue
+		}
+		if w.Package.Path != "" {
+			// A program outside the package manager is updated the way it
+			// was installed (ADR 0049); no package command covers it.
 			continue
 		}
 		eco, name, ok := distro.ParseSystemAppID(fd.AppID)

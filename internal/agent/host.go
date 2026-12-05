@@ -50,7 +50,21 @@ func RunInventory(ctx context.Context) ([]byte, error) {
 	if err != nil && out.buf.Len() == 0 {
 		return nil, fmt.Errorf("run the inventory command: %w", err)
 	}
-	return out.buf.Bytes(), nil
+	return withPrograms(out.buf.Bytes(), hostPrograms.section(ctx)), nil
+}
+
+// withPrograms puts the programs section (ADR 0049) before the end marker
+// of the inventory output, within the size the server accepts. Output
+// without the end marker, or without room for the section, stays as it is.
+func withPrograms(out, section []byte) []byte {
+	i := bytes.LastIndex(out, []byte("@@end"))
+	if i < 0 || (i > 0 && out[i-1] != '\n') || len(out)+len(section) > wire.MaxInventoryBytes {
+		return out
+	}
+	merged := make([]byte, 0, len(out)+len(section))
+	merged = append(merged, out[:i]...)
+	merged = append(merged, section...)
+	return append(merged, out[i:]...)
 }
 
 type cappedBuffer struct {

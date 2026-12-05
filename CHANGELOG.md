@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Programs installed outside the package manager are checked on hosts with an agent (ADR 0049):
+  Go programs and Rust programs built with cargo-auditable in `/usr/local/bin`, `/usr/local/sbin`,
+  under `/opt`, and those running services were started from. Their modules and crates are
+  compared with the Go and crates.io data on any distribution. The system's page lists each
+  program with the module versions it needs, and the updates list has a card for them, without a
+  package-manager command.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added

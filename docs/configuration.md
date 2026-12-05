@@ -308,6 +308,14 @@ ADR 0031): every installed package (the same inventory the SSH inventory reads, 
 with Docker access, every container. It needs no inbound port, so it also covers hosts in another
 VLAN or behind a VPN.
 
+The agent also reads Go and Rust programs installed outside the package manager (ADR 0049): the
+programs running processes were started from, and the files in `/usr/local/bin`,
+`/usr/local/sbin` and up to three levels under `/opt`, leaving out what the package manager owns
+and never reading home directories, temporary directories, `/run`, `/proc`, `/sys` or `/dev`.
+Of each program it keeps only the modules or crates its build information names, and a program
+is read again only when its size or time changes. The system's page lists them under "Programs
+outside the package manager". The SSH inventory does not read programs.
+
 **Install it from Varde.** After a scan, the front page and each found Linux host offer "Install the
 agent"; one run covers up to 20 hosts with the same user and credentials, each with its own host key
 to confirm. Under Connections › Agents choose "Install the agent on a host" (or "Install the

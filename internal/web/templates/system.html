@@ -92,6 +92,21 @@
 </section>
 {{end}}
 
+{{if $d.Programs}}
+<section class="panel" id="programs" aria-labelledby="prog-title">
+  <h2 id="prog-title">Programs outside the package manager <span class="muted small">{{len $d.Programs}}</span></h2>
+  <p class="small">Go and Rust programs installed by hand, from a release download or an installer script, as the agent read their build information. The package manager does not update them: install the newer release of the program the way you installed it.</p>
+  <table class="table">
+    <thead><tr><th scope="col">Program</th><th scope="col">Built with</th><th scope="col">Needs an update</th></tr></thead>
+    <tbody>{{range $d.Programs}}<tr><td data-label="Program" class="mono">{{.Path}}</td><td data-label="Built with">{{plural .Packages "module"}}</td>
+      <td data-label="Needs an update">{{if .Updates}}<ul class="source-list">{{range .Updates}}<li><span class="mono">{{.Name}}</span> <span class="mono">{{.Installed}}</span> → <span class="mono">{{.FixedIn}}</span> <span class="badge badge--p3">{{plural .Flaws "flaw"}}</span></li>{{end}}</ul>{{else}}<span class="muted">nothing known</span>{{end}}</td></tr>{{end}}</tbody>
+  </table>
+  <p class="small muted">A newer release of the program brings the fixed versions when it was built with them; its release notes or <code>go version -m</code> on the new binary show which it has.</p>
+</section>
+{{else if $d.NoPrograms}}
+<p class="small muted" id="programs">Programs installed outside the package manager (in <code>/usr/local</code>, <code>/opt</code> or run by a service) are read by the agent only; the package list above comes from the system's package database.</p>
+{{end}}
+
 <section class="panel" id="packages" aria-labelledby="pk-title">
   <div class="panel__head"><h2 id="pk-title">Installed packages <span class="muted small">{{$d.Total}}</span></h2>{{if $d.Total}}<span class="small muted">{{if $d.PackageOS}}{{$d.PackageOS}}, {{end}}{{if $d.Kernel}}kernel <span class="mono">{{$d.Kernel}}</span>, {{end}}read {{date $d.PackageRead}}</span>{{end}}</div>
   {{if $d.Total}}

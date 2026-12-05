@@ -769,7 +769,9 @@ func (a *app) systemPackagesCovered(ws []inventory.Workload) int {
 	}
 	n := 0
 	for _, wl := range ws {
-		if wl.Package == nil || wl.RemovedAt != nil {
+		// Programs outside the package manager (ADR 0049) are checked
+		// against Go and crates.io data, not the distribution's.
+		if wl.Package == nil || wl.RemovedAt != nil || wl.Package.Path != "" {
 			continue
 		}
 		if eco, _, ok := distro.Ecosystem(wl.Package.Distro); ok && a.d.PackagesCovered(eco) {

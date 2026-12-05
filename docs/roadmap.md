@@ -39,12 +39,14 @@ history of what was built is in `CHANGELOG.md`; design decisions are in `docs/ad
 - Attack paths are a model (ADR 0034): router port forwards and firewalls are invisible, the
   port-to-package map and library lists are heuristics, and a path through a library is marked
   indirect. Without listening sockets (agents, SSH inventories) a host's findings stay unclear.
-- App dependencies are read in container images only: Go build information and npm lock files,
+- App dependencies are read in container images, and on hosts with an agent only for Go and Rust
+  programs (ADR 0049): Go build information and npm lock files,
   installed Python metadata, PHP Composer metadata, Ruby gem specifications, .NET dependency
   manifests, Maven coordinates in Java archives, and Rust programs built with cargo-auditable
   (ADR 0036). Reads have size, file-count and nesting limits; arbitrary Rust binaries, dependencies
-  without supported metadata, programs on hosts outside the package manager, snaps and flatpaks
-  are not checked. rpm databases before rpm 4.16 (Berkeley DB, NDB) are not read.
+  without supported metadata, programs on hosts outside the package manager other than Go and Rust
+  programs an agent reads (ADR 0049), and snap and Flatpak metadata are not checked. rpm
+  databases before rpm 4.16 (Berkeley DB, NDB) are not read.
 - Security fixes named only in release notes come with the data package, not in direct mode
   (ADR 0044). They are found by their wording and never count as affected; a fix described
   without any of the words is missed.

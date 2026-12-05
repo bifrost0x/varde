@@ -53,3 +53,4 @@ Superseded by NNNN. Records are not edited after acceptance except to change the
 | [0046](0046-device-identification.md) | Every device is identified from what it states, resolved by data, and learned once for everyone | Accepted |
 | [0047](0047-complete-vulnerability-datasets.md) | Every package is checked against complete vulnerability datasets, downloaded whole | Accepted |
 | [0048](0048-exact-fix-commands.md) | The exact way to apply a fix, never applied by Varde | Accepted |
+| [0049](0049-programs-outside-the-package-manager.md) | Programs outside the package manager are read on hosts with an agent | Accepted |
