@@ -1,0 +1,579 @@
+{
+  "type": "manifest",
+  "schema_version": 1,
+  "channel": "package",
+  "sequence": 1797012685,
+  "created_at": "2026-12-11T18:11:25.455892212Z",
+  "expires_at": "2026-12-18T18:11:25.455892212Z",
+  "catalog_version": "2026.12.11",
+  "blobs": [
+    {
+      "name": "advisories/shard-00",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "fa7d17779a8acf78e7efd7825e09bd47a0b87eacdc50d7c1f4805743330fb505",
+      "size": 52375,
+      "uncompressed_size": 453833
+    },
+    {
+      "name": "advisories/shard-01",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "0c63186ae37554c332323930dc87636dcfa41cde880e01f804b0bcf645525b32",
+      "size": 56825,
+      "uncompressed_size": 219021
+    },
+    {
+      "name": "advisories/shard-02",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "22a424c90afb6052fe72af6db3155e1287cce9f8a5b4c9768f2d6f5a7e8e543b",
+      "size": 319558,
+      "uncompressed_size": 1317517
+    },
+    {
+      "name": "advisories/shard-03",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "9c6fc702b41db5919b7a0a3c976a289cde3ab2c81e4e38c2a64015dcae70d183",
+      "size": 59563,
+      "uncompressed_size": 205497
+    },
+    {
+      "name": "advisories/shard-04",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "b7261af7646e7f3ff0c02f790614c428c618d38dd31aa7180dcfc82b3e08571d",
+      "size": 134076,
+      "uncompressed_size": 483064
+    },
+    {
+      "name": "advisories/shard-05",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "1ae570cc17e60a5be465a7de9d42234d499fc4eab4cc946ad305c68cdcec95fd",
+      "size": 27313,
+      "uncompressed_size": 155009
+    },
+    {
+      "name": "advisories/shard-06",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "c4bed198c645f6017994d00c121c6f3dd34c3f5d2d195bc4fdb3433f45228b34",
+      "size": 188311,
+      "uncompressed_size": 695950
+    },
+    {
+      "name": "advisories/shard-07",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "9618f69a4607e9fb23d1f1ab65fd98b2173578e03fab2810ae5340d621d7a4bf",
+      "size": 5884,
+      "uncompressed_size": 20229
+    },
+    {
+      "name": "advisories/shard-08",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "a50dda248fb19e36ea6ff937379cf8c2357f0f9750744be3ad0538243e8a3bb4",
+      "size": 146993,
+      "uncompressed_size": 605456
+    },
+    {
+      "name": "advisories/shard-09",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "16fec30022f389dfa3a55f54d3b74c5f7f1b0d5c1ce7c03f9f178bc3f61c45e2",
+      "size": 11057,
+      "uncompressed_size": 50109
+    },
+    {
+      "name": "advisories/shard-10",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "a6a16426dcc800fc80e02e6355caafbba01eab15125a00f0fef8c2011378518d",
+      "size": 150260,
+      "uncompressed_size": 781091
+    },
+    {
+      "name": "advisories/shard-11",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "f7c1ec59ec8f0d4d7c75857466d088dfa790997549cec37c887d2623162af248",
+      "size": 81703,
+      "uncompressed_size": 282652
+    },
+    {
+      "name": "advisories/shard-12",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "bd6ba3c85252940a0353c965f453261c0dbfb0e7a87b7b57d0bc0e22ad4a57e7",
+      "size": 382967,
+      "uncompressed_size": 2295303
+    },
+    {
+      "name": "advisories/shard-13",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "77b404ffb6bf0380a59eb62ddcc56254d7ab657db0ba8feca42513f627dfecb3",
+      "size": 45212,
+      "uncompressed_size": 197983
+    },
+    {
+      "name": "advisories/shard-14",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "c47eed2c1a618994d17354356ed0def9c500c14736a63bf23b8200b8b0b495d8",
+      "size": 33700,
+      "uncompressed_size": 213644
+    },
+    {
+      "name": "advisories/shard-15",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "b18b08fe36d45823148e5a3a10c66c125af44a66af7624374a16e769583183e6",
+      "size": 52078,
+      "uncompressed_size": 207093
+    },
+    {
+      "name": "advisories/shard-16",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "2dc708168c3bbd49b173d11b45773aa9a5ff89d98463e1718b0e7597d422990e",
+      "size": 103381,
+      "uncompressed_size": 505268
+    },
+    {
+      "name": "advisories/shard-17",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "78f532871f82b527163bbf98dbb589e81befd49afe60ca3bf14212f2bea53375",
+      "size": 20051,
+      "uncompressed_size": 115672
+    },
+    {
+      "name": "advisories/shard-18",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "54f96bff328feeefd6a636df4f04d10dd0b4dacce8d315d817ebec54a02e02ff",
+      "size": 397220,
+      "uncompressed_size": 1727315
+    },
+    {
+      "name": "advisories/shard-19",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "ed013349c9e760579481a96facda1f17214c676ffc0e790325ba98ef8e4d805f",
+      "size": 202250,
+      "uncompressed_size": 1231709
+    },
+    {
+      "name": "advisories/shard-20",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "c21581e1d2efd724a001b8d7dc671df4564f84f11786547f2cba2bcf118fbea9",
+      "size": 104777,
+      "uncompressed_size": 503021
+    },
+    {
+      "name": "advisories/shard-21",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "5bd7060414fb382c257f6da8038ac3c0e65748e91b8fd9b934f82f08739b8b81",
+      "size": 152027,
+      "uncompressed_size": 588960
+    },
+    {
+      "name": "advisories/shard-22",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "0024308d4fa51ead5833069326059bae5a9e2adb76c3eabddee6d1f7709bd354",
+      "size": 30365,
+      "uncompressed_size": 136986
+    },
+    {
+      "name": "advisories/shard-23",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "e1684eef301059c32a477ac44fc41c3cab9e22362b7eed3c74ca83b3dc995403",
+      "size": 103785,
+      "uncompressed_size": 408344
+    },
+    {
+      "name": "advisories/shard-24",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "2be819197afd2058612906381fe2c5f108b587cef49884c61f9007dd516da874",
+      "size": 12252,
+      "uncompressed_size": 41994
+    },
+    {
+      "name": "advisories/shard-25",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "aac65804477e599a7c0a0244690b51c7e1dc7b1558d4fef4fbedad227bc2d9a4",
+      "size": 46997,
+      "uncompressed_size": 208488
+    },
+    {
+      "name": "advisories/shard-26",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "946d272721fffe2ec26f55119829d595db890f1be3d575db0d61602930de39ef",
+      "size": 188543,
+      "uncompressed_size": 784114
+    },
+    {
+      "name": "advisories/shard-27",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "a17d17e8cdea80e5fa513bab3a3db83fef46afa3341acd960637a6c01d815b46",
+      "size": 66354,
+      "uncompressed_size": 448614
+    },
+    {
+      "name": "advisories/shard-28",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "37d31f35e3adda6c01b1321d818ebc877b87bcecc8d21570f8fdabed44e6014f",
+      "size": 169711,
+      "uncompressed_size": 910089
+    },
+    {
+      "name": "advisories/shard-29",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "300b2ded11b4ce0d171ac400c9ff60e57e63cf7d29bcc89ec4dda9bc5287394b",
+      "size": 173168,
+      "uncompressed_size": 655988
+    },
+    {
+      "name": "advisories/shard-30",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "3556fc877c3e966b48955629283c8c6302edaefae20d77a49dfabc6c84a80608",
+      "size": 112420,
+      "uncompressed_size": 466586
+    },
+    {
+      "name": "advisories/shard-31",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "e015f2eb4174179343cf03862477658258524165cae77a1cda501fa5aaa4eab1",
+      "size": 224621,
+      "uncompressed_size": 1139822
+    },
+    {
+      "name": "advisories/shard-32",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "bb24bf42f5648a1c1adc28df5f6b1be8e796f758cea2c44855dd745c243d0f2f",
+      "size": 416802,
+      "uncompressed_size": 1555369
+    },
+    {
+      "name": "advisories/shard-33",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "45cfc2461781dfb9929d5b7b3e4521c59ee83193e0465cd06f30b08d4255627a",
+      "size": 50969,
+      "uncompressed_size": 381778
+    },
+    {
+      "name": "advisories/shard-34",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "0db0ee21d4270839003d2e2cbe3c1ebfef9cb234bfb9826c55bd18d0b50702c4",
+      "size": 251885,
+      "uncompressed_size": 959115
+    },
+    {
+      "name": "advisories/shard-35",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "a973c341d861b39b01bbba8bd1259dd01d36db1b7778f6cd3f255726b3d61c1f",
+      "size": 328362,
+      "uncompressed_size": 1663163
+    },
+    {
+      "name": "advisories/shard-36",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "8210d5af23f2d17b3831b808ab4f7ec34d47e080887f5f7fa30e1a589d9121a9",
+      "size": 175780,
+      "uncompressed_size": 692906
+    },
+    {
+      "name": "advisories/shard-37",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "e21505933c6b366d6c047e0b972fd2ed70dce6f289b51cbac65abfb5c0386ba3",
+      "size": 209485,
+      "uncompressed_size": 970333
+    },
+    {
+      "name": "advisories/shard-38",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "db40ddffbad83d13a12fdf99fab4966605b8a82ff3a97acbf77b1644ad291259",
+      "size": 61964,
+      "uncompressed_size": 268925
+    },
+    {
+      "name": "advisories/shard-39",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "b4b1f1073d6e39cab70fad8da36c6b93369b377608da26ca15dc34d1eb7cb659",
+      "size": 1219405,
+      "uncompressed_size": 4806892
+    },
+    {
+      "name": "advisories/shard-40",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "ec03e59b50bf0173fd4ef71568c2d84074741f22b7536e92382ec9949b93ffa9",
+      "size": 56211,
+      "uncompressed_size": 259291
+    },
+    {
+      "name": "advisories/shard-41",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "40f38527fa94c2b299843c24523a8e393fb6e0697395b9ce3d673b245b5faf2d",
+      "size": 406920,
+      "uncompressed_size": 2027400
+    },
+    {
+      "name": "advisories/shard-42",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "41a50dc86d9937134b5e4421e81e3413cd093e9507f726487dcbd852892f1411",
+      "size": 483262,
+      "uncompressed_size": 1828791
+    },
+    {
+      "name": "advisories/shard-43",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "4155ef39190bb286e0cd870b6b901e0ba4d85d4fb3b7d1a802e7d69599fbaa79",
+      "size": 26660,
+      "uncompressed_size": 145957
+    },
+    {
+      "name": "advisories/shard-44",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "dbf41906cce9b04413a57b06782290cd71aa772dd46d9b0acda7e53629b351b4",
+      "size": 88369,
+      "uncompressed_size": 351428
+    },
+    {
+      "name": "advisories/shard-45",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "7180e7b4d9ed5086147e40eda2d2f853876dc857aa7c3ef8e2157209deeef68a",
+      "size": 51425,
+      "uncompressed_size": 215671
+    },
+    {
+      "name": "advisories/shard-46",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "e3310f78c632a735debb44f494be5a82d52d217d6032b38786c848b64afdbef9",
+      "size": 293245,
+      "uncompressed_size": 1206668
+    },
+    {
+      "name": "advisories/shard-47",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "4550efb3f7e8843fd856394c8ec678b1c452b2b97b0c42e36730ec3ef705005d",
+      "size": 75106,
+      "uncompressed_size": 265784
+    },
+    {
+      "name": "advisories/shard-48",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "7da17055474a481d95b5619ab8b2195d2b7f8d19eafc3a14e8b99f081b463a26",
+      "size": 72868,
+      "uncompressed_size": 553672
+    },
+    {
+      "name": "advisories/shard-49",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "84558ac945bfcc4b0095fb6083437427febd967021bb674bee007b4100397491",
+      "size": 416756,
+      "uncompressed_size": 1603151
+    },
+    {
+      "name": "advisories/shard-50",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "2927d29bf799868aaf2430d26c5b076a8ad2810d7f5765e0a6b7ea513de338d8",
+      "size": 295384,
+      "uncompressed_size": 1194153
+    },
+    {
+      "name": "advisories/shard-51",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "a3efd340b64f44566dd311bbe2bc6dd41775956279c79f186a3122cfef359e09",
+      "size": 70414,
+      "uncompressed_size": 288635
+    },
+    {
+      "name": "advisories/shard-52",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "836cf23e47b876bdb451cf2c2ddd3f0342002bad43eb1e5ebc39f7122d8c4fc9",
+      "size": 97766,
+      "uncompressed_size": 357686
+    },
+    {
+      "name": "advisories/shard-53",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "5c95a5ce45f3593dfc8af625f1821f50f60bdfe8faf0e6dbd597b791de640334",
+      "size": 241763,
+      "uncompressed_size": 903114
+    },
+    {
+      "name": "advisories/shard-54",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "418177b4de34455f23b2fc38671ef750bab6693076b81d34356835a8de0a782d",
+      "size": 320501,
+      "uncompressed_size": 1684638
+    },
+    {
+      "name": "advisories/shard-55",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "2307cb40c2c041005220370ab3cc0b520f43e5e97e519720306ac34b72e81d50",
+      "size": 35959,
+      "uncompressed_size": 118501
+    },
+    {
+      "name": "advisories/shard-56",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "3bac2e1c3975dcc3dbc63d72ffb2278333890abbda9e599c4dedaf82a8e7d842",
+      "size": 50914,
+      "uncompressed_size": 201091
+    },
+    {
+      "name": "advisories/shard-57",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "110ee3edb31ed7806abb8c7ef684d75abede32152d7b23944b4cda1b7043774d",
+      "size": 159027,
+      "uncompressed_size": 641575
+    },
+    {
+      "name": "advisories/shard-58",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "2dd0217b6e6e58d3c2c2a66257e7d1f2418c1e8c2c33ca2091892611bf4ee402",
+      "size": 130502,
+      "uncompressed_size": 494027
+    },
+    {
+      "name": "advisories/shard-59",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "5485341489ea91e6000fc480a46d2687d7a1d211356887c0fc2ac93962901419",
+      "size": 42923,
+      "uncompressed_size": 145467
+    },
+    {
+      "name": "advisories/shard-60",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "d3bbd3488ba1b0296a68ac8aad27951b118d4b22a24987722bf09a77d6223e31",
+      "size": 91370,
+      "uncompressed_size": 339574
+    },
+    {
+      "name": "advisories/shard-61",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "0045ab31e37999667cda77846923e5cdcad3de4aff5ccec1aa1fec9d289b49fe",
+      "size": 365719,
+      "uncompressed_size": 2766990
+    },
+    {
+      "name": "advisories/shard-62",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "0d821de6b3abf1f035328847f750acb4271a6cbe978c71867a5d24bcef4b4759",
+      "size": 136851,
+      "uncompressed_size": 543003
+    },
+    {
+      "name": "advisories/shard-63",
+      "media_type": "application/vnd.varde.osv.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "e3d368facb96ee017b86a2f949d0d103fe418a9abdb7cf3389f6b8466467f30f",
+      "size": 101114,
+      "uncompressed_size": 444028
+    },
+    {
+      "name": "catalog",
+      "media_type": "application/vnd.varde.catalog.v1+json",
+      "compression": "zstd",
+      "sha256": "6c31fac7e6150fcafd1310da812e04b5c64dfe0e1c108b4b20d1a553c062eb0b",
+      "size": 15275,
+      "uncompressed_size": 74057
+    },
+    {
+      "name": "enrichment/epss",
+      "media_type": "application/vnd.varde.epss.v1+json",
+      "compression": "zstd",
+      "sha256": "bafc4985547c48ae3f9eaedd3d607f429c7c9df726709548a6af082e89ca8f7e",
+      "size": 55064,
+      "uncompressed_size": 480268
+    },
+    {
+      "name": "enrichment/kev",
+      "media_type": "application/vnd.varde.kev.v1+json",
+      "compression": "zstd",
+      "sha256": "42ff6f9cbce01280e0aee4feeea14afe0e17b249d791028fd93bdcf034dbbd74",
+      "size": 11378,
+      "uncompressed_size": 133680
+    },
+    {
+      "name": "generated",
+      "media_type": "application/vnd.varde.catalog-generated.v1+json",
+      "compression": "zstd",
+      "sha256": "84eed3c5c834a7e4ce21e91feec5b6c2406df3571d4395eae4a0503da5f60a94",
+      "size": 31660,
+      "uncompressed_size": 726199
+    },
+    {
+      "name": "index",
+      "media_type": "application/vnd.varde.index.v1+tsv",
+      "compression": "zstd",
+      "sha256": "4c1da21c5645f1767ec03857df7633b1c20917a71d3593fa6d2d838cce149deb",
+      "size": 32657,
+      "uncompressed_size": 162968
+    },
+    {
+      "name": "releases",
+      "media_type": "application/vnd.varde.releases.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "23a4dc3a72cdf34ecbf00585d55d762ab2c3117463a27848a223ec4523816519",
+      "size": 500875,
+      "uncompressed_size": 10929582
+    },
+    {
+      "name": "tags",
+      "media_type": "application/vnd.varde.tags.v1+jsonl",
+      "compression": "zstd",
+      "sha256": "9b77b0ad33cb1dc0f034c7483a56f52a5041e560ac95a65f96060baa0330b084",
+      "size": 125454,
+      "uncompressed_size": 843207
+    }
+  ]
+}
