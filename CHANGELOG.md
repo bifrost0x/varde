@@ -15,6 +15,11 @@ All notable changes to this project are documented here. The format follows
   program with the module versions it needs, and the updates list has a card for them, without a
   package-manager command.
 
+### Security
+
+- Built with Go 1.27.5, which fixes GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049,
+  GO-2026-7051 and GO-2026-7052 in `net/http`, `mime/multipart` and `encoding/json`.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
