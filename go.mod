@@ -1,6 +1,6 @@
 module github.com/bifrost0x/varde
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/gosnmp/gosnmp v1.47.0
