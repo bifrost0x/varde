@@ -68,7 +68,6 @@ docker.io/amerkurev/doku	github.com/amerkurev/doku	hub,readme
 docker.io/amir20/dozzle	github.com/amir20/dozzle	hub,readme
 docker.io/amruthpillai/reactive-resume	github.com/amruthpillai/reactive-resume	hub,readme
 docker.io/anagermano/orlanumis	github.com/anagermano6/orlanumis	hub,readme
-docker.io/andrijn/plex-ngrok	github.com/andriinuts/plex-ngrok-docker	hub
 docker.io/angelics/unraid-docker-javinizer	github.com/jvlflame/javinizer	hub
 docker.io/anirdev/slink	github.com/andrii-kryvoviaz/slink	hub
 docker.io/anthonyraymond/joal	github.com/anthonyraymond/joal	hub,readme
@@ -80,7 +79,6 @@ docker.io/applegater/caddyui-caddy	github.com/x4applegate/caddyui	hub,readme
 docker.io/appwrite/appwrite	github.com/appwrite/appwrite	hub,readme
 docker.io/appwrite/browser	github.com/appwrite/appwrite	readme
 docker.io/appwrite/embedding	github.com/appwrite/appwrite	readme
-docker.io/appwrite/geo	github.com/appwrite/appwrite	readme
 docker.io/appwrite/new	github.com/appwrite/appwrite	readme
 docker.io/aptacode/rackpeek	github.com/timmoth/rackpeek	hub,readme
 docker.io/aradd7/lightarr	github.com/aradd7/lightarr	hub,readme
@@ -102,6 +100,7 @@ docker.io/avpnusr/liquidctl	github.com/avpnusr/liquidctl-docker	hub
 docker.io/avpnusr/torprivoxy	github.com/avpnusr/torprivoxy	hub
 docker.io/awesometechnologies/synapse-admin	github.com/awesome-technologies/synapse-admin	hub,readme
 docker.io/axelander/openbudgeteer	github.com/theaxelander/openbudgeteer	hub
+docker.io/aztechcorp/halo-unraid	github.com/azatechcorp/halo-unraid	hub,readme
 docker.io/azukaar/cosmos-server	github.com/azukaar/cosmos-server	hub,readme
 docker.io/azuracast/nowplaying	github.com/azuracast/nowplaying	readme
 docker.io/b1tsized/gcp-dynamic-dns	github.com/b1tsized/gcp-dynamic-dns	readme
@@ -132,7 +131,6 @@ docker.io/bigsk1/voice-chat-ai	github.com/bigsk1/voice-chat-ai	hub,readme
 docker.io/binhex/arch-code-server	github.com/binhex/arch-code-server	readme
 docker.io/binhex/arch-crafty-4	github.com/binhex/arch-crafty-4	readme
 docker.io/binhex/arch-deluge	github.com/binhex/arch-deluge	readme
-docker.io/binhex/arch-delugevpn	github.com/binhex/arch-delugevpn	readme
 docker.io/binhex/arch-goland	github.com/binhex/arch-goland	readme
 docker.io/binhex/arch-hexchat	github.com/binhex/arch-hexchat	readme
 docker.io/binhex/arch-intellij	github.com/binhex/arch-intellij	readme
@@ -146,16 +144,13 @@ docker.io/binhex/arch-nzbget	github.com/binhex/arch-nzbget	readme
 docker.io/binhex/arch-overseerr	github.com/binhex/arch-overseerr	readme
 docker.io/binhex/arch-plex	github.com/binhex/arch-plex	readme
 docker.io/binhex/arch-plexpass	github.com/binhex/arch-plexpass	readme
-docker.io/binhex/arch-privoxyvpn	github.com/binhex/arch-privoxyvpn	readme
 docker.io/binhex/arch-pycharm	github.com/binhex/arch-pycharm	readme
 docker.io/binhex/arch-qbittorrent	github.com/binhex/arch-qbittorrent	readme
-docker.io/binhex/arch-qbittorrentvpn	github.com/binhex/arch-qbittorrentvpn	readme
 docker.io/binhex/arch-resilio-sync	github.com/binhex/arch-resilio-sync	readme
 docker.io/binhex/arch-rider	github.com/binhex/arch-rider	readme
 docker.io/binhex/arch-rtorrentvpn	github.com/binhex/arch-rtorrentvpn	readme
 docker.io/binhex/arch-rustrover	github.com/binhex/arch-rustrover	readme
 docker.io/binhex/arch-sabnzbd	github.com/binhex/arch-sabnzbd	readme
-docker.io/binhex/arch-sabnzbdvpn	github.com/binhex/arch-sabnzbdvpn	readme
 docker.io/binhex/arch-sonarr	github.com/binhex/arch-sonarr	readme
 docker.io/binhex/arch-syncthing	github.com/binhex/arch-syncthing	readme
 docker.io/binhex/arch-teamspeak	github.com/binhex/arch-teamspeak	readme
@@ -169,6 +164,7 @@ docker.io/bitcryptic/paperclip	github.com/paperclipai/paperclip	hub
 docker.io/bitcryptic/pi-network-node	github.com/bitcryptic-gw/unraid-pi-network-node	hub
 docker.io/bitlessbyte/prowlarr	github.com/prowlarr/prowlarr	hub
 docker.io/bitswired/ai-chat-app	github.com/bitswired/fuseai	readme
+docker.io/bitxeno/atvloadly	github.com/bitxeno/atvloadly	hub,readme
 docker.io/bityard/silicon	github.com/cu/silicon	hub,readme
 docker.io/blackcandy/blackcandy	github.com/blackcandy-org/blackcandy	hub,readme
 docker.io/bleskomat/bleskomat-server	github.com/samotari/bleskomat-server	hub,readme
@@ -191,7 +187,6 @@ docker.io/boypt/cloud-torrent	github.com/boypt/simple-torrent	readme
 docker.io/bpatrik/pigallery2	github.com/bpatrik/pigallery2	hub
 docker.io/bplein/mbpfan	github.com/linux-on-mac/mbpfan	hub
 docker.io/brainicism/bgutil-ytdlp-pot-provider	github.com/brainicism/bgutil-ytdlp-pot-provider	hub,readme
-docker.io/braintobytes/obsidian-remote	github.com/braintobyte/obsidian-remote	hub,readme
 docker.io/brandawg93/nut-upsd	github.com/brandawg93/peanut	readme
 docker.io/brandawg93/peanut	github.com/brandawg93/peanut	readme
 docker.io/breadlysm/speedtest-to-influxdb	github.com/breadlysm/speedtest-to-influxdb	hub,readme
@@ -244,6 +239,7 @@ docker.io/chrisashtear/zomboid-discobot	github.com/chrisashtear/zomboid-server-s
 docker.io/chrisashtear/zomboid-reporter	github.com/chrisashtear/zomboid-server-stats-reporter	readme
 docker.io/chrisashtear/zomboid-reporter-backend	github.com/chrisashtear/zomboid-server-stats-reporter	readme
 docker.io/chrisashtear/zomboid-reporter-frontend	github.com/chrisashtear/zomboid-server-stats-reporter	readme
+docker.io/chrisvel/tududi	github.com/chrisvel/tududi	hub,readme
 docker.io/chuckcharlie/cups-avahi-airprint	github.com/chuckcharlie/cups-avahi-airprint	hub,readme
 docker.io/cioraneanu/firefly-pico	github.com/cioraneanu/firefly-pico	hub
 docker.io/cj0r/laminator	github.com/cj0r/laminator	hub,readme
@@ -276,6 +272,7 @@ docker.io/crazymax/ddns-route53	github.com/crazy-max/ddns-route53	hub
 docker.io/crazymax/firefox-syncserver	github.com/crazy-max/docker-firefox-syncserver	hub,readme
 docker.io/crazymax/rtorrent-rutorrent	github.com/crazy-max/docker-rtorrent-rutorrent	hub,readme
 docker.io/crocodilestick/calibre-web-automated	github.com/crocodilestick/calibre-web-automated	hub,readme
+docker.io/cryptpad/cryptpad	github.com/cryptpad/cryptpad	hub,readme
 docker.io/crystaldba/postgres-mcp	github.com/crystaldba/postgres-mcp	hub,readme
 docker.io/crzynik/swatch	github.com/nickm-27/swatch	hub
 docker.io/cturra/ntp	github.com/cturra/docker-ntp	hub,readme
@@ -305,6 +302,7 @@ docker.io/dchesterton/amcrest2mqtt	github.com/dchesterton/amcrest2mqtt	readme
 docker.io/delfus77/switch-library-manager-web	github.com/delfus77/switch-library-manager-web	hub,readme
 docker.io/delsolger/bfbackup	github.com/delsol-ger/bfbackup	hub
 docker.io/deluan/navidrome	github.com/navidrome/navidrome	hub
+docker.io/dennysubke/oniondrop	github.com/dennysubke/oniondrop	readme
 docker.io/denverquane/amongusdiscord	github.com/denverquane/amongusdiscord	hub
 docker.io/dervish/readarr-redux	github.com/dervish666/readarr-redux	hub,readme
 docker.io/devedse/develancacheui_backend	github.com/devedse/develancacheui_backend	readme
@@ -447,7 +445,6 @@ docker.io/gbendy/sonarrtorss	github.com/gbendy/sonarrtorss	hub
 docker.io/germannewsmaker/myspeed	github.com/gnmyt/myspeed	hub
 docker.io/getlago/api	github.com/getlago/lago	readme
 docker.io/getlago/front	github.com/getlago/lago	readme
-docker.io/getlago/postgres-partman	github.com/getlago/lago	readme
 docker.io/getmaxun/maxun-backend	github.com/getmaxun/maxun	hub,readme
 docker.io/getmaxun/maxun-browser	github.com/getmaxun/maxun	readme
 docker.io/getmaxun/maxun-frontend	github.com/getmaxun/maxun	hub,readme
@@ -527,8 +524,8 @@ docker.io/ich777/openvpn-client	github.com/ich777/docker-openvpn-client	readme
 docker.io/ich777/proxy-server	github.com/ich777/docker-proxy-server	readme
 docker.io/idiosync000/romm-comm	github.com/idio-sync/romm-comm	hub,readme
 docker.io/iflip721/airconnect	github.com/iflip721/airconnect	readme
-docker.io/igorsheg/astro	github.com/igorsheg/astro	hub,readme
 docker.io/iib0011/omni-tools	github.com/iib0011/omni-tools	hub,readme
+docker.io/imthai/qbittorrent-filebot	github.com/imthai/docker-qbittorrent-filebot	readme
 docker.io/imush/minstrel-launchpad	github.com/imush/minstrel-launchpad	readme
 docker.io/indifferentbroccoli/hytale-server-docker	github.com/indifferentbroccoli/hytale-server-docker	hub,readme
 docker.io/infotrend/ctpo-cuda_tensorflow_pytorch_opencv	github.com/infotrend-inc/ctpo	hub,readme
@@ -587,7 +584,6 @@ docker.io/joshgaby/tor-server	github.com/josh-gaby/tor-server	readme
 docker.io/joshsalvi/chirp	github.com/joshsalvi/chirp	hub
 docker.io/joshsalvi/chirp-caddy	github.com/joshsalvi/chirp	hub
 docker.io/joshsalvi/chirp-headscale	github.com/joshsalvi/chirp	hub
-docker.io/jotec2002/instagramtomealie	github.com/jotec2002/instagramtomealie	hub,readme
 docker.io/journeyover/plex-auto-languages	github.com/journeydocker/plex-auto-languages	hub,readme
 docker.io/jrottenberg/ffmpeg	github.com/jrottenberg/ffmpeg	hub,readme
 docker.io/jsavargas/telethon_downloader	github.com/jsavargas/telethon_downloader	hub,readme
@@ -670,6 +666,7 @@ docker.io/langflowai/langflow	github.com/langflow-ai/langflow	hub,readme
 docker.io/lastelement21/emby-sync	github.com/cameronurnes/emby-sync	hub
 docker.io/lcomplete/huntly	github.com/lcomplete/huntly	readme
 docker.io/ldez/traefik-certs-dumper	github.com/ldez/traefik-certs-dumper	hub,readme
+docker.io/leafenorg/leafen	github.com/leafen-org/leafen	hub
 docker.io/libre7/gupax-docker	github.com/libre-7/gupax-docker	hub,readme
 docker.io/libredb/libredb-studio	github.com/libredb/libredb-studio	hub
 docker.io/libreddit/libreddit	github.com/libreddit/libreddit	hub,readme
@@ -700,6 +697,7 @@ docker.io/lomorage/raspberrypi-lomorage	github.com/lomorage/lomo-docker	hub,read
 docker.io/longmeidao/peach	github.com/peach-mitao/peach	hub
 docker.io/louij2/car-labels	github.com/louij2/car-labels	readme
 docker.io/louij2/ios-backup	github.com/louij2/ios-backup	readme
+docker.io/louij2/pulllog	github.com/louij2/pulllog	readme
 docker.io/louislam/dockge	github.com/louislam/dockge	hub,readme
 docker.io/louislam/uptime-kuma	github.com/louislam/uptime-kuma	hub,readme
 docker.io/lowess/chdman-walker	github.com/lowess/chdman-walker	readme
@@ -743,6 +741,7 @@ docker.io/maziggy/bambuddy	github.com/maziggy/bambuddy	hub,readme
 docker.io/mbentley/omada-controller	github.com/mbentley/docker-omada-controller	hub,readme
 docker.io/mbentley/timemachine	github.com/mbentley/docker-timemachine	hub,readme
 docker.io/mbirnbach/plex-overlay	github.com/mbirnbach/plex-overlay	hub
+docker.io/mccloud/subgen	github.com/mcclouds/subgen	hub,readme
 docker.io/mcuadros/ofelia	github.com/mcuadros/ofelia	hub,readme
 docker.io/medaziz11/uptimekuma_restapi	github.com/medaziz11/uptime-kuma-web-api	hub,readme
 docker.io/meltyshev/planka	github.com/plankanban/planka	hub
@@ -759,6 +758,7 @@ docker.io/mingruixia/brainnet-viewer	github.com/mingruixia/brainnet-viewer	hub
 docker.io/mintplexlabs/anythingllm	github.com/mintplex-labs/anything-llm	hub
 docker.io/misterbabou/gptwol	github.com/misterbabou/gptwol	hub,readme
 docker.io/misterk-qc/plexharvester	github.com/misterk-qc/plexharvester	readme
+docker.io/misterkqc/harvester	github.com/misterk-qc/harvester	readme
 docker.io/misterkqc/plexharvester	github.com/misterk-qc/plexharvester	readme
 docker.io/mitchtalmadge/amp-dockerized	github.com/mitchtalmadge/amp-dockerized	hub,readme
 docker.io/mkitzmann/awwesome	github.com/mkitzmann/awwesome	readme
@@ -793,7 +793,7 @@ docker.io/muerorg/muer	github.com/muer-org/muer	readme
 docker.io/mugenoesis/holecraft	github.com/mugenoesis/holecraft	hub,readme
 docker.io/mugenoesis/trident	github.com/mugenoesis/trident	hub,readme
 docker.io/mumblevoip/mumble-server	github.com/mumble-voip/mumble-docker	hub
-docker.io/murmansk5000/ironsbot	github.com/murmansk5000/ironsbot	hub,readme
+docker.io/murmansk5000/ironsbot	github.com/murmansk5000/ironsbot	readme
 docker.io/mvanrijnen/iptvgateway	github.com/iptvgateway/iptvgateway	hub,readme
 docker.io/mwood77/pf2opn	github.com/mwood77/pf2opn	hub,readme
 docker.io/mxpv/podsync	github.com/mxpv/podsync	readme
@@ -832,7 +832,6 @@ docker.io/nullata/nullinvoice	github.com/nullata/nullinvoice	hub
 docker.io/nullata/webui-manager	github.com/nullata/webui-manager	hub,readme
 docker.io/nxzai/explorer	github.com/nxzai/nextexplorer	readme
 docker.io/nylonee/watchlistarr	github.com/nylonee/watchlistarr	readme
-docker.io/nymanjens/piga	github.com/nymanjens/piga	readme
 docker.io/nyxtronlab/paperless-aissist	github.com/nyxtron/paperless-aissist	hub,readme
 docker.io/obviousviking/artillery	github.com/obviousviking/artillery	readme
 docker.io/ofark/compressarr	github.com/ofark/compressarr	hub
@@ -896,6 +895,7 @@ docker.io/pldubouilh/gossa	github.com/pldubouilh/gossa	hub,readme
 docker.io/plugsy/core	github.com/plugsy/core	readme
 docker.io/pocketid/pocket-id	github.com/pocket-id/pocket-id	readme
 docker.io/pomerium/pomerium	github.com/pomerium/pomerium	hub
+docker.io/pommee/goaway	github.com/pommee/goaway	hub,readme
 docker.io/ponylucky/tenda-controller	github.com/ponylucky/tenda-controller	hub
 docker.io/portabase/portabase	github.com/portabase/portabase	hub
 docker.io/portainer/portainer-ce	github.com/portainer/portainer	hub
@@ -1010,6 +1010,7 @@ docker.io/sintan1729/chhoto-url	github.com/sintan1729/chhoto-url	hub
 docker.io/sipeed/picoclaw	github.com/sipeed/picoclaw	hub
 docker.io/sismics/docs	github.com/sismics/docs	readme
 docker.io/sissbruecker/linkding	github.com/sissbruecker/linkding	readme
+docker.io/sist2app/sist2	github.com/sist2app/sist2	readme
 docker.io/skanehira/docker.vim	github.com/skanehira/docker.vim	readme
 docker.io/skibish/ddns	github.com/skibish/ddns	hub,readme
 docker.io/skrashevich/double-take	github.com/skrashevich/double-take	hub,readme
@@ -1160,7 +1161,6 @@ docker.io/waterboy1602/addarr	github.com/waterboy1602/addarr	hub,readme
 docker.io/wbynum/qemubackup	github.com/wbynum/qemubackup	readme
 docker.io/wealthfolio/wealthfolio	github.com/wealthfolio/wealthfolio	hub,readme
 docker.io/webstas/supersync	github.com/bigwebstas/supersync	hub
-docker.io/whatname/docker-s3sync	github.com/what-name/docker-s3sync	readme
 docker.io/wielorzeczownik/ahe-ics	github.com/wielorzeczownik/ahe-ics	hub,readme
 docker.io/wielorzeczownik/steam-game-idler	github.com/wielorzeczownik/docker-steam-game-idler	hub,readme
 docker.io/willfarrell/autoheal	github.com/willfarrell/docker-autoheal	hub,readme
@@ -1231,6 +1231,7 @@ ghcr.io/advplyr/audiobookshelf	github.com/advplyr/audiobookshelf	ghcr,readme
 ghcr.io/aerowinder/jembex-dedupe	github.com/aerowinder/jembex-dedupe	ghcr,readme
 ghcr.io/aerya/gluetun-companion	github.com/aerya/gluetun-companion	ghcr,readme
 ghcr.io/afairgiant/medikeep	github.com/afairgiant/medikeep	ghcr,readme
+ghcr.io/aggthelegoman/minecraft-stats-js	github.com/aggthelegoman/minecraft-stats-js	ghcr,readme
 ghcr.io/agigante80/actual-mcp-server	github.com/agigante80/actual-mcp-server	ghcr,readme
 ghcr.io/agigante80/actual-sync	github.com/agigante80/actual-sync	ghcr,readme
 ghcr.io/aientech/dossier	github.com/aientech/dossier	ghcr,readme
@@ -1244,6 +1245,7 @@ ghcr.io/aldendana/ha-baby-monitor	github.com/aldendana/ha-baby-monitor	ghcr,read
 ghcr.io/aleksilassila/reiverr	github.com/aleksilassila/reiverr	ghcr,readme
 ghcr.io/alexanderschubert/rackview	github.com/alexanderschubert/rackview	ghcr,readme
 ghcr.io/alexindigo/localsend-nas	github.com/alexindigo/localsend-nas	ghcr,readme
+ghcr.io/alexipeck/pingwarden	github.com/alexipeck/pingwarden	ghcr,readme
 ghcr.io/alexjsp/slipmat	github.com/alexjsp/slipmat	ghcr,readme
 ghcr.io/alexjsp/tezca-server	github.com/alexjsp/tezca-obsidian-sync	readme
 ghcr.io/alexta69/metube	github.com/alexta69/metube	ghcr,readme
@@ -1264,7 +1266,6 @@ ghcr.io/antiremy/cacheparty	github.com/antiremy/cacheparty	ghcr,readme
 ghcr.io/anym001/pocketlog	github.com/anym001/pocketlog	ghcr,readme
 ghcr.io/aottr/ottrbox	github.com/aottr/ottrbox	ghcr,readme
 ghcr.io/appwrite/autogravity	github.com/appwrite/appwrite	readme
-ghcr.io/appwrite/exiftool	github.com/appwrite/appwrite	readme
 ghcr.io/appwrite/hansi	github.com/appwrite/appwrite	readme
 ghcr.io/aquantumofdonuts/mixarr	github.com/aquantumofdonuts/mixarr	ghcr,readme
 ghcr.io/arabcoders/watchstate	github.com/arabcoders/watchstate	ghcr,readme
@@ -1276,12 +1277,14 @@ ghcr.io/articwone/mario-leaderboard	github.com/articwone/mario-leaderboard	ghcr,
 ghcr.io/arvarik/contrack	github.com/arvarik/contrack	ghcr,readme
 ghcr.io/asalimonov/authelia-admin	github.com/asalimonov/authelia-admin	ghcr,readme
 ghcr.io/asherflynt/media-curator	github.com/asherflynt/media-curator	ghcr,readme
+ghcr.io/ashveebee/streamforge	github.com/ashveebee/streamforge	ghcr,readme
 ghcr.io/askvalet/valet	github.com/askvalet/valet	ghcr,readme
 ghcr.io/athennamind/opnsense-exporter	github.com/athennamind/opnsense-exporter	ghcr,readme
 ghcr.io/au12/glovebox	github.com/au12/glovebox	ghcr,readme
 ghcr.io/au12/shelflife	github.com/au12/shelflife	ghcr,readme
 ghcr.io/autobrr/autobrr	github.com/autobrr/autobrr	ghcr,readme
 ghcr.io/autobrr/qui	github.com/autobrr/qui	ghcr,readme
+ghcr.io/autogitr/overture	github.com/autogitr/overture	ghcr,readme
 ghcr.io/av1155/houndarr	github.com/av1155/houndarr	ghcr,readme
 ghcr.io/avpnusr/nespresso-stats	github.com/avpnusr/nespresso-stats	ghcr,readme
 ghcr.io/avpnusr/torprivoxy	github.com/avpnusr/torprivoxy	ghcr,readme
@@ -1289,6 +1292,7 @@ ghcr.io/axon07/passgate	github.com/axon07/passgate	ghcr,readme
 ghcr.io/b3nw/nginx-proxy-manager-mcp	github.com/b3nw/nginx-proxy-manager-mcp	ghcr,readme
 ghcr.io/baardove/my-echo-server	github.com/baardove/my-echo-server	ghcr,readme
 ghcr.io/babarot/oksskolten	github.com/babarot/oksskolten	ghcr,readme
+ghcr.io/badfrog18/datacollector	github.com/badfrog18/datacollector	ghcr,readme
 ghcr.io/bakito/adguardhome-sync	github.com/bakito/adguardhome-sync	ghcr,readme
 ghcr.io/ballaswag/guppyflo	github.com/ballaswag/guppyflo	ghcr,readme
 ghcr.io/bambanah/deemix	github.com/bambanah/deemix	ghcr,readme
@@ -1305,7 +1309,6 @@ ghcr.io/beamflash/couchelephant	github.com/beamflash/couchelephant	ghcr,readme
 ghcr.io/beccazero/prusa-connect-rtsp	github.com/beccazero/prusa-connect-rtsp	ghcr,readme
 ghcr.io/benjafin/poptonium	github.com/benjafin/poptonium-server	readme
 ghcr.io/benjaminmue/onedrive-sync-station	github.com/benjaminmue/onedrive-sync-station	ghcr,readme
-ghcr.io/bennobaer-dev/suslik	github.com/bennobaer-dev/suslik	ghcr,readme
 ghcr.io/bert-mccutchen/oak	github.com/bert-mccutchen/oak	ghcr,readme
 ghcr.io/besoeasy/originless	github.com/besoeasy/originless	ghcr,readme
 ghcr.io/besoeasy/yantr	github.com/besoeasy/yantr	ghcr,readme
@@ -1322,6 +1325,7 @@ ghcr.io/bjaane/deckarr	github.com/bjaane/deckarr	ghcr,readme
 ghcr.io/blackcandy-org/blackcandy	github.com/blackcandy-org/blackcandy	ghcr,readme
 ghcr.io/blacksheep8732/tasmobackup-py	github.com/blacksheep8732/tasmobackup-py	ghcr,readme
 ghcr.io/blizzhacker/romarr	github.com/blizzhacker/romarr	ghcr,readme
+ghcr.io/blueblock/dell-multi-fan-controller	github.com/blueblock/dell-multi-fan-controller	ghcr,readme
 ghcr.io/bluewave-labs/capture	github.com/bluewave-labs/capture	ghcr,readme
 ghcr.io/bmartino1/clamav-alpine	github.com/bmartino1/clamav-alpine	ghcr,readme
 ghcr.io/bmartino1/netprobe_python	github.com/bmartino1/netprobe_python	ghcr,readme
@@ -1336,6 +1340,7 @@ ghcr.io/booklore-app/booklore	github.com/booklore-app/booklore	ghcr,readme
 ghcr.io/bopeng/ai-marketplace-monitor	github.com/bopeng/ai-marketplace-monitor	ghcr,readme
 ghcr.io/borgbase/vorta-docker	github.com/borgbase/vorta-docker	ghcr,readme
 ghcr.io/botmem/botmem	github.com/botmem/botmem	ghcr,readme
+ghcr.io/brahhhndon/optimizearr	github.com/brahhhndon/optimizearr	ghcr,readme
 ghcr.io/braydin72/mediaforge	github.com/braydin72/mediaforge	ghcr,readme
 ghcr.io/breadlysm/speedflux	github.com/breadlysm/speedtest-to-influxdb	readme
 ghcr.io/brf-tech/filex	github.com/brf-tech/filex	ghcr,readme
@@ -1351,6 +1356,7 @@ ghcr.io/caffeinefuelledcoders/netlattice-collector	github.com/caffeinefuelledcod
 ghcr.io/caglaryalcin/omnisight	github.com/caglaryalcin/omnisight	ghcr,readme
 ghcr.io/cansas/commonplace-multi	github.com/cansas/commonplace-multi	ghcr,readme
 ghcr.io/caramelfur/picsur	github.com/caramelfur/picsur	ghcr,readme
+ghcr.io/catduckgnaf/2048-pwa	github.com/catduckgnaf/2048-pwa	ghcr,readme
 ghcr.io/catduckgnaf/discord-repost-history-bot	github.com/catduckgnaf/discord-repost-history-bot	ghcr,readme
 ghcr.io/catduckgnaf/global-law-us-mcp	github.com/catduckgnaf/global-law-us-mcp	ghcr,readme
 ghcr.io/catduckgnaf/pastey	github.com/catduckgnaf/pastey	ghcr,readme
@@ -1372,6 +1378,7 @@ ghcr.io/claabs/qbittorrent-port-forward-file	github.com/claabs/qbittorrent-port-
 ghcr.io/cleanuparr/cleanuparr	github.com/cleanuparr/cleanuparr	ghcr,readme
 ghcr.io/cloudbyday90/classifarr	github.com/cloudbyday90/classifarr	ghcr,readme
 ghcr.io/cloudbyday90/classifarr-image-embedder	github.com/cloudbyday90/classifarr	ghcr,readme
+ghcr.io/clubarr/clubarr	github.com/clubarr/clubarr	ghcr,readme
 ghcr.io/cmalec/tidbyt-unraid	github.com/cmalec/tidbyt-unraid	ghcr,readme
 ghcr.io/cmdrsabre/evcc-calendar	github.com/cmdrsabre/evcc-calendar	ghcr,readme
 ghcr.io/cmintey/wishlist	github.com/cmintey/wishlist	ghcr,readme
@@ -1383,6 +1390,8 @@ ghcr.io/computer-geek64/emboxd	github.com/computer-geek64/emboxd	ghcr,readme
 ghcr.io/connorgallopo/tracearr	github.com/connorgallopo/tracearr	ghcr,readme
 ghcr.io/cookiesncache/openclaw	github.com/cookiesncache/docker-openclaw	readme
 ghcr.io/corentinth/it-tools	github.com/corentinth/it-tools	ghcr,readme
+ghcr.io/corvus-gateway/gateway	github.com/corvus-gateway/corvus	readme
+ghcr.io/cozened/immich-local-backup	github.com/cozened/immich-local-backup	ghcr,readme
 ghcr.io/cplieger/docker-fclones-scheduler	github.com/cplieger/docker-fclones-scheduler	ghcr,readme
 ghcr.io/cplieger/plex-exporter	github.com/cplieger/plex-exporter	ghcr,readme
 ghcr.io/cplieger/plex-language-sync	github.com/cplieger/plex-language-sync	ghcr,readme
@@ -1393,6 +1402,7 @@ ghcr.io/crosis47/tmodloader	github.com/crosis47/tmodloader	ghcr,readme
 ghcr.io/crosstalk-solutions/unifi-toolkit	github.com/crosstalk-solutions/unifi-toolkit	ghcr,readme
 ghcr.io/crywolf203/ama-unraid	github.com/crywolf203/ama-unraid	ghcr,readme
 ghcr.io/ctrlaltspoods/blizzbeat	github.com/ctrlaltspoods/blizzbeat	ghcr,readme
+ghcr.io/cybertekdynamic/apex-ai-network-analyzer	github.com/cybertekdynamic/apex-ai-network-analyzer	ghcr,readme
 ghcr.io/d3vyce/teleinfo-exporter	github.com/d3vyce/teleinfo-exporter	ghcr,readme
 ghcr.io/dadaloop82/evershelf	github.com/dadaloop82/evershelf	ghcr,readme
 ghcr.io/dagucloud/dagu	github.com/dagucloud/dagu	ghcr,readme
@@ -1411,9 +1421,13 @@ ghcr.io/datbird/blockslot-server	github.com/datbird/blockslot	ghcr,readme
 ghcr.io/davidkrgh/dockkeep	github.com/davidkrgh/dockkeep	ghcr,readme
 ghcr.io/debridmediamanager/zurg	github.com/debridmediamanager/zurg-public	readme
 ghcr.io/debridmediamanager/zurg-public	github.com/debridmediamanager/zurg-public	ghcr,readme
+ghcr.io/decimus476/emutracker-web	github.com/decimus476/emutracker-web	ghcr,readme
+ghcr.io/decimus476/ostracker	github.com/decimus476/ostracker	ghcr,readme
+ghcr.io/decimus476/ostracker-web	github.com/decimus476/ostracker-web	ghcr,readme
 ghcr.io/deepch/rtsptoweb	github.com/deepch/rtsptoweb	ghcr,readme
 ghcr.io/degoog-org/degoog	github.com/degoog-org/degoog	ghcr,readme
 ghcr.io/deiucanta/chatpad	github.com/deiucanta/chatpad	ghcr,readme
+ghcr.io/delctrlalt33/hydra-torrent	github.com/delctrlalt33/hydra-torrent	ghcr,readme
 ghcr.io/dellarb/registreasy	github.com/dellarb/registreasy	ghcr,readme
 ghcr.io/dendianugerah/reubah	github.com/dendianugerah/reubah	ghcr,readme
 ghcr.io/dennis960/backapp	github.com/dennis960/backapp	ghcr,readme
@@ -1422,15 +1436,18 @@ ghcr.io/derkezorm/nexbooks	github.com/derkezorm/nexbooks	ghcr,readme
 ghcr.io/derkezorm/nexcanvas	github.com/derkezorm/nexcanvas	ghcr,readme
 ghcr.io/derkezorm/nexcrate	github.com/derkezorm/nexcrate	ghcr,readme
 ghcr.io/derkezorm/nexdeck	github.com/derkezorm/nexdeck	ghcr,readme
+ghcr.io/derkezorm/nexdesign	github.com/derkezorm/nexdesign	ghcr,readme
 ghcr.io/derkezorm/nexdiary	github.com/derkezorm/nexdiary	ghcr,readme
 ghcr.io/derkezorm/nexfolk	github.com/derkezorm/nexfolk	ghcr,readme
 ghcr.io/derkezorm/nexlore	github.com/derkezorm/nexlore	ghcr,readme
 ghcr.io/derkezorm/nexmail	github.com/derkezorm/nexmail	ghcr,readme
+ghcr.io/derkezorm/nexmark	github.com/derkezorm/nexmark	ghcr,readme
 ghcr.io/derkezorm/nexpaper	github.com/derkezorm/nexpaper	ghcr,readme
 ghcr.io/derkezorm/nexpulse	github.com/derkezorm/nexpulse	ghcr,readme
 ghcr.io/derkezorm/nexsift	github.com/derkezorm/nexsift	ghcr,readme
 ghcr.io/derkezorm/nextasks	github.com/derkezorm/nextasks	ghcr,readme
 ghcr.io/derkezorm/nextime	github.com/derkezorm/nextime	ghcr,readme
+ghcr.io/derkezorm/nextrans	github.com/derkezorm/nextrans	ghcr,readme
 ghcr.io/derkezorm/nextrmnl	github.com/derkezorm/nextrmnl	ghcr,readme
 ghcr.io/derkezorm/nexview	github.com/derkezorm/nexview	ghcr,readme
 ghcr.io/deucebucket/library-manager	github.com/deucebucket/library-manager	ghcr,readme
@@ -1445,16 +1462,17 @@ ghcr.io/dictionarry-hub/profilarr	github.com/dictionarry-hub/profilarr	ghcr,read
 ghcr.io/dictionarry-hub/profilarr-parser	github.com/dictionarry-hub/profilarr	ghcr,readme
 ghcr.io/diegopeixoto/posterpilot	github.com/diegopeixoto/posterpilot	ghcr,readme
 ghcr.io/dispatcharr/dispatcharr	github.com/dispatcharr/dispatcharr	ghcr,readme
+ghcr.io/dj13990/couchlight-recorder	github.com/dj13990/couchlight-recorder	ghcr,readme
 ghcr.io/dj3vil/crypt-dashboard	github.com/dj3vil/crypt-dashboard	ghcr,readme
 ghcr.io/djdembeck/bragibooks	github.com/djdembeck/bragibooks	ghcr,readme
 ghcr.io/dkuhnke/nextcloud-sync	github.com/dkuhnke/nextcloud-sync	ghcr,readme
 ghcr.io/dmunozv04/isponsorblocktv	github.com/dmunozv04/isponsorblocktv	ghcr,readme
 ghcr.io/docat-org/docat	github.com/docat-org/docat	ghcr,readme
 ghcr.io/docker-mailserver/docker-mailserver	github.com/docker-mailserver/docker-mailserver	ghcr,readme
-ghcr.io/doctor-io/homeio	github.com/doctor-io/homeio	ghcr,readme
 ghcr.io/dodelidoo-labs/sonobarr	github.com/dodelidoo-labs/sonobarr	ghcr,readme
 ghcr.io/dodert/accounts-balance-tracker	github.com/dodert/accounts-balance-tracker	ghcr,readme
 ghcr.io/dodert/game-library-manager	github.com/dodert/game-library-manager	ghcr,readme
+ghcr.io/dodert/webosbrew-apps-json	github.com/dodert/webosbrew-apps-json	ghcr,readme
 ghcr.io/doezer/questarr	github.com/doezer/questarr	ghcr,readme
 ghcr.io/donkevlar/audiobookshelf-plus	github.com/donkevlar/audiobookshelf-plus	ghcr,readme
 ghcr.io/donkevlar/bookshelf-traveller	github.com/donkevlar/bookshelf-traveller	ghcr,readme
@@ -1476,7 +1494,6 @@ ghcr.io/du82/nonograph	github.com/du82/nonograph	ghcr,readme
 ghcr.io/duartesantos8/opengym-api	github.com/duartesantos8/opengym	ghcr,readme
 ghcr.io/duartesantos8/opengym-mcp	github.com/duartesantos8/opengym	ghcr,readme
 ghcr.io/duartesantos8/opengym-web	github.com/duartesantos8/opengym	ghcr,readme
-ghcr.io/duelion/homebox-companion	github.com/duelion/homebox-companion	ghcr,readme
 ghcr.io/dusk-labs/dim	github.com/dusk-labs/dim	ghcr,readme
 ghcr.io/dusza/phlexerr	github.com/dusza/phlexerr	ghcr,readme
 ghcr.io/dvortsis/ajazz-companion-bridge	github.com/dvortsis/ajazz-companion-bridge	ghcr,readme
@@ -1529,8 +1546,8 @@ ghcr.io/freeskier93/apcupsd2influx2.x	github.com/freeskier93/apcupsd2influx2.x	g
 ghcr.io/frenchgithubuser/dasharr	github.com/frenchgithubuser/dasharr	ghcr,readme
 ghcr.io/fripix/frirss	github.com/fripix/frirss	ghcr,readme
 ghcr.io/fscorrupt/posterizarr	github.com/fscorrupt/posterizarr	ghcr,readme
-ghcr.io/fugginold/bookkeeper	github.com/fugginold/bookkeeper	ghcr,readme
-ghcr.io/fugginold/topographer	github.com/fugginold/topographer	ghcr,readme
+ghcr.io/fugginold-unraid/bookkeeper	github.com/fugginold-unraid/bookkeeper	ghcr,readme
+ghcr.io/fugginold-unraid/topographer	github.com/fugginold-unraid/topographer	ghcr,readme
 ghcr.io/fupdec/mediachips	github.com/fupdec/mediachips	ghcr,readme
 ghcr.io/furch-services/papersync	github.com/furch-services/papersync	ghcr,readme
 ghcr.io/fuzzygrim/yamtrack	github.com/fuzzygrim/yamtrack	ghcr,readme
@@ -1554,7 +1571,9 @@ ghcr.io/germondai/trawl	github.com/germondai/trawl	ghcr,readme
 ghcr.io/getalby/hub	github.com/getalby/hub	ghcr,readme
 ghcr.io/gethomepage/homepage	github.com/gethomepage/homepage	ghcr,readme
 ghcr.io/getlago/lago-gotenberg	github.com/getlago/lago	ghcr,readme
+ghcr.io/getlago/postgres-partman	github.com/getlago/lago	readme
 ghcr.io/getmydia/mydia	github.com/getmydia/mydia	ghcr,readme
+ghcr.io/getpaseo/paseo	github.com/getpaseo/paseo	ghcr,readme
 ghcr.io/ghjj123/brainrotguard	github.com/ghjj123/brainrotguard	ghcr,readme
 ghcr.io/ghomashudson/jellyfin-auto-collections	github.com/ghomashudson/jellyfin-auto-collections	ghcr,readme
 ghcr.io/ghzgod/highbarr	github.com/ghzgod/highbarr	ghcr,readme
@@ -1563,9 +1582,9 @@ ghcr.io/gilbn/geometrikks	github.com/gilbn/geometrikks	ghcr,readme
 ghcr.io/gillberg1111/linearr	github.com/gillberg1111/linearr	ghcr,readme
 ghcr.io/gillberg1111/mediaspecter	github.com/gillberg1111/mediaspecter	ghcr,readme
 ghcr.io/glincker/levelrail	github.com/glincker/levelrail	ghcr,readme
+ghcr.io/glitchrook/hugging-raid	github.com/glitchrook/hugging-raid	ghcr,readme
 ghcr.io/gnacho/netpulse	github.com/gnacho/netpulse	ghcr,readme
 ghcr.io/goblinmine/homelab-diagram	github.com/goblinmine/homelab-diagram	ghcr,readme
-ghcr.io/got-feedback/feedback-demucs-server	github.com/got-feedback/feedback-demucs-server	ghcr,readme
 ghcr.io/gothenburgbitfactory/taskchampion-sync-server	github.com/gothenburgbitfactory/taskchampion-sync-server	ghcr,readme
 ghcr.io/gradium-ai/ptts-openai-server	github.com/gradium-ai/xn-ptts	readme
 ghcr.io/grantm28/runelite-web	github.com/grantm28/runelite-web	ghcr,readme
@@ -1609,6 +1628,7 @@ ghcr.io/idmedia/hass-unraid	github.com/idmedia/hass-unraid	ghcr,readme
 ghcr.io/idomi94/lademonitor-server	github.com/idomi94/lademonitor-server	ghcr,readme
 ghcr.io/iliesallali/parenthese-aio	github.com/iliesallali/parenthese	ghcr,readme
 ghcr.io/ill-yes/im-overdue	github.com/ill-yes/im-overdue	ghcr,readme
+ghcr.io/im-xiangda-li/proxmoxmcp-plus	github.com/im-xiangda-li/proxmoxmcp-plus	ghcr,readme
 ghcr.io/immich-power-tools/immich-power-tools	github.com/immich-power-tools/immich-power-tools	ghcr,readme
 ghcr.io/impa10r/peerswap-web	github.com/impa10r/peerswap-web	ghcr,readme
 ghcr.io/inch-high/plexgeo	github.com/inch-high/plexgeo	ghcr,readme
@@ -1626,7 +1646,10 @@ ghcr.io/itsecholot/containernursery	github.com/itsecholot/containernursery	ghcr,
 ghcr.io/itskovacs/trip	github.com/itskovacs/trip	ghcr,readme
 ghcr.io/itskovacs/wingfit	github.com/itskovacs/wingfit	ghcr,readme
 ghcr.io/itsmemac/agentcairn	github.com/itsmemac/agentcairn	ghcr,readme
+ghcr.io/itsweber-official/itsweber-mesh	github.com/itsweber-official/itsweber-mesh	ghcr,readme
 ghcr.io/itsweber-official/itsweber-play	github.com/itsweber-official/itsweber-play	ghcr,readme
+ghcr.io/itsweber-official/itsweber-send	github.com/itsweber-official/itsweber-send	ghcr,readme
+ghcr.io/itsweber-official/itsweber-tools	github.com/itsweber-official/itsweber-tools	ghcr,readme
 ghcr.io/ivanfioravanti/chatbot-ollama	github.com/ivanfioravanti/chatbot-ollama	ghcr,readme
 ghcr.io/jackmeyer/handoff	github.com/jackmeyer/handoff	ghcr,readme
 ghcr.io/jaclas/bisqfts	github.com/jaclas/bisqfts	ghcr,readme
@@ -1638,6 +1661,7 @@ ghcr.io/jakobbjelver/messer-swipe	github.com/jakobbjelver/messer-swipe	ghcr,read
 ghcr.io/jamsrepos/online-forever	github.com/jamsrepos/online-forever	ghcr,readme
 ghcr.io/janisv/release-bot	github.com/janisv/release-bot	ghcr,readme
 ghcr.io/jarvis2f/telegram-files	github.com/jarvis2f/telegram-files	ghcr,readme
+ghcr.io/jashsanghvi9/overmyhouse-live	github.com/jashsanghvi9/overmyhouse-live	ghcr,readme
 ghcr.io/jasonpuglisi/e-note-ion	github.com/jasonpuglisi/e-note-ion	ghcr,readme
 ghcr.io/jasonraimondi/url-to-png	github.com/jasonraimondi/url-to-png	ghcr,readme
 ghcr.io/javedh-dev/tracktor	github.com/javedh-dev/tracktor	ghcr,readme
@@ -1655,7 +1679,9 @@ ghcr.io/jeremiahm37/librarr	github.com/jeremiahm37/librarr	ghcr,readme
 ghcr.io/jesposito/facet	github.com/jesposito/facet	ghcr,readme
 ghcr.io/jesposito/translarr	github.com/jesposito/translarr	ghcr,readme
 ghcr.io/jessielw/mp4forge	github.com/jessielw/mp4forge	ghcr,readme
+ghcr.io/jessielw/videoforge	github.com/jessielw/videoforge	ghcr,readme
 ghcr.io/jetring1992/dubbarr	github.com/jetring1992/dubbarr	ghcr,readme
+ghcr.io/jetring1992/dvdmaker	github.com/jetring1992/dvdmaker	ghcr,readme
 ghcr.io/jetring1992/subarr	github.com/jetring1992/subarr	ghcr,readme
 ghcr.io/jfmlima/shelly-manager-api	github.com/jfmlima/shelly-manager	ghcr,readme
 ghcr.io/jfmlima/shelly-manager-cli	github.com/jfmlima/shelly-manager	ghcr,readme
@@ -1669,6 +1695,7 @@ ghcr.io/johagan94/warden	github.com/johagan94/warden	ghcr,readme
 ghcr.io/jon4hz/jellysweep	github.com/jon4hz/jellysweep	ghcr,readme
 ghcr.io/jordan-dalby/cicdodo	github.com/jordan-dalby/cicdodo	ghcr,readme
 ghcr.io/joshdev8/autoplexx-dashboard	github.com/joshdev8/autoplexx	ghcr,readme
+ghcr.io/joshmans/nginx-proxy-manager-dashboard	github.com/joshmans/nginx-proxy-manager-dashboard	ghcr,readme
 ghcr.io/joszz/garagestack	github.com/joszz/garagestack	ghcr,readme
 ghcr.io/jovandeginste/workout-tracker	github.com/jovandeginste/workout-tracker	ghcr,readme
 ghcr.io/jpcranford/sonneck	github.com/jpcranford/sonneck	ghcr,readme
@@ -1681,6 +1708,7 @@ ghcr.io/jtdowney/tsbridge	github.com/jtdowney/tsbridge	ghcr,readme
 ghcr.io/jterpstra1/docker-s3sync	github.com/jterpstra1/docker-s3sync	ghcr,readme
 ghcr.io/jterpstra1/ebook-convert-sidecar	github.com/jterpstra1/ebook-convert-sidecar	ghcr,readme
 ghcr.io/jterpstra1/grimmory-convert	github.com/jterpstra1/grimmory-convert	ghcr,readme
+ghcr.io/juanfranem/navidock	github.com/juanfranem/navidock	ghcr,readme
 ghcr.io/juddisjudd/bawksync	github.com/juddisjudd/bawksync	ghcr,readme
 ghcr.io/juddisjudd/crustation	github.com/juddisjudd/crustation	ghcr,readme
 ghcr.io/juddisjudd/lore-webgui	github.com/juddisjudd/lore-webgui	ghcr,readme
@@ -1696,6 +1724,7 @@ ghcr.io/keltech-services/idpvault	github.com/keltech-services/idpvault	ghcr,read
 ghcr.io/keltech-services/mediaroulette	github.com/keltech-services/mediaroulette	ghcr,readme
 ghcr.io/kenyonj/airbridge	github.com/kenyonj/airbridge	ghcr,readme
 ghcr.io/kernelpanic-studios/dropwatch	github.com/kernelpanic-studios/dropwatch	ghcr,readme
+ghcr.io/kevinkvcc/piawg	github.com/kevinkvcc/piawg	ghcr,readme
 ghcr.io/kevlacross/ecowitt-share-to-mqtt	github.com/kevlacross/ecowitt-share-to-mqtt	ghcr,readme
 ghcr.io/khoj-ai/khoj	github.com/khoj-ai/khoj	ghcr,readme
 ghcr.io/khoj-ai/khoj-computer	github.com/khoj-ai/khoj	ghcr,readme
@@ -1709,6 +1738,7 @@ ghcr.io/kittendevv/invio	github.com/kittendevv/invio	ghcr,readme
 ghcr.io/kkodecs/livrarr	github.com/kkodecs/livrarr	ghcr,readme
 ghcr.io/koalitos/tambaqui	github.com/koalitos/tambaqui	ghcr,readme
 ghcr.io/kolapsis/maintenant	github.com/kolapsis/maintenant	ghcr,readme
+ghcr.io/kombuchelada/altarwatch	github.com/kombuchelada/altarwatch	ghcr,readme
 ghcr.io/konoe-akitoshi/shumoku	github.com/konoe-akitoshi/shumoku	ghcr,readme
 ghcr.io/koroblabs/ferrite-server	github.com/koroblabs/ferrite-server	ghcr,readme
 ghcr.io/krinkuto11/streamflow	github.com/krinkuto11/streamflow	ghcr,readme
@@ -1742,6 +1772,7 @@ ghcr.io/llukas22/jellyswarrm	github.com/llukas22/jellyswarrm	ghcr,readme
 ghcr.io/lmmendes/attic	github.com/lmmendes/attic	ghcr,readme
 ghcr.io/lmnr-ai/app-server	github.com/lmnr-ai/lmnr	readme
 ghcr.io/lmnr-ai/frontend	github.com/lmnr-ai/lmnr	readme
+ghcr.io/logdyhq/logdy-core	github.com/logdyhq/logdy-core	ghcr,readme
 ghcr.io/logshed/logshed	github.com/logshed/logshed	ghcr,readme
 ghcr.io/lovelaze/nebula-sync	github.com/lovelaze/nebula-sync	ghcr,readme
 ghcr.io/lucifix/model-workshop-manager	github.com/lucifix/model-workshop-manager	ghcr,readme
@@ -1807,6 +1838,8 @@ ghcr.io/moneythistle/moneythistle	github.com/moneythistle/moneythistle	ghcr,read
 ghcr.io/monicahq/monica	github.com/monicahq/monica	ghcr,readme
 ghcr.io/moritzfrey95-beep/audiobook-wizarrd	github.com/moritzfrey95-beep/audiobook-wizarrd	ghcr,readme
 ghcr.io/mostlygeek/llama-swap	github.com/mostlygeek/llama-swap	ghcr,readme
+ghcr.io/mottipython/bookorbit-kindle-fix	github.com/mottipython/bookorbit-kindle-fix	ghcr,readme
+ghcr.io/mottipython/bookworm-arr	github.com/mottipython/bookworm-arr	ghcr,readme
 ghcr.io/mqtt-tools/mqttwarn-full	github.com/mqtt-tools/mqttwarn	ghcr,readme
 ghcr.io/mrnogood356/stashboard	github.com/mrnogood356/stashboard	ghcr,readme
 ghcr.io/mrpatates/endfield-checkin	github.com/mrpatates/endfield-checkin	ghcr,readme
@@ -1835,6 +1868,7 @@ ghcr.io/network-28/kam	github.com/network-28/kam	ghcr,readme
 ghcr.io/network-28/naviclean	github.com/network-28/naviclean	ghcr,readme
 ghcr.io/network-28/spotifybu	github.com/network-28/trackkeep	readme
 ghcr.io/neur0map/deskmon-agent	github.com/neur0map/deskmon-agent	ghcr,readme
+ghcr.io/new-usemame/calibre-web-nextgen	github.com/new-usemame/calibre-web-nextgen	ghcr,readme
 ghcr.io/nexaflowfrance/openfamily	github.com/nexaflowfrance/openfamily	ghcr,readme
 ghcr.io/nexaflowfrance/openfamily-client	github.com/nexaflowfrance/openfamily	ghcr,readme
 ghcr.io/nexaflowfrance/openfamily-server	github.com/nexaflowfrance/openfamily	ghcr,readme
@@ -1850,6 +1884,7 @@ ghcr.io/niki2k1/mcsm	github.com/niki2k1/mcsm	ghcr,readme
 ghcr.io/nishantjh/immich_autoalbums	github.com/nishantjh/immich_autoalbums	ghcr,readme
 ghcr.io/njic/medassist	github.com/njic/medassist	ghcr,readme
 ghcr.io/nobsevomberg/ubuchhaltung	github.com/nobsevomberg/ubuchhaltung	ghcr,readme
+ghcr.io/northern-creative-inc/gog-vault	github.com/northern-creative-inc/unraid-templates	readme
 ghcr.io/note-sx/server	github.com/note-sx/server	ghcr,readme
 ghcr.io/notifiarr/starrproxy	github.com/notifiarr/starrproxy	ghcr,readme
 ghcr.io/nulcraft/boxwatchr	github.com/nulcraft/boxwatchr	ghcr,readme
@@ -1861,11 +1896,11 @@ ghcr.io/okhr/reclaimarr	github.com/okhr/reclaimarr	ghcr,readme
 ghcr.io/oliverbravery/printguard	github.com/oliverbravery/printguard	ghcr,readme
 ghcr.io/omeryusufyagci/fast-music-remover	github.com/omeryusufyagci/fast-music-remover	ghcr,readme
 ghcr.io/oomol-lab/open-connector	github.com/oomol-lab/open-connector	ghcr,readme
+ghcr.io/open-webui/oikb	github.com/open-webui/oikb	ghcr,readme
 ghcr.io/open-webui/open-webui	github.com/open-webui/open-webui	ghcr,readme
 ghcr.io/openchamber/openchamber	github.com/openchamber/openchamber	ghcr,readme
 ghcr.io/openhands/agent-canvas	github.com/openhands/openhands	readme
 ghcr.io/opensensor/lightnvr	github.com/opensensor/lightnvr	ghcr,readme
-ghcr.io/opensetlabs/openset-llm	github.com/opensetlabs/openset-llm	ghcr,readme
 ghcr.io/opentodoapp/opentodo	github.com/opentodoapp/opentodo	ghcr,readme
 ghcr.io/operationeth/absulli	github.com/operationeth/absulli	ghcr,readme
 ghcr.io/orangecoding/fredy	github.com/orangecoding/fredy	ghcr,readme
@@ -1943,16 +1978,17 @@ ghcr.io/racoon80/roamlight	github.com/racoon80/roamlight	ghcr,readme
 ghcr.io/rafhaanshah/container-mon	github.com/rafhaanshah/container-mon	ghcr,readme
 ghcr.io/rafhaanshah/reddit-post-notifier	github.com/rafhaanshah/reddit-post-notifier	ghcr,readme
 ghcr.io/railline/crowdsec-threat-map-docker	github.com/railline/crowdsec-threat-map-docker	ghcr,readme
-ghcr.io/ralksta/immich-folio	github.com/ralksta/immich-folio	ghcr,readme
 ghcr.io/rapha57/dockit	github.com/rapha57/dockit	ghcr,readme
 ghcr.io/rargames/4gaboards	github.com/rargames/4gaboards	ghcr,readme
 ghcr.io/raunot/rewindarr	github.com/raunot/rewindarr	ghcr,readme
+ghcr.io/raymunro/delugecarousel	github.com/raymunro/delugecarousel	ghcr,readme
 ghcr.io/raymunro/docker-safeguard	github.com/raymunro/docker-safeguard	ghcr,readme
 ghcr.io/raymunro/plexgaps	github.com/raymunro/plexgaps	ghcr,readme
 ghcr.io/rayz3r0/tidaloader	github.com/rayz3r0/tidaloader	ghcr,readme
 ghcr.io/rcodehub/autocompress	github.com/rcodehub/autocompress	ghcr,readme
 ghcr.io/rcodehub/autodate	github.com/rcodehub/autodate	ghcr,readme
 ghcr.io/rcodehub/autoextract	github.com/rcodehub/autoextract	ghcr,readme
+ghcr.io/rcodehub/folder-amazon-sync	github.com/rcodehub/folder-amazon-sync	ghcr,readme
 ghcr.io/rcodehub/template-janitor	github.com/rcodehub/template-janitor	ghcr,readme
 ghcr.io/rdouma/hashrate-autopilot	github.com/rdouma/hashrate-autopilot	ghcr,readme
 ghcr.io/reactive-resume/reactive-resume	github.com/reactive-resume/reactive-resume	ghcr,readme
@@ -1962,6 +1998,7 @@ ghcr.io/recyclarr/recyclarr	github.com/recyclarr/recyclarr	ghcr,readme
 ghcr.io/redpangilinan/crikket-server	github.com/redpangilinan/crikket	ghcr,readme
 ghcr.io/redpangilinan/crikket-web	github.com/redpangilinan/crikket	ghcr,readme
 ghcr.io/relvacode/storm	github.com/relvacode/storm	ghcr,readme
+ghcr.io/remichapeaublanc/bivouac-dit	github.com/remichapeaublanc/bivouac-dit-unraid	readme
 ghcr.io/remsky/kokoro-fastapi-cpu	github.com/remsky/kokoro-fastapi	ghcr,readme
 ghcr.io/remsky/kokoro-fastapi-gpu	github.com/remsky/kokoro-fastapi	ghcr,readme
 ghcr.io/remsky/kokoro-fastapi-rocm	github.com/remsky/kokoro-fastapi	ghcr,readme
@@ -2021,6 +2058,7 @@ ghcr.io/seaweedbraincy/jellyfin-newsletter	github.com/seaweedbraincy/jellyfin-ne
 ghcr.io/sebaestabien/vidaacast	github.com/sebaestabien/vidaacast	ghcr,readme
 ghcr.io/sec844/analysarr	github.com/sec844/analysarr	ghcr,readme
 ghcr.io/secops-7/mikrodash	github.com/secops-7/mikrodash	ghcr,readme
+ghcr.io/seeburginrun/marklaniscan	github.com/seeburginrun/marklaniscan	ghcr,readme
 ghcr.io/selfhst/icons	github.com/selfhst/icons-server	readme
 ghcr.io/selkies-project/selkies/desktop	github.com/selkies-project/selkies	readme
 ghcr.io/serge-chat/serge	github.com/serge-chat/serge	ghcr,readme
@@ -2032,7 +2070,10 @@ ghcr.io/shadowner/infrarust	github.com/shadowner/infrarust	ghcr,readme
 ghcr.io/shakes63/palisade	github.com/shakes63/palisade	ghcr,readme
 ghcr.io/shanebionic/palcenter	github.com/shanebionic/palcenter	ghcr,readme
 ghcr.io/sharevb/it-tools	github.com/sharevb/it-tools	ghcr,readme
+ghcr.io/shaunanthonyhathaway/campertronconsole	github.com/shaunanthonyhathaway/campertron	readme
 ghcr.io/shedman214/preludarr	github.com/shedman214/preludarr	ghcr,readme
+ghcr.io/shrmnk/solix2nut	github.com/shrmnk/solix2nut	ghcr,readme
+ghcr.io/silmarilsoftware/mithrandir	github.com/silmarilsoftware/mithrandir	ghcr,readme
 ghcr.io/simojenki/bonob	github.com/simojenki/bonob	ghcr,readme
 ghcr.io/sirbusta/budminder	github.com/sirbusta/budminder	ghcr,readme
 ghcr.io/sirbusta/espn-fantasy-football-waivers	github.com/sirbusta/espn-fantasy-football-waivers	ghcr,readme
@@ -2105,6 +2146,7 @@ ghcr.io/swingmx/swingmusic	github.com/swingmx/swingmusic	ghcr,readme
 ghcr.io/sworcery/channelhoarder	github.com/sworcery/channelhoarder	ghcr,readme
 ghcr.io/syncyomi/syncyomi	github.com/syncyomi/syncyomi	ghcr,readme
 ghcr.io/synssins/sonorium	github.com/synssins/sonorium	ghcr,readme
+ghcr.io/t0m5d1n3r/kontolupe-server	github.com/t0m5d1n3r/kontolupe-server	ghcr,readme
 ghcr.io/tailscale/tsidp	github.com/tailscale/tsidp	ghcr,readme
 ghcr.io/takitsu21/rustatio	github.com/takitsu21/rustatio	ghcr,readme
 ghcr.io/taloan/dmoffice	github.com/taloan/dmoffice	ghcr,readme
@@ -2194,7 +2236,7 @@ ghcr.io/vonhex/keepsift	github.com/vonhex/keepsift	ghcr,readme
 ghcr.io/wangwanjie/gately	github.com/wangwanjie/gately	ghcr,readme
 ghcr.io/warreth/gphotos2immich	github.com/warreth/gphotos2immich	ghcr,readme
 ghcr.io/webdecoy/fcaptcha	github.com/webdecoy/fcaptcha	ghcr,readme
-ghcr.io/welshstew/immich-family-calendar	github.com/welshstew/immich-calendar-generator	readme
+ghcr.io/welshstew/paper-folk	github.com/welshstew/paper-folk	ghcr,readme
 ghcr.io/wez/govee2mqtt	github.com/wez/govee2mqtt	ghcr,readme
 ghcr.io/wfzyx/von	github.com/wfzyx/von	ghcr,readme
 ghcr.io/wg-easy/wg-easy	github.com/wg-easy/wg-easy	ghcr,readme
@@ -2211,6 +2253,7 @@ ghcr.io/wow-signal-dev/metadata-remote	github.com/wow-signal-dev/metadata-remote
 ghcr.io/wranglatang/unraid-launcher	github.com/wranglatang/unraid-launcher	ghcr,readme
 ghcr.io/wulfftech/wondarr	github.com/wulfftech/wondarr	ghcr,readme
 ghcr.io/xexsolutions/unraid-stats	github.com/xexsolutions/unraid-stats	ghcr,readme
+ghcr.io/xy3/suba	github.com/xy3/suba	ghcr,readme
 ghcr.io/yannicschuller/flowplan	github.com/yannicschuller/flowplan	ghcr,readme
 ghcr.io/yayitazale/eink-hub	github.com/yayitazale/eink-hub	ghcr,readme
 ghcr.io/yeraze/meshmonitor	github.com/yeraze/meshmonitor	ghcr,readme
@@ -2221,6 +2264,7 @@ ghcr.io/zapomatic/bitwatch	github.com/zapomatic/bitwatch	ghcr,readme
 ghcr.io/zarestia-dev/rclone-manager	github.com/zarestia-dev/rclone-manager	ghcr,readme
 ghcr.io/zarskie/postarr	github.com/zarskie/daps-ui	readme
 ghcr.io/zenitram/malla	github.com/zenitram/malla	ghcr,readme
+ghcr.io/zeroclaw-labs/zeroclaw	github.com/zeroclaw-labs/zeroclaw	ghcr,readme
 ghcr.io/zhigege666/lingshu-home	github.com/zhigege666/lingshu-home	ghcr,readme
 ghcr.io/zibbp/ganymede	github.com/zibbp/ganymede	ghcr,readme
 ghcr.io/zilcho-labs/zilcho-subs	github.com/zilcho-labs/zilcho-subs	ghcr,readme
