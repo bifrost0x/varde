@@ -15,7 +15,7 @@
 #
 #   - HTTPS through a reverse proxy: the block "Behind a reverse proxy" below.
 #   - Stay on one version instead of "latest": put it in a file .env next to
-#     this one, for example   VARDE_VERSION=0.1.0
+#     this one, for example   VARDE_VERSION=0.2.0
 #     ("latest" is the newest release, and the state of the branch main while
 #     no release exists; docs/releasing.md.)
 #   - Everything else: docs/configuration.md
