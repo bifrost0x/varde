@@ -16,4 +16,4 @@ Describe the problem and the resulting behavior. Link a related issue if useful.
 - [ ] Tests use disposable data and do not affect an existing installation.
 - [ ] Catalog entries are verified against the live project (`docs/catalog.md`).
 
-Merging to main publishes nothing. Images and releases are built only from version tags.
+Merging to main publishes the edge image only. Releases and `latest` are built from version tags.

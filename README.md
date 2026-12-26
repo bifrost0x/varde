@@ -102,7 +102,7 @@ what it found.
   and remove the `#` of the two lines the Compose file marks for it (`VARDE_BASE_URL`,
   `VARDE_BEHIND_TLS_PROXY`). From then on Varde only accepts sign-ins over the https address.
 - **Pin a version.** Put it into a `.env` next to `compose.yaml`, for example
-  `VARDE_VERSION=0.1.0`.
+  `VARDE_VERSION=0.2.0`.
 - **Internet-facing host.** Bind the UI to loopback (`"127.0.0.1:8080:8080"`) and reach it
   through the proxy only.
 - **Agents.** Port 8443 only accepts agents' client certificates. Remove it from the file when you
