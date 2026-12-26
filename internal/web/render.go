@@ -54,9 +54,11 @@ type view struct {
 	// Refresh reloads the page after this many seconds, for pages that
 	// show work in progress.
 	Refresh int
-	// Tabs are the pages of the current area (Systems, Connections,
-	// Settings), shown under the main navigation.
+	// Tabs are the pages of the current area with the open one marked;
+	// empty on pages below them, such as one app or one flaw.
 	Tabs []navTab
+	// Areas is the main navigation, filled in by render.
+	Areas []navArea
 	// OwnSecurityNote is set by pages that explain an unencrypted
 	// connection themselves, instead of the banner.
 	OwnSecurityNote bool
@@ -67,6 +69,33 @@ type view struct {
 type navTab struct {
 	Label, Href string
 	Current     bool
+}
+
+// navArea is one area of the main navigation with its pages.
+type navArea struct {
+	Label, Icon string
+	Pages       []navTab
+	// Current marks the area of the open page.
+	Current bool
+}
+
+// Href is the area's landing page.
+func (a navArea) Href() string { return a.Pages[0].Href }
+
+// navigation returns the areas with the open page marked. nav is the
+// view's Nav, open its Tabs.
+func navigation(nav string, open []navTab) []navArea {
+	areas := []navArea{
+		{Label: "Apps", Icon: "apps", Pages: areaTabs["systems"], Current: nav == "overview" || nav == "apps" || nav == "systems"},
+		{Label: "Updates", Icon: "updates", Pages: areaTabs["findings"], Current: nav == "findings"},
+		{Label: "Setup", Icon: "sliders", Pages: setupTabs, Current: nav == "connections" || nav == "settings"},
+	}
+	for i := range areas {
+		if areas[i].Current && len(open) > 0 {
+			areas[i].Pages = open
+		}
+	}
+	return areas
 }
 
 // The areas of the UI: each has a few pages, the first is its landing page.
@@ -125,6 +154,7 @@ func (r *renderer) render(w http.ResponseWriter, status int, page string, v view
 		return
 	}
 	v.Product, v.Version, v.AssetVersion = buildinfo.Product, buildinfo.Version, assetVersion
+	v.Areas = navigation(v.Nav, v.Tabs)
 	root := "layout"
 	for _, b := range barePages {
 		if b == page {

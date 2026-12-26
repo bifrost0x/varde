@@ -17,7 +17,7 @@
   <div><p>{{.Text}}</p>{{if .Link}}<p><a class="btn btn--primary" href="{{.Link}}">{{.Action}}</a></p>{{end}}</div></div>
 {{end}}
 
-<div class="grid-2">
+<div class="grid-2 grid-2--trail">
   <section class="panel" aria-labelledby="known-title">
     <h2 id="known-title">Where Varde knows it from</h2>
     <ul class="source-list">{{range $m.Evidence}}<li><strong>{{evidenceLabel .Source}}</strong>{{if eq .State "stale"}} <span class="badge badge--p2">not reporting</span>{{end}}{{if .Detail}}<span class="cell-sub">{{.Detail}}</span>{{end}}<span class="cell-sub muted">last {{date .LastSeen}}</span></li>{{end}}</ul>

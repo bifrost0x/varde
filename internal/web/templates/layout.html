@@ -19,28 +19,29 @@
 {{define "layout"}}{{template "head" .}}
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-  <div class="topbar__inner">
-    <a class="brand" href="/"><img src="/static/brand/{{if .Lit}}mark{{else}}mark-unlit{{end}}.svg" alt=""><span>varde</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="/" {{if or (eq .Nav "overview") (eq .Nav "apps") (eq .Nav "systems")}}aria-current="page"{{end}}>Apps</a>
-      <a href="/findings" {{if eq .Nav "findings"}}aria-current="page"{{end}}>Updates</a>
-      <a href="/connections" {{if or (eq .Nav "connections") (eq .Nav "settings")}}aria-current="page"{{end}}>Setup</a>
-    </nav>
-    <div class="topbar__user">
-      <button class="btn btn--ghost" type="button" data-tour-start>Tour</button>
-      <span class="visually-hidden">Signed in as</span><span>{{.User.Username}}</span>
-      <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn btn--ghost" type="submit">Sign out</button></form>
+<header class="shell">
+  <a class="brand" href="/" aria-label="varde, your apps"><img src="/static/brand/{{if .Lit}}mark{{else}}mark-unlit{{end}}.svg" alt=""><svg class="brand__word" aria-hidden="true"><use href="/static/icons.svg#wordmark"></use></svg></a>
+  <nav class="nav" aria-label="Main">
+    {{range .Areas}}<div class="nav__area{{if .Current}} is-current{{end}}">
+      <a class="nav__head" href="{{.Href}}"{{if .Current}} aria-current="true"{{end}}><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#{{.Icon}}"></use></svg>{{.Label}}</a>
+      <ul class="nav__pages">{{range .Pages}}<li><a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a></li>{{end}}</ul>
     </div>
+    {{end}}
+  </nav>
+  <div class="shell__user">
+    <button class="btn btn--ghost" type="button" data-tour-start><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#compass"></use></svg><span>Tour</span></button>
+    <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn btn--ghost" type="submit"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#sign-out"></use></svg><span>Sign out</span></button></form>
+    <p class="shell__name"><span class="visually-hidden">Signed in as</span> {{.User.Username}}</p>
   </div>
 </header>
+<div class="page">
 <main id="main">
 {{range .Banners}}<div class="banner banner--{{.Kind}}" role="status"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#{{.Icon}}"></use></svg><p>{{.Text}}</p></div>
 {{end}}
-{{if .Tabs}}<nav class="tabs" aria-label="{{.Nav}} pages">{{range .Tabs}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}</nav>{{end}}
 {{template "content" .}}
 </main>
 <footer class="footer">{{.Product}} {{.Version}}. No telemetry; your inventory stays on this machine.</footer>
+</div>
 {{if .Notice}}<div class="toast" role="status">{{.Notice}}</div>{{end}}
 <dialog id="confirm-dialog" aria-labelledby="confirm-title">
   <form method="dialog">
@@ -55,7 +56,7 @@
 
 {{define "bare"}}{{template "head" .}}
 <body>
-<main class="auth" id="main">{{template "content" .}}</main>
+<main class="auth" id="main">{{template "scene" false}}{{template "content" .}}</main>
 </body>
 </html>
 {{end}}
@@ -68,3 +69,21 @@
 
 {{define "proxyhint"}}<div><p>You reach Varde through an HTTPS proxy at <span class="mono">{{.}}</span>, but Varde does not trust it yet, so it treats this connection as unencrypted.</p>
 <p class="small">Add to Varde's environment and restart it: <code>VARDE_TRUSTED_PROXIES={{.}}</code>, and <code>VARDE_BEHIND_TLS_PROXY=true</code> when every access goes through the proxy.</p></div>{{end}}
+
+{{/* The beacon on its hill: lit while something is urgent, cold otherwise. Drawn inline so that it takes the colours of the scheme. */}}
+{{define "scene"}}<svg class="scene{{if .}} scene--lit{{end}}" viewBox="0 0 640 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="scene-glow"><stop class="scene__glow-in" offset="0"/><stop class="scene__glow-out" offset="1"/></radialGradient></defs>
+  <path class="scene__far" d="M0 158 62 122 104 140 188 88 226 112 262 98 338 146 402 110 446 128 520 78 566 112 596 100 640 126V220H0z"/>
+  <path class="scene__mid" d="M0 190 90 160 150 172 236 136 322 176 420 158 500 172 572 140 640 162V220H0z"/>
+  {{if .}}<circle class="scene__glow" cx="455" cy="98" r="150" fill="url(#scene-glow)"/>{{end}}
+  <path class="scene__near" d="M170 220C300 206 380 166 452 164 530 162 580 188 640 194V220z"/>
+  <g transform="translate(375.2 64.5) scale(2.4)">
+    <path class="scene__stone" d="M19.5 42.6l3.1-5 17.2-1 4.8 4.8z"/>
+    <path class="scene__stone" d="M23.4 35l2.8-4.4 12.2-.4 1.6 4.2z"/>
+    <path class="scene__stone" d="M28.6 28.4l1.6-3.2 6.4.2.4 2.8z"/>
+    {{if .}}<g transform="translate(33.2 23.7) scale(1.25) translate(-32 -23.7)"><g class="scene__fire">
+      <path class="scene__flame" d="M32 7c1 3.9 5.6 6.5 5.6 11.2 0 3.2-2.5 5.5-5.6 5.5s-5.6-2.3-5.6-5.5c0-2.3 1.3-3.9 2.5-5.3.2 1.5.9 2.6 2 3.1.3-3.4.3-6.3 1.1-9z"/>
+      <path class="scene__core" d="M32 15.5c.4 1.6 2.3 2.6 2.3 4.5 0 1.3-1 2.2-2.3 2.2s-2.3-.9-2.3-2.2c0-.9.5-1.6 1-2.1.1.6.4 1 .8 1.2.1-1.3.1-2.5.5-3.6z"/>
+    </g></g>{{end}}
+  </g>
+</svg>{{end}}

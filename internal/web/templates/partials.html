@@ -127,7 +127,8 @@
 {{/* What a workload without open findings was checked against. */}}
 {{define "findingscell"}}{{if .Open}}<a href="/findings?workload={{.ID}}">{{.Open}} open</a>{{else if eq .Checked "not"}}<span class="badge badge--unverified">not checked</span>{{else if eq .Checked "limited"}}<span class="muted">none known</span>{{else}}<span class="muted">none found</span>{{end}}{{if .CheckNote}}<span class="cell-sub">{{.CheckNote}}</span>{{end}}{{end}}
 
-{{define "appicon"}}<span class="app__dot app__dot--{{.}}" aria-hidden="true"></span>{{end}}
+{{/* The state of an app as a shape: it reads without its colour. */}}
+{{define "appicon"}}<span class="app__dot app__dot--{{.}}" aria-hidden="true"><svg class="icon"><use href="/static/icons.svg#{{if eq . "now"}}flame{{else if eq . "mitigate"}}shield{{else if eq . "soon"}}arrow-up{{else if eq . "later"}}clock{{else if eq . "ok"}}check{{else if eq . "known"}}minus{{else if eq . "snoozed"}}moon{{else}}question{{end}}"></use></svg></span>{{end}}
 
 {{define "composenote"}}<span class="cell-sub">With the project's name, files and environment file as Compose recorded them. Variables you set in the shell when you started it (or a script such as an <code>up.sh</code> sets) must be set again.</span>{{end}}
 
@@ -139,19 +140,23 @@
 {{define "appcard"}}<article class="app app--{{.State}}">
   <header class="app__head">
     {{template "appicon" .State}}
-    <div class="app__title"><a href="{{.Href}}"><strong>{{.Name}}</strong></a>{{if .Version}} <span class="mono">{{.Version}}</span>{{end}}<span class="app__sub">{{.Sub}}</span></div>
-    <span class="app__state">{{.Label}}</span>
+    <div class="app__title"><a href="{{.Href}}"><strong>{{.Name}}</strong></a>{{if .Version}} <span class="mono">{{.Version}}</span>{{end}}<span class="app__sub">{{.Sub}}</span><span class="visually-hidden">{{.Label}}</span>
+      {{if .Why}}<p class="app__why">{{.Why}}</p>{{end}}
+      {{if .Others}}<p class="small muted">The same image runs {{plural (len .Others) "more container"}}: {{join .Others ", "}}. One update fixes all of them.</p>{{end}}
+    </div>
   </header>
-  {{if .Others}}<p class="small muted">The same image runs {{plural (len .Others) "more container"}}: {{join .Others ", "}}. One update fixes all of them.</p>{{end}}
-  {{if .Why}}<p class="app__why">{{.Why}}</p>{{end}}
+  <div class="app__body">
   <p class="app__action"><strong>{{.Action}}</strong>{{if .Fixes}} <span class="muted">· {{.Fixes}}</span>{{end}}</p>
   {{if .Introduced}}<p class="small">It {{.Introduced}}.</p>{{end}}
   {{if .Sev}}<p class="app__sev">{{if .Exploited}}<span class="badge badge--kev">{{.Exploited}} exploited</span> {{end}}{{range .Sev}}<span class="sev sev--{{.Severity}}">{{.N}} {{.Severity}}</span> {{end}}</p>{{end}}
   {{if and .Line (eq .Platform "portainer")}}<p class="small">In Portainer: <strong>Stacks › {{.Compose.Project}}</strong>, change the line, then <strong>Update the stack</strong> with re-pull.</p>{{else if and .Line (eq .Platform "unraid")}}<p class="small">On Unraid's Docker page: <strong>Edit</strong> the container, set the repository, <strong>Apply</strong>.</p>{{end}}
   {{with .Mitigation}}{{if .Local}}<p class="small">{{if .Rebuild}}Run on the host: <code>{{.Rebuild}}</code>{{else}}Build it again with <code>docker build --pull --no-cache</code> and recreate the container.{{end}}</p>{{else}}<p class="small">{{if .Exposed}}Limit who can reach it{{if .Dockerfile}}, or build an image with the {{.Distro}} package updates{{end}}.{{else if .Dockerfile}}Build an image with the {{.Distro}} package updates, or wait for the next release.{{else}}Wait for the next release.{{end}}</p>{{end}}{{end}}
-  {{if .Line}}<div class="secret"><pre id="line-{{.Key}}" class="mono install">{{.Line}}</pre><button class="btn btn--ghost" type="button" data-copy="#line-{{.Key}}"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#copy"></use></svg><span data-copy-label>Copy</span></button></div>{{end}}
   {{with .Release}}<p class="small">{{if .Fixes}}{{if .Fixed}}<strong>Release <span class="mono">{{.Tag}}</span> fixes {{len .Fixed}} of {{.Total}}</strong> flaws in the image's packages.{{else if .Open}}<strong>Release <span class="mono">{{.Tag}}</span> does not fix these yet:</strong> none of the {{.Total}} flaws in the image's packages.{{else}}Varde cannot tell which of the {{.Total}} flaws in the image's packages release <span class="mono">{{.Tag}}</span> fixes.{{end}}{{if .OpenShown}} Not fixed in any release yet: {{range $i, $id := .OpenShown}}{{if $i}}, {{end}}<span class="mono">{{$id}}</span>{{end}}{{if .OpenMore}} and {{.OpenMore}} more{{end}}.{{end}}{{if .UnknownShown}} Varde cannot tell for: {{range $i, $id := .UnknownShown}}{{if $i}}, {{end}}<span class="mono">{{$id}}</span>{{end}}{{if .UnknownMore}} and {{.UnknownMore}} more{{end}}.{{end}}{{else if .Newest}}Already runs the newest release (<span class="mono">{{.Tag}}</span>).{{else}}Newest release: <span class="mono">{{.Tag}}</span>.{{end}} <span class="muted">Read {{date .Read}}.</span></p>{{end}}
-  <footer class="app__foot"><span class="small muted">{{if .Rest}}{{.Rest}}{{else}}{{plural .Count "open finding"}}{{end}}</span><a class="btn" href="{{.Href}}">{{if .Mitigation}}What to do now{{else}}How to update{{end}}</a></footer>
+  </div>
+  <div class="app__do">
+  {{if .Line}}<div class="secret"><pre id="line-{{.Key}}" class="mono install">{{.Line}}</pre><button class="btn btn--ghost" type="button" data-copy="#line-{{.Key}}"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#copy"></use></svg><span data-copy-label>Copy</span></button></div>{{end}}
+  <footer class="app__foot"><span class="small muted">{{if .Rest}}{{.Rest}}{{else}}{{plural .Count "open finding"}}{{end}}</span><a class="btn{{if or (eq .State "now") (eq .State "mitigate")}} btn--primary{{end}}" href="{{.Href}}">{{if .Mitigation}}What to do now{{else}}How to update{{end}}</a></footer>
+  </div>
   {{if .Groups}}<details class="todo__details">
     <summary class="small">What is affected ({{len .Groups}} {{if eq (len .Groups) 1}}package or app{{else}}packages and apps{{end}})</summary>
     {{template "findinggroups" .Groups}}

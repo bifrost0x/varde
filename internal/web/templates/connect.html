@@ -2,7 +2,7 @@
 {{define "content"}}
 {{$d := .Data}}{{$csrf := .CSRF}}
 <div class="page-head">
-  <div><p class="small"><a href="/connections">Connections</a></p><h1>{{.Title}}</h1>
+  <div><p class="crumb"><a href="/connections">Connections</a></p><h1>{{.Title}}</h1>
   {{if eq $d.Kind "proxmox"}}<p>Varde reads nodes, VMs and containers through the Proxmox VE API with a read-only token. It never changes anything.</p>
   {{else if $d.Service}}<p>Varde reads {{if $d.Service.Routes}}the routes: host names and where they forward to{{else}}the devices in your network with address, MAC and name{{end}}. It never changes anything.</p>
   <p class="small">{{$d.Service.Setup}}</p>

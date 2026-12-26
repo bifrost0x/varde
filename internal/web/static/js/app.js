@@ -48,7 +48,10 @@
     }
     navigator.clipboard.writeText(src.textContent.trim()).then(function () {
       var label = btn.querySelector("[data-copy-label]");
-      if (label) { label.textContent = "Copied"; }
+      if (!label || label.dataset.copyWas) { return; }
+      label.dataset.copyWas = label.textContent;
+      label.textContent = "Copied";
+      setTimeout(function () { label.textContent = label.dataset.copyWas; delete label.dataset.copyWas; }, 2000);
     });
   });
 
@@ -57,7 +60,7 @@
   // unavailable (private windows); the tour then simply does not resume.
   var tourSteps = [
     { path: "/", sel: ".hero, main h1", title: "Your apps", text: "Everything that runs, sorted by what it needs. When an app needs an update now, the beacon lights up and its card names the version to install." },
-    { path: "/", sel: ".apps, .approws, main h1", title: "One card, one update", text: "A card says why it matters and what to install; copy the image line into your Compose file. Its page shows the steps and, if you want them, the flaws behind it." },
+    { path: "/", sel: ".apps, .approws", title: "One card, one update", text: "A card says why it matters and what to install; copy the image line into your Compose file. Its page shows the steps and, if you want them, the flaws behind it." },
     { path: "/findings", sel: "main h1", title: "Updates", text: "The same updates as a list with filters, plus how an attacker could get in and what was fixed when. Nothing here is needed to update." },
     { path: "/connections", sel: "#scope", title: "Setup: allow your networks", text: "Varde connects only to the ranges you allow here. A scan then finds Proxmox nodes, Docker hosts and web apps." },
     { path: "/connections", sel: "#next-steps, #integrations", title: "Connect more", text: "Ranked by what they reveal: one Proxmox token shows every guest, the agent reads every package and container of a host. Each step says exactly what Varde may do afterwards." },

@@ -63,11 +63,15 @@ func TestSystemsList(t *testing.T) {
 	if _, body := h.do(t, "GET", "/", nil, nil); !strings.Contains(body, `1 of 3 systems</a>`) {
 		t.Error("overview counts differently")
 	}
-	// Area navigation: three entries, Apps current, its tabs shown.
-	for _, want := range []string{`href="/" aria-current="page">Apps</a>`, `href="/connections" >Setup</a>`, `href="/systems/apps">All containers</a>`, `href="/systems/gaps">Gaps</a>`} {
+	// Main navigation: three areas with their pages; Apps is the open area,
+	// Machines the open page, and only one page is open.
+	for _, want := range []string{`class="nav__head" href="/" aria-current="true">`, `class="nav__head" href="/connections">`, `href="/systems" aria-current="page">Machines</a>`, `href="/systems/apps">All containers</a>`, `href="/systems/gaps">Gaps</a>`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("navigation lacks %s", want)
 		}
+	}
+	if n := strings.Count(body, `aria-current="page"`); n != 1 {
+		t.Errorf("%d pages marked as open, want 1", n)
 	}
 	for _, gone := range []string{`>Inventory</a>`, `>Coverage</a>`, `>Hosts</a>`, `>Sources</a>`, `>Network</a>`} {
 		if strings.Contains(body, gone) {

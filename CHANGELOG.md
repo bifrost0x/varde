@@ -15,6 +15,15 @@ All notable changes to this project are documented here. The format follows
   program with the module versions it needs, and the updates list has a card for them, without a
   package-manager command.
 
+### Changed
+
+- A redesigned interface (ADR 0050). The navigation stands at the side and lists every page of
+  the three areas; on a phone it stays a bar whose entries wrap. The front page shows the beacon
+  on its hill, lit while an update is urgent. An app that needs an update is one row with the
+  version, what it fixes, the line to copy and the way to the steps. Steps and evidence, settings,
+  tables, forms, the timeline and the sign-in page share one set of components, in a dark and a
+  light scheme. Every page keeps its address.
+
 ### Security
 
 - Built with Go 1.27.5, which fixes GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049,
