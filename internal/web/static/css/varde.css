@@ -628,6 +628,21 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
   .group__body { padding-left: 14px; padding-right: 14px; }
 }
 
+/* Browsers without container queries go by the window instead. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .app__head { grid-column: 1 / -1; }
+    .app__body { padding-left: 46px; }
+  }
+  @media (max-width: 720px) {
+    .app { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .app__body, .todo__details { padding-left: 0; }
+    .group__head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "badges" "title" "action" "count"; padding-right: 14px; }
+    .group__body { padding-left: 14px; padding-right: 14px; }
+  }
+}
+
 /* ---- Pages ---- */
 
 /* Getting started: the next step stands out, done ones recede. */
