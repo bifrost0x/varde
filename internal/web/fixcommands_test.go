@@ -308,7 +308,7 @@ func TestFixComposeWithRefusedPath(t *testing.T) {
 	body, text := appPageText(t, h, id)
 	mustContain(t, "app page", text, "image: mpepping/cyberchef:v10.20.0", "Varde shows no command")
 	mustNotContain(t, "app page", body, "cd '/srv/chef'", "app-cmd")
-	link := regexp.MustCompile(`href="(/findings/[^"#]+)"`).FindStringSubmatch(body)
+	link := regexp.MustCompile(`href="(/findings/[0-9a-f]{24})"`).FindStringSubmatch(body)
 	if link == nil {
 		t.Fatal("no finding linked from the app page")
 	}

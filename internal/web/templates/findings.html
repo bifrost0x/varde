@@ -65,7 +65,7 @@
 <p class="small muted">{{plural (len $d.Todo) "update"}} to do, {{plural $d.Count "flaw"}} behind {{if eq (len $d.Todo) 1}}it{{else}}them{{end}}.</p>
 {{range $d.Sections}}
 <section class="appsection" id="{{.State}}" aria-labelledby="sec-{{.State}}">
-  <div class="appsection__head"><h2 id="sec-{{.State}}">{{.Title}} <span class="muted">({{len .Cards}})</span></h2>{{if .Text}}<p class="small muted">{{.Text}}</p>{{end}}</div>
+  <div class="appsection__head"><h2 id="sec-{{.State}}">{{.Title}} <span class="count">({{len .Cards}})</span></h2>{{if .Text}}<p class="small muted">{{.Text}}</p>{{end}}</div>
   <div class="apps">{{range .Cards}}{{template "appcard" .}}{{end}}</div>
 </section>
 {{end}}

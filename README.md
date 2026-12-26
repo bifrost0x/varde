@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/overview-p1.png" alt="Varde front page with two apps that need an update now: the beacon is lit and each app has a card with the version to install and the image line to copy" width="820">
+  <img src="docs/screenshots/overview-p1.png" alt="Varde front page with two apps that need an update now: the beacon on its hill is lit and each app has a row with the version to install and the image line to copy" width="820">
 </p>
 
 > [!NOTE]

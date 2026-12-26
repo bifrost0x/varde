@@ -5,8 +5,8 @@
 {{if and $d.Empty (not $d.Guide.Started)}}{{template "guide" $d}}{{end}}
 {{if $d.Empty}}{{else if eq $d.State "urgent"}}
 <section class="hero hero--alert" aria-labelledby="status-title">
-  <img class="hero__mark" src="/static/brand/mark.svg" alt="">
-  <div>
+  {{template "scene" true}}
+  <div class="hero__body">
     {{if $d.Apps.Now}}
     <h1 class="hero__title" id="status-title">{{if eq $d.Apps.Now 1}}1 app needs an update now{{else}}{{$d.Apps.Now}} apps need an update now{{end}}</h1>
     <p class="hero__text">{{if eq $d.Apps.Now 1}}It is{{else}}They are{{end}} reachable or already being exploited. Each card names the one update that fixes it; install it and Varde clears the card by itself.{{if $d.Apps.Mitigate}} {{plural $d.Apps.Mitigate "more app"}} {{if eq $d.Apps.Mitigate 1}}is{{else}}are{{end}} just as urgent, but no update fixes {{if eq $d.Apps.Mitigate 1}}it{{else}}them{{end}} yet.{{end}}</p>
@@ -18,16 +18,16 @@
 </section>
 {{else if $d.NotUrgent}}
 <section class="hero hero--clear" aria-labelledby="status-title">
-  <img class="hero__mark" src="/static/brand/mark-unlit.svg" alt="">
-  <div>
+  {{template "scene" false}}
+  <div class="hero__body">
     <h1 class="hero__title" id="status-title">{{plural (add $d.Updates.P2 $d.Updates.P3) "update"}} to do, none urgent</h1>
     <p class="hero__text">{{if $d.Updates.P2}}Serious ones go into the daily digest{{if $d.Updates.P3}}, the rest into the weekly one{{end}}{{else}}They go into the weekly digest{{end}}. Each card names the one update that fixes a container or system.</p>
   </div>
 </section>
 {{else}}
 <section class="hero hero--clear" aria-labelledby="status-title">
-  <img class="hero__mark" src="/static/brand/mark-unlit.svg" alt="">
-  <div>
+  {{template "scene" false}}
+  <div class="hero__body">
     <h1 class="hero__title" id="status-title">{{if $d.Unassessed}}Nothing checked yet{{else if or $d.Acknowledged $d.Snoozed}}Nothing new{{else}}All clear{{end}}</h1>
     {{if $d.Unassessed}}
     <p class="hero__text">Varde knows what is installed on {{plural $d.Machines.Read "system"}}, but checks none of it yet.{{if ge $d.Guide.Next 0}} Next: <a href="{{(index $d.Guide.Steps $d.Guide.Next).Link}}">{{(index $d.Guide.Steps $d.Guide.Next).Action}}</a>.{{end}}</p>
@@ -63,7 +63,7 @@
 
 {{range $d.Sections}}
 <section class="appsection" id="{{.State}}" aria-labelledby="sec-{{.State}}">
-  <div class="appsection__head"><h2 id="sec-{{.State}}">{{.Title}} <span class="muted">({{.Count}})</span></h2>{{if .Text}}<p class="small muted">{{.Text}}</p>{{end}}</div>
+  <div class="appsection__head"><h2 id="sec-{{.State}}">{{.Title}} <span class="count">({{.Count}})</span></h2>{{if .Text}}<p class="small muted">{{.Text}}</p>{{end}}</div>
   {{if .Compact}}<ul class="approws">{{range .Cards}}{{template "approw" .}}{{end}}</ul>
   {{else}}<div class="apps">{{range .Cards}}{{template "appcard" .}}{{end}}</div>{{end}}
 </section>

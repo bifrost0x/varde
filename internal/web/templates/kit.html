@@ -3,8 +3,8 @@
 <div class="page-head"><div><h1>Component kit</h1><p>Every component of the design system. Development builds only.</p></div></div>
 
 <h2>Status hero</h2>
-<section class="hero hero--clear"><img class="hero__mark" src="/static/brand/mark-unlit.svg" alt=""><div><p class="hero__title">All clear</p><p class="hero__text">No action needed. 23 workloads watched, last check 4 minutes ago.</p></div></section>
-<section class="hero hero--alert"><img class="hero__mark" src="/static/brand/mark.svg" alt=""><div><p class="hero__title">2 urgent findings</p><p class="hero__text">Act on these now. Each one names the update that fixes it.</p></div></section>
+<section class="hero hero--clear">{{template "scene" false}}<div class="hero__body"><p class="hero__title">All clear</p><p class="hero__text">No action needed. 23 workloads watched, last check 4 minutes ago.</p></div></section>
+<section class="hero hero--alert">{{template "scene" true}}<div class="hero__body"><p class="hero__title">2 urgent findings</p><p class="hero__text">Act on these now. Each one names the update that fixes it.</p></div></section>
 
 <h2>Badges</h2>
 <section class="panel actions">{{template "prio" "P1"}}{{template "prio" "P2"}}{{template "prio" "P3"}}{{template "prio" ""}}<span class="badge badge--kev">KEV</span><span class="badge badge--ok">ok</span>{{template "exposure" "public"}}{{template "exposure" "lan"}}{{template "exposure" "internal"}}{{template "exposure" "unknown"}}</section>

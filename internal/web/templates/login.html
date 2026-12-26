@@ -1,7 +1,7 @@
 {{/* SPDX-License-Identifier: Apache-2.0 */}}
 {{define "content"}}
 <div class="auth__card">
-  <div class="auth__brand"><img src="/static/brand/mark-unlit.svg" alt=""><span>varde</span></div>
+  <div class="auth__brand"><img src="/static/brand/mark-unlit.svg" alt=""><svg class="brand__word" role="img" aria-label="varde"><use href="/static/icons.svg#wordmark"></use></svg></div>
   <h1>Sign in</h1>
   {{if .Data.Error}}<p class="error" role="alert">{{.Data.Error}}</p>{{end}}
   {{if .Data.Insecure}}<div class="banner banner--warn">{{if .Data.Proxy}}{{template "proxyhint" .Data.Proxy}}{{else}}<p>This connection is not encrypted. Your password travels in clear text through the local network.</p>{{end}}</div>{{end}}

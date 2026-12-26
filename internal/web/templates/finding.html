@@ -10,7 +10,7 @@
   <div class="actions">{{template "prio" $f.Priority}}{{if $m.KEV}}<span class="badge badge--kev">known exploited</span>{{end}}{{template "pathclass" $f.PathClass}}{{template "exposure" $f.Exposure}}{{if ne $f.State "open"}}<span class="badge badge--muted">{{$f.State}}</span>{{end}}</div>
 </div>
 
-<div class="grid-2">
+<div class="grid-2 grid-2--lead">
   <section class="panel" aria-labelledby="action-title">
     <h2 id="action-title">What to do</h2>
     {{if eq $f.MatchState "unverified"}}

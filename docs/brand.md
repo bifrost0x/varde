@@ -34,8 +34,12 @@ its x-height is centred on the ring's centre.
 
 Size rule: full seal from 32 px up, open mark below. The ring never appears below 32 px.
 
-States: the UI hero uses `mark-unlit.svg` while nothing is urgent and `mark.svg` while a P1 finding
-exists. The opening of the ring is part of the signal.
+States: the mark beside the name is `mark-unlit.svg` while nothing is urgent and `mark.svg` while a
+P1 finding exists. The opening of the ring is part of the signal. The front page shows the same
+state as a scene: the cairn on its hill in front of two ridges, with the fire and its glow only
+while something is urgent. The sign-in and setup pages show it cold. The scene is drawn in
+`internal/web/templates/layout.html` and takes its colours from the UI tokens; the fire flickers
+slowly, and stands still for people who ask for reduced motion.
 
 ## Colour
 
@@ -44,15 +48,16 @@ contrast. Brand reference values:
 
 | Role | Dark theme | Light theme |
 |---|---|---|
-| Background | `#0E1318` | `#F6F4F1` |
-| Surface | `#151C23` | `#FFFFFF` |
-| Primary text | `#E7ECF0` | `#1E242B` |
-| Muted text | `#93A1AE` | `#5C6773` |
+| Background | `#0F1419` | `#F5F7F8` |
+| Surface | `#151B22` | `#FFFFFF` |
+| Primary text | `#E8EDF1` | `#17202A` |
+| Muted text | `#9BA8B4` | `#52606D` |
 | Stone (logo) | `#A3B0BC` | `#4F5A66` |
 | Ember (P1, flame only) | `#F2602F` | `#E2501F` |
 | Ember core | `#FFB27A` | `#FFB27A` |
 
-Ember is used for P1 findings and the flame, nothing else. If nothing is urgent, the UI shows no
+Ember is used for P1 findings, what is being exploited, and the flame, nothing else; removing
+something is a quiet button with a confirmation. If nothing is urgent, the UI shows no
 ember. Secondary states (amber for P2, blue-grey for P3/info, quiet green for "all clear") are
 defined with the UI tokens. Meaning is never carried by colour alone.
 

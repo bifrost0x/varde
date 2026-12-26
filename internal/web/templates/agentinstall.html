@@ -2,7 +2,7 @@
 {{define "content"}}
 {{$d := .Data}}{{$csrf := .CSRF}}
 <div class="page-head">
-  <div><p class="small"><a href="/connections/agents">Agents</a></p><h1>Install the agent</h1>
+  <div><p class="crumb"><a href="/connections/agents">Agents</a></p><h1>Install the agent</h1>
   <p>Varde signs in to each host once over SSH, installs its agent as a service and forgets the credentials. From then on the agent reports the full inventory of the host by itself: every installed package and, if you allow it, every Docker container. It connects out to this server and needs no open port, and it updates itself to the version of this server.</p></div>
 </div>
 {{if $d.Unavailable}}<div class="banner banner--warn" role="alert"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#alert"></use></svg><p>{{$d.Unavailable}}</p></div>

@@ -11,19 +11,23 @@
 {{end}}
 {{if $d.Error}}<div class="banner banner--warn" role="alert"><p>{{$d.Error}}</p></div>{{end}}
 
-<nav class="chips" aria-label="Sections">
-  <a class="chip" href="#notifications">Notifications</a>
-  <a class="chip" href="#exposure">Internet</a>
-  <a class="chip" href="#networks">Networks</a>
-  <a class="chip" href="#registry">Versions</a>
-  <a class="chip" href="#package">Advisory data</a>
-  <a class="chip" href="#users">Users</a>
-  <a class="chip" href="#advanced">Advanced</a>
+<div class="settings">
+<nav class="subnav" aria-label="Sections">
+  <a href="#notifications">Notifications</a>
+  <a href="#exposure">Internet</a>
+  <a href="#networks">Networks</a>
+  <a href="#registry">Versions</a>
+  <a href="#package">Advisory data</a>
+  <a href="#users">Users</a>
+  <a href="#advanced">Advanced</a>
 </nav>
 
-<section class="panel" id="notifications" aria-labelledby="n-title">
+<section class="panel setting" id="notifications" aria-labelledby="n-title">
+  <div class="setting__head">
   <h2 id="n-title">Notifications</h2>
   <p class="small muted">"Update now" is sent at once, "update soon" in the daily digest, the rest in the weekly one.</p>
+  </div>
+  <div class="setting__body">
   {{if $d.Channels}}<p class="small">Configured: {{join $d.Channels ", "}}. Channels are configured with environment variables, so secrets never pass through the browser.</p>
   <form method="post" action="/settings/notifications/test">{{template "csrf" $csrf}}<button class="btn" type="submit">Send test notification</button></form>
   {{else}}<p class="small">No channel configured. Set <code>VARDE_NTFY_URL</code>, <code>VARDE_GOTIFY_URL</code>, <code>VARDE_WEBHOOK_URL</code> or <code>VARDE_SMTP_HOST</code>; see the configuration guide.</p>{{end}}
@@ -32,13 +36,17 @@
     <div class="field"><label for="dh">Digest hour (0-23, local time) {{template "locked" (index $d.Locked "DIGEST_HOUR")}}</label><input id="dh" name="DIGEST_HOUR" type="number" min="0" max="23" value="{{$d.DigestHour}}" {{if index $d.Locked "DIGEST_HOUR"}}disabled{{end}}></div>
     <div class="field"><label for="dw">Weekly digest day {{template "locked" (index $d.Locked "DIGEST_WEEKDAY")}}</label>
       <select id="dw" name="DIGEST_WEEKDAY" {{if index $d.Locked "DIGEST_WEEKDAY"}}disabled{{end}}>{{range $w := list "monday" "tuesday" "wednesday" "thursday" "friday" "saturday" "sunday"}}<option value="{{$w}}" {{if eq $d.DigestWeekday $w}}selected{{end}}>{{title $w}}</option>{{end}}</select></div>
-    <button class="btn btn--primary" type="submit">Save</button>
+    <button class="btn" type="submit">Save</button>
   </form>
+  </div>
 </section>
 
-<section class="panel" id="exposure" aria-labelledby="exp-title">
+<section class="panel setting" id="exposure" aria-labelledby="exp-title">
+  <div class="setting__head">
   <h2 id="exp-title">What is reachable from the internet</h2>
   <p class="small muted">An app reachable from the internet is more urgent. Tell Varde which of your domains are public; it reads the routes of your reverse proxy.</p>
+  </div>
+  <div class="setting__body">
   <form class="form" method="post" action="/settings">
     {{template "csrf" $csrf}}
     <div class="field"><label for="pd">Public domains {{template "locked" (index $d.Locked "PUBLIC_DOMAINS")}}</label>
@@ -46,12 +54,16 @@
       <span class="hint">Domain suffixes reachable from the internet. Traefik routes on these mark containers public.</span></div>
     <div class="field"><label for="id">Internal domains {{template "locked" (index $d.Locked "INTERNAL_DOMAINS")}}</label>
       <input id="id" name="INTERNAL_DOMAINS" type="text" value="{{$d.Values.INTERNAL_DOMAINS}}" {{if index $d.Locked "INTERNAL_DOMAINS"}}disabled{{end}} placeholder="home.arpa, lan"></div>
-    <button class="btn btn--primary" type="submit">Save</button>
+    <button class="btn" type="submit">Save</button>
   </form>
+  </div>
 </section>
 
-<section class="panel" id="networks" aria-labelledby="net-title">
+<section class="panel setting" id="networks" aria-labelledby="net-title">
+  <div class="setting__head">
   <h2 id="net-title">Networks Varde may look at</h2>
+  </div>
+  <div class="setting__body">
   <form class="form" method="post" action="/settings">
     {{template "csrf" $csrf}}
     <div class="field"><label for="nets">Ranges Varde may contact</label>
@@ -60,18 +72,22 @@
     <div class="field"><label for="scan-every">Scan automatically</label>
       <select id="scan-every" name="DISCOVERY_SCAN_EVERY">{{range $d.ScanPeriods}}<option value="{{.Value}}" {{if eq .Value $d.Values.DISCOVERY_SCAN_EVERY}}selected{{end}}>{{.Label}}</option>{{end}}</select>
       <span class="hint">Scheduled scans use the same limits as a scan on request.</span></div>
-    <button class="btn btn--primary" type="submit">Save</button>
+    <button class="btn" type="submit">Save</button>
   </form>
+  </div>
 </section>
 
-<section class="panel" id="registry" aria-labelledby="reg-title">
+<section class="panel setting" id="registry" aria-labelledby="reg-title">
+  <div class="setting__head">
   <h2 id="reg-title">Versions and releases</h2>
   <p class="small muted">Each switch says who learns what before you turn it on. All are off by default.</p>
+  </div>
+  <div class="setting__body">
   <form class="form" method="post" action="/settings">
     {{template "csrf" $csrf}}<input type="hidden" name="REGISTRY_TAGS" value="false">
     <label class="check"><input type="checkbox" name="REGISTRY_TAGS" value="true" {{if $d.RegistryTags}}checked{{end}}> Ask the registries which version tag points to a running image</label>
     <span class="hint">For containers started from tags such as <code>latest</code>: Varde reads the tag list of the image's repository and compares the digests of release tags with the running one, anonymously and read-only. It also reads the tag list of every other image the data package brings no release tags for (your own registries, images outside the catalog), so the inventory can say when a newer release exists. The registry learns which images you run, as it does when you pull them.</span>
-    <button class="btn btn--primary" type="submit">Save</button>
+    <button class="btn" type="submit">Save</button>
   </form>
   <form class="form" method="post" action="/settings" id="upstream">
     {{template "csrf" $csrf}}<input type="hidden" name="UPSTREAM_CANDIDATES" value="false"><input type="hidden" name="UPSTREAM_CROSS_MAJOR" value="false">
@@ -79,24 +95,28 @@
     <span class="hint">With the registry switch on, Varde asks every few hours whether the tag of a container with flawed image packages points to a rebuilt image, or whether a newer tag of the same variant exists. With this switch it also reads the package list of that newer image from the registry, at most two images per run and 1 GB each, without pulling it into Docker, and suggests it only when it fixes something. Without it, Varde knows what a newer image fixes only for releases the data package read.</span>
     <label class="check"><input type="checkbox" name="UPSTREAM_CROSS_MAJOR" value="true" {{if $d.UpstreamCrossMajor}}checked{{end}} {{if not $d.RegistryTags}}disabled{{end}}> Also suggest a new major version of a pinned tag</label>
     <span class="hint">A new major version may need migration steps; off, Varde stays on the major version you run.</span>
-    <button class="btn btn--primary" type="submit" {{if not $d.RegistryTags}}disabled{{end}}>Save</button>
+    <button class="btn" type="submit" {{if not $d.RegistryTags}}disabled{{end}}>Save</button>
   </form>
   <form class="form" method="post" action="/settings">
     {{template "csrf" $csrf}}<input type="hidden" name="CONTAINER_PACKAGES" value="false">
     <label class="check"><input type="checkbox" name="CONTAINER_PACKAGES" value="true" {{if $d.ContainerPackages}}checked{{end}}> Read the package lists of images from their containers</label>
     <span class="hint">Once per image and week, Varde reads fixed files from one of its containers: <code>/etc/os-release</code> (or <code>/usr/lib/os-release</code>), <code>/var/lib/dpkg/status</code> and <code>/lib/apk/db/installed</code>. It also reads the <code>package.json</code> in the image's working directory and its parent. An app installed from its project's own package, or shipping its own manifest, gives its version this way. Agents read the images of their own containers the same way. Their packages are checked against the <a href="#vulndb">package vulnerability data</a>. Nothing else is read.</span>
-    <button class="btn btn--primary" type="submit">Save</button>
+    <button class="btn" type="submit">Save</button>
   </form>
   <form class="form" method="post" action="/settings" id="eol">
     {{template "csrf" $csrf}}<input type="hidden" name="EOL_DATA" value="false">
     <label class="check"><input type="checkbox" name="EOL_DATA" value="true" {{if $d.EOLData}}checked{{end}}> Read release lines from endoflife.date</label>
     <span class="hint">Shows when the release line an app runs stops getting fixes, for apps endoflife.date tracks (nginx, Nextcloud, Traefik, Caddy, Proxmox, authentik). Reveals these product names to endoflife.date, once a day.</span>
-    <button class="btn btn--primary" type="submit">Save</button>
+    <button class="btn" type="submit">Save</button>
   </form>
+  </div>
 </section>
 
-<section class="panel" id="package" aria-labelledby="pkg-title">
+<section class="panel setting" id="package" aria-labelledby="pkg-title">
+  <div class="setting__head">
   <h2 id="pkg-title">Advisory data</h2>
+  </div>
+  <div class="setting__body">
   {{with $d.Package}}
   {{if not .Available}}
   <p class="hint">The data package is not available in this installation{{if .Reason}}: {{.Reason}}{{else}}.{{end}} Varde asks the public sources itself.</p>
@@ -107,7 +127,7 @@
   {{else}}<p>No package installed yet. Varde fetches it with the next check.</p>{{end}}
   {{if .TooOld}}<div class="banner banner--warn" role="note"><p>This Varde version is too old for the current data package. Update Varde; until then the package above stays in use.</p></div>
   {{else if .LastError}}<div class="banner banner--warn" role="note"><p>The last check failed: {{.LastError}}. The package above stays in use.</p></div>{{end}}
-  <form class="form form--inline" method="post" action="/settings/package/update">{{template "csrf" $csrf}}<button class="btn btn--primary" type="submit">Update now</button></form>
+  <form class="form form--inline" method="post" action="/settings/package/update">{{template "csrf" $csrf}}<button class="btn" type="submit">Update now</button></form>
   <form class="form" method="post" action="/settings">
     {{template "csrf" $csrf}}
     <input type="hidden" name="DIRECT_QUERIES" value="false">
@@ -116,48 +136,64 @@
   </form>
   {{end}}
   {{end}}
+  </div>
 </section>
 
-<section class="panel" id="vulndb" aria-labelledby="vdb-title">
+<section class="panel setting" id="vulndb" aria-labelledby="vdb-title">
+  <div class="setting__head">
   <h2 id="vdb-title">Package vulnerability data</h2>
   <p class="small">Every package Varde reads, on your systems and inside your images, is checked against the complete security data of its distribution or ecosystem: the Debian security tracker, Canonical's data for Ubuntu, the secdb files of Alpine, Wolfi and Chainguard, and osv.dev's exports for Go, Python, Java, Rust, Ruby, PHP, .NET and the RPM distributions. Varde downloads each file whole, at most once a day and only for what you run, so a request names no package and no version. npm packages are checked only with osv.dev queries below.</p>
+  </div>
+  <div class="setting__body">
   <form class="form" method="post" action="/settings">
     {{template "csrf" $csrf}}
     <input type="hidden" name="VULNDB" value="false">
     <label class="check"><input type="checkbox" name="VULNDB" value="true" {{if $d.VulnDB}}checked{{end}} {{if index $d.Locked "VULNDB"}}disabled{{end}}><span>Check packages against the downloaded vulnerability data {{template "locked" (index $d.Locked "VULNDB")}}<span class="cell-sub">The download hosts learn that an installation uses a release (for example Debian 13) or an ecosystem (for example Go), as the package manager of that system tells them anyway.</span></span></label>
-    <button class="btn btn--primary" type="submit">Save</button>
+    <button class="btn" type="submit">Save</button>
   </form>
   {{if $d.Datasets}}
   <table class="table"><thead><tr><th scope="col">Dataset</th><th scope="col">Last update</th><th scope="col">State</th></tr></thead><tbody>
   {{range $d.Datasets}}<tr><td data-label="Dataset">{{.Title}}</td><td data-label="Last update">{{if .Success.IsZero}}<span class="muted">never</span>{{else}}{{since .Success}}{{end}}</td><td data-label="State">{{if .Error}}<svg class="icon icon--sm" aria-hidden="true"><use href="/static/icons.svg#alert"></use></svg> {{.Error}}<span class="cell-sub">Next attempt {{date .Retry}}</span>{{else}}<span class="muted">up to date</span>{{end}}</td></tr>{{end}}
   </tbody></table>
   {{end}}
+  </div>
 </section>
 
-<section class="panel" id="sources" aria-labelledby="src-title">
+<section class="panel setting" id="sources" aria-labelledby="src-title">
+  <div class="setting__head">
   <h2 id="src-title">Ask more sources yourself</h2>
   <p class="small muted">Not needed for the apps the data package covers. Each source learns what you run.</p>
+  </div>
+  <div class="setting__body">
   <form class="form" method="post" action="/settings">
     {{template "csrf" $csrf}}
     <input type="hidden" name="DIRECT_OSV" value="false"><input type="hidden" name="DIRECT_NVD" value="false">
     <label class="check"><input type="checkbox" name="DIRECT_OSV" value="true" {{if $d.OSV}}checked{{end}} {{if index $d.Locked "DIRECT_OSV"}}disabled{{end}}><span>Query osv.dev {{template "locked" (index $d.Locked "DIRECT_OSV")}}<span class="cell-sub">Reveals the package names of apps you run to osv.dev. Also checks the packages the downloaded vulnerability data does not cover (npm, and every package while that data is switched off), which reveals their names, versions and releases to osv.dev.</span></span></label>
     <label class="check"><input type="checkbox" name="DIRECT_NVD" value="true" {{if $d.NVD}}checked{{end}} {{if index $d.Locked "DIRECT_NVD"}}disabled{{end}}><span>Query the NVD by product {{template "locked" (index $d.Locked "DIRECT_NVD")}}<span class="cell-sub">Reveals which products you run to NIST. Helps apps without structured advisories.</span></span></label>
-    <button class="btn btn--primary" type="submit">Save</button>
+    <button class="btn" type="submit">Save</button>
   </form>
+  </div>
 </section>
 
-<section class="panel" id="webssh" aria-labelledby="ws-title">
+<section class="panel setting" id="webssh" aria-labelledby="ws-title">
+  <div class="setting__head">
   <h2 id="ws-title">WebSSH</h2>
   <p class="small">Where a fix runs on a host, the pages offer <strong>Copy and open WebSSH</strong>: the command goes to the clipboard and your <a href="https://github.com/bifrost0x/webssh" target="_blank" rel="noopener noreferrer">WebSSH</a>, a self-hosted SSH and SFTP workspace, opens in a new tab. You connect to the host there and paste the command; nothing runs until you press Enter. Varde sends WebSSH nothing and keeps no SSH credentials.</p>
+  </div>
+  <div class="setting__body">
   <form class="form" method="post" action="/settings">
     {{template "csrf" $csrf}}
     <div class="field"><label for="webssh-url">Address of your WebSSH {{template "locked" (index $d.Locked "WEBSSH_URL")}}</label><input id="webssh-url" name="WEBSSH_URL" type="url" maxlength="512" value="{{$d.WebSSH}}" placeholder="https://webssh.example.lan" {{if index $d.Locked "WEBSSH_URL"}}disabled{{end}}><span class="hint">Leave it empty to show no link.</span></div>
-    <button class="btn btn--primary" type="submit">Save</button>
+    <button class="btn" type="submit">Save</button>
   </form>
+  </div>
 </section>
 
-<section class="panel" id="users" aria-labelledby="u-title">
+<section class="panel setting" id="users" aria-labelledby="u-title">
+  <div class="setting__head">
   <h2 id="u-title">Users and password</h2>
+  </div>
+  <div class="setting__body">
   <table class="table"><thead><tr><th scope="col">User</th><th scope="col">Created</th><th scope="col">Last sign-in</th><th scope="col"></th></tr></thead><tbody>
   {{range $d.Users}}<tr><td data-label="User">{{.Username}}</td><td data-label="Created">{{date .CreatedAt}}</td><td data-label="Last sign-in">{{if .LastLogin}}{{since .LastLogin}}{{else}}<span class="muted">never</span>{{end}}</td>
     <td>{{if ne .ID $d.Me}}<form method="post" action="/settings/users/{{.ID}}/delete" data-confirm="Delete the user {{.Username}}?">{{template "csrf" $csrf}}<button class="btn btn--danger" type="submit">Delete</button></form>{{end}}</td></tr>{{end}}
@@ -178,6 +214,7 @@
       <button class="btn" type="submit">Change password</button>
     </form>
   </div>
+  </div>
 </section>
 
 <h2 id="advanced" class="section-title">Advanced</h2>
@@ -193,7 +230,7 @@
     <div class="field"><label for="p1e">P1: EPSS at or above (0 to 1)</label><input id="p1e" name="P1_EPSS" type="number" step="0.01" min="0" max="1" value="{{$d.Policy.P1EPSS}}"></div>
     <div class="field"><label for="p2c">P2: CVSS at or above</label><input id="p2c" name="P2_CVSS" type="number" step="0.1" min="0" max="10" value="{{$d.Policy.P2CVSS}}"></div>
     <div class="field"><label for="p2ce">P2: CVSS at or above, when public or LAN</label><input id="p2ce" name="P2_CVSS_EXPOSED" type="number" step="0.1" min="0" max="10" value="{{$d.Policy.P2CVSSExposed}}"></div>
-    <button class="btn btn--primary" type="submit">Save</button>
+    <button class="btn" type="submit">Save</button>
   </form>
 </details>
 
@@ -216,7 +253,7 @@
   {{else}}<p class="hint">{{if $d.Package.Available}}Varde reads the daily data package. With an uplink license it reads the same data from the project's servers, more often.{{else}}Varde asks the public sources itself. With an uplink license it reads its data from the project's servers instead.{{end}} Nothing else changes, and switching off returns to this.</p>{{end}}
   {{if and .LicenseID (eq .State "off")}}
   <p>Stored license <code>{{.LicenseID}}</code>, valid until {{.ExpiresAt.Format "2006-01-02"}}.</p>
-  <form class="form form--inline" method="post" action="/settings/uplink">{{template "csrf" $csrf}}<button class="btn btn--primary" type="submit">Switch on</button></form>
+  <form class="form form--inline" method="post" action="/settings/uplink">{{template "csrf" $csrf}}<button class="btn" type="submit">Switch on</button></form>
   {{end}}
   <form class="form" method="post" action="/settings/uplink">
     {{template "csrf" $csrf}}
@@ -256,4 +293,5 @@
   {{else}}<p class="small muted">No entries.</p>{{end}}
 </details>
 
+</div>
 {{end}}
